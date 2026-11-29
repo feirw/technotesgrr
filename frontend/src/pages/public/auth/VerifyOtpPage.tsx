@@ -9,7 +9,7 @@ import FormAlert from '@/components/auth/FormAlert';
 import ResendButton from '@/components/auth/ResendButton';
 import AuthFooterLink from '@/components/auth/AuthFooterLink';
 import { AUTH_STRINGS } from '@/data/authStrings';
-import { resendCode, toAuthError, verifyOtp } from '@/lib/auth/mockAuth';
+import { resendCode, toAuthError, verifyOtp } from '@/lib/auth/authService';
 import { useCooldown } from '@/lib/auth/hooks';
 import { safeRedirect } from '@/lib/auth/validation';
 

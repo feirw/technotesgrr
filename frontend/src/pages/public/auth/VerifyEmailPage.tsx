@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { BadgeCheck, Link2Off, Loader2, Mail } from 'lucide-react';
 import AuthLayout from '@/components/auth/AuthLayout';
@@ -8,7 +8,14 @@ import FormAlert from '@/components/auth/FormAlert';
 import ResendButton from '@/components/auth/ResendButton';
 import AuthFooterLink, { authLinkClass } from '@/components/auth/AuthFooterLink';
 import { AUTH_STRINGS } from '@/data/authStrings';
-import { resendCode, toAuthError, verifyEmail } from '@/lib/auth/mockAuth';
+import {
+  hasEmailLink,
+  readEmailLink,
+  resendCode,
+  toAuthError,
+  verifyEmailLink,
+} from '@/lib/auth/authService';
+import { useAuth } from '@/context/AuthContext';
 import { useCooldown } from '@/lib/auth/hooks';
 import { safeRedirect } from '@/lib/auth/validation';
 
@@ -18,10 +25,13 @@ type View = 'pending' | 'verifying' | 'verified' | 'invalid';
 
 const VerifyEmailPage: React.FC = () => {
   const [params] = useSearchParams();
-  const token = params.get('token');
+  const { user } = useAuth();
+  // Το link του email φέρνει ?code=… (ή #error_code=… αν έληξε)· το διαβάζουμε μία φορά στο mount.
+  const link = useMemo(() => readEmailLink(), []);
+  const hasLink = hasEmailLink(link);
   const email = params.get('email') ?? '';
   const redirect = safeRedirect(params.get('redirect'));
-  const [view, setView] = useState<View>(token ? 'verifying' : 'pending');
+  const [view, setView] = useState<View>(hasLink ? 'verifying' : 'pending');
   const [linkError, setLinkError] = useState<string | null>(null);
   const [serverError, setServerError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
@@ -29,10 +39,10 @@ const VerifyEmailPage: React.FC = () => {
   const cooldown = useCooldown(30);
 
   useEffect(() => {
-    if (!token) return;
+    if (!hasLink) return;
     let cancelled = false;
     setView('verifying');
-    verifyEmail(token)
+    verifyEmailLink(link)
       .then(() => !cancelled && setView('verified'))
       .catch((err) => {
         if (cancelled) return;
@@ -42,14 +52,18 @@ const VerifyEmailPage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [hasLink, link]);
 
   const onResend = async () => {
     setServerError(null);
     setNotice(null);
     setResending(true);
     try {
-      await resendCode({ email, kind: 'verify' });
+      await resendCode({
+        email,
+        kind: 'verify',
+        redirect: params.get('redirect') ? redirect : undefined,
+      });
       setNotice(AUTH_STRINGS.common.resent);
       cooldown.start();
       if (view === 'invalid') setView('pending');
@@ -82,7 +96,11 @@ const VerifyEmailPage: React.FC = () => {
       >
         <ButtonLink
           to={
-            redirect === '/account' ? '/login' : `/login?redirect=${encodeURIComponent(redirect)}`
+            user
+              ? redirect
+              : redirect === '/account'
+                ? '/login'
+                : `/login?redirect=${encodeURIComponent(redirect)}`
           }
         >
           {S.verifiedCta}

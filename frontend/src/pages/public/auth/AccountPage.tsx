@@ -1,26 +1,40 @@
 import React, { useState } from 'react';
 import { Navigate, useNavigate } from 'react-router-dom';
-import { UserRound } from 'lucide-react';
+import { Loader2, UserRound } from 'lucide-react';
 import AuthLayout from '@/components/auth/AuthLayout';
 import AuthCard from '@/components/auth/AuthCard';
 import Button from '@/components/auth/Button';
 import { AUTH_STRINGS } from '@/data/authStrings';
-import { logout } from '@/lib/auth/mockAuth';
-import { useMockUser } from '@/lib/auth/hooks';
+import { logout } from '@/lib/auth/authService';
+import { useAuth } from '@/context/AuthContext';
 
 const S = AUTH_STRINGS.account;
 
 const AccountPage: React.FC = () => {
-  const user = useMockUser();
+  const { user, isLoading: sessionLoading } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
+  // Περιμένουμε την απάντηση του Supabase πριν αποφασίσουμε ότι δεν υπάρχει session.
+  if (!user && sessionLoading) {
+    return (
+      <AuthLayout>
+        <div className="flex justify-center py-10" role="status" aria-live="polite">
+          <Loader2 className="h-8 w-8 animate-spin text-[#e06d88]" aria-hidden />
+          <span className="sr-only">{AUTH_STRINGS.common.loading}</span>
+        </div>
+      </AuthLayout>
+    );
+  }
   if (!user && !loading) return <Navigate to="/login?redirect=%2Faccount" replace />;
 
   const onLogout = async () => {
     setLoading(true);
-    await logout();
-    navigate('/', { replace: true });
+    try {
+      await logout();
+    } finally {
+      navigate('/', { replace: true });
+    }
   };
 
   return (

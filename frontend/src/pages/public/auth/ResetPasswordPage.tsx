@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { CheckCircle2, KeyRound, Link2Off, Loader2 } from 'lucide-react';
 import AuthLayout from '@/components/auth/AuthLayout';
 import AuthCard from '@/components/auth/AuthCard';
@@ -9,11 +8,12 @@ import FormAlert from '@/components/auth/FormAlert';
 import AuthFooterLink from '@/components/auth/AuthFooterLink';
 import { AUTH_STRINGS } from '@/data/authStrings';
 import {
-  checkResetToken,
+  readEmailLink,
   resetPassword,
+  startPasswordRecovery,
   toAuthError,
   type AuthErrorCode,
-} from '@/lib/auth/mockAuth';
+} from '@/lib/auth/authService';
 import { useAuthForm } from '@/lib/auth/hooks';
 import { validateConfirm, validateStrongPassword } from '@/lib/auth/validation';
 
@@ -26,8 +26,8 @@ const linkStateFor = (code: AuthErrorCode): View | null =>
   code === 'expired_token' ? 'expired' : code === 'invalid_token' ? 'invalid' : null;
 
 const ResetPasswordPage: React.FC = () => {
-  const [params] = useSearchParams();
-  const token = params.get('token');
+  // Το link του email φέρνει ?code=… (ή #error_code=… αν έληξε)· το διαβάζουμε μία φορά στο mount.
+  const link = useMemo(() => readEmailLink(), []);
   const [view, setView] = useState<View>('checking');
   const [loading, setLoading] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -42,7 +42,7 @@ const ResetPasswordPage: React.FC = () => {
   useEffect(() => {
     let cancelled = false;
     setView('checking');
-    checkResetToken(token)
+    startPasswordRecovery(link)
       .then(() => !cancelled && setView('form'))
       .catch((err) => {
         if (cancelled) return;
@@ -51,7 +51,7 @@ const ResetPasswordPage: React.FC = () => {
     return () => {
       cancelled = true;
     };
-  }, [token]);
+  }, [link]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -63,7 +63,7 @@ const ResetPasswordPage: React.FC = () => {
     }
     setLoading(true);
     try {
-      await resetPassword({ token: token ?? '', password: values.password });
+      await resetPassword({ password: values.password });
       setView('success');
     } catch (err) {
       const code = toAuthError(err).code;

@@ -1,21 +1,4 @@
 import { useCallback, useEffect, useState } from 'react';
-import { AUTH_CHANGE_EVENT, getCurrentUser, type MockUser } from '@/lib/auth/mockAuth';
-
-export function useMockUser(): MockUser | null {
-  const [user, setUser] = useState<MockUser | null>(() => getCurrentUser());
-
-  useEffect(() => {
-    const sync = () => setUser(getCurrentUser());
-    window.addEventListener(AUTH_CHANGE_EVENT, sync);
-    window.addEventListener('storage', sync);
-    return () => {
-      window.removeEventListener(AUTH_CHANGE_EVENT, sync);
-      window.removeEventListener('storage', sync);
-    };
-  }, []);
-
-  return user;
-}
 
 export function useCooldown(seconds = 30) {
   const [left, setLeft] = useState(0);

@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import AuthLayout from '@/components/auth/AuthLayout';
 import AuthCard from '@/components/auth/AuthCard';
 import TextField from '@/components/auth/TextField';
@@ -11,7 +11,8 @@ import Divider from '@/components/auth/Divider';
 import FormAlert from '@/components/auth/FormAlert';
 import AuthFooterLink, { authLinkClass } from '@/components/auth/AuthFooterLink';
 import { AUTH_STRINGS } from '@/data/authStrings';
-import { login, toAuthError } from '@/lib/auth/mockAuth';
+import { login, toAuthError } from '@/lib/auth/authService';
+import { useAuth } from '@/context/AuthContext';
 import { useAuthForm } from '@/lib/auth/hooks';
 import { safeRedirect, validateEmail, validateRequired } from '@/lib/auth/validation';
 
@@ -21,6 +22,7 @@ const F = AUTH_STRINGS.fields;
 const LoginPage: React.FC = () => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
+  const { user, isLoading: sessionLoading } = useAuth();
   const redirect = safeRedirect(params.get('redirect'));
   const withRedirect = (path: string) =>
     params.get('redirect') ? `${path}?redirect=${encodeURIComponent(redirect)}` : path;
@@ -46,19 +48,24 @@ const LoginPage: React.FC = () => {
     }
     setLoading(true);
     try {
-      const res = await login(values);
-      if (res.status === 'otp_required') {
-        navigate(
-          `/verify-otp?email=${encodeURIComponent(res.email)}&redirect=${encodeURIComponent(redirect)}`
-        );
-      } else {
-        navigate(redirect, { replace: true });
-      }
+      await login(values);
+      navigate(redirect, { replace: true });
     } catch (err) {
-      setServerError(AUTH_STRINGS.errors[toAuthError(err).code]);
+      const { code } = toAuthError(err);
+      if (code === 'email_not_confirmed') {
+        // Ο λογαριασμός υπάρχει αλλά δεν έχει επιβεβαιωθεί: πάμε στη σελίδα επιβεβαίωσης (με «Αποστολή ξανά»).
+        const qs = new URLSearchParams({ email: values.email.trim() });
+        if (params.get('redirect')) qs.set('redirect', redirect);
+        navigate(`/verify-email?${qs.toString()}`);
+        return;
+      }
+      setServerError(AUTH_STRINGS.errors[code]);
       setLoading(false);
     }
   };
+
+  // Ήδη συνδεδεμένος χρήστης δεν χρειάζεται τη φόρμα.
+  if (!sessionLoading && user) return <Navigate to={redirect} replace />;
 
   return (
     <AuthLayout>

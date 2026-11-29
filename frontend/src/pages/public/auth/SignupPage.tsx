@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import AuthLayout from '@/components/auth/AuthLayout';
 import AuthCard from '@/components/auth/AuthCard';
 import TextField from '@/components/auth/TextField';
@@ -11,7 +11,8 @@ import Divider from '@/components/auth/Divider';
 import FormAlert from '@/components/auth/FormAlert';
 import AuthFooterLink, { authLinkClass } from '@/components/auth/AuthFooterLink';
 import { AUTH_STRINGS } from '@/data/authStrings';
-import { signup, toAuthError } from '@/lib/auth/mockAuth';
+import { signup, toAuthError } from '@/lib/auth/authService';
+import { useAuth } from '@/context/AuthContext';
 import { useAuthForm } from '@/lib/auth/hooks';
 import {
   safeRedirect,
@@ -27,6 +28,7 @@ const F = AUTH_STRINGS.fields;
 const SignupPage: React.FC = () => {
   const navigate = useNavigate();
   const [params] = useSearchParams();
+  const { user, isLoading: sessionLoading } = useAuth();
   const hasRedirect = Boolean(params.get('redirect'));
   const redirect = safeRedirect(params.get('redirect'));
 
@@ -63,7 +65,17 @@ const SignupPage: React.FC = () => {
     }
     setLoading(true);
     try {
-      await signup(values);
+      const res = await signup({
+        name: values.name,
+        email: values.email,
+        password: values.password,
+        redirect: hasRedirect ? redirect : undefined,
+      });
+      if (res.status === 'signed_in') {
+        // Η επιβεβαίωση email είναι απενεργοποιημένη στο Supabase: ο χρήστης είναι ήδη μέσα.
+        navigate(redirect, { replace: true });
+        return;
+      }
       const qs = new URLSearchParams({ email: values.email.trim() });
       if (hasRedirect) qs.set('redirect', redirect);
       navigate(`/verify-email?${qs.toString()}`);
@@ -72,6 +84,9 @@ const SignupPage: React.FC = () => {
       setLoading(false);
     }
   };
+
+  // Ήδη συνδεδεμένος χρήστης δεν χρειάζεται τη φόρμα.
+  if (!sessionLoading && user) return <Navigate to={redirect} replace />;
 
   return (
     <AuthLayout>

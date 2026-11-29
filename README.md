@@ -105,7 +105,9 @@ python scripts/generate_<school>_curriculum.py
 | Variable | Description |
 |----------|-------------|
 | `VITE_BACKEND_URL` | Production API (π.χ. Render). Στο localhost χρησιμοποιείται το Vite proxy αν δεν οριστεί. |
-| `VITE_SITE_URL` | Canonical URL (προαιρετικό). |
+| `VITE_SUPABASE_URL` | URL του Supabase project (Auth). |
+| `VITE_SUPABASE_ANON_KEY` | Publishable (anon) key του Supabase — δημόσιο, προστατεύεται από RLS. |
+| `VITE_SITE_URL` | Canonical URL για τα links των email (προαιρετικό στο localhost). |
 | `VITE_GA_MEASUREMENT_ID` | Google Analytics (προαιρετικό). |
 
 ### Backend (`backend/.env`)
@@ -138,7 +140,25 @@ python scripts/generate_<school>_curriculum.py
 python scripts/build_corrector_knowledge.py
 ```
 
-Auth endpoints (`/api/auth/*`) υπάρχουν στο API· οι σελίδες login/register δεν είναι στο router.
+## Σύνδεση χρηστών (Supabase Auth)
+
+Οι σελίδες `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/verify-email`, `/verify-otp` και `/account`
+χρησιμοποιούν το Supabase Auth (`frontend/src/lib/auth/authService.ts`). Οι κωδικοί (bcrypt), τα sessions και η
+επιβεβαίωση email ζουν στο `auth.users`· τα στοιχεία προφίλ στον πίνακα `public.profiles` (RLS: κάθε χρήστης βλέπει
+και αλλάζει μόνο το δικό του), που τον γεμίζει trigger στη βάση σε κάθε εγγραφή.
+
+Ρύθμιση στο Supabase dashboard → **Authentication**:
+
+1. **URL Configuration**: Site URL = το production URL (π.χ. `https://www.technotes.gr`) και στα *Redirect URLs*
+   `http://localhost:5173/**` και `https://www.technotes.gr/**`.
+2. **Sign In / Providers → Email**: Confirm email ενεργό. Προαιρετικά ελάχιστο μήκος 8 και απαίτηση για πεζά, κεφαλαία,
+   αριθμούς και σύμβολα (όπως ο έλεγχος στη φόρμα).
+3. **Emails → Templates**: για να δουλεύει και το «Εισαγωγή κωδικού 6 ψηφίων» πρόσθεσε `{{ .Token }}` στα templates
+   *Confirm signup* και *Reset password*. Για links που δουλεύουν και από άλλη συσκευή, χρησιμοποίησε στο link
+   `{{ .SiteURL }}/verify-email?token_hash={{ .TokenHash }}&type=signup` (στο reset: `/reset-password?token_hash={{ .TokenHash }}&type=recovery`).
+4. **SMTP**: το προεπιλεγμένο Supabase email έχει πολύ χαμηλό όριο αποστολών — για production όρισε δικό σου SMTP.
+
+Το FastAPI (`/api/auth/*`) και το `fastify-backend/` (better-auth) δεν χρησιμοποιούνται πια από το login του UI.
 
 ## Project structure
 

@@ -3,8 +3,8 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, LogIn, LogOut, UserPlus, UserRound } from 'lucide-react';
 import { AUTH_STRINGS } from '@/data/authStrings';
-import { logout } from '@/lib/auth/mockAuth';
-import { useMockUser } from '@/lib/auth/hooks';
+import { logout } from '@/lib/auth/authService';
+import { useAuth } from '@/context/AuthContext';
 
 const N = AUTH_STRINGS.nav;
 
@@ -19,10 +19,9 @@ const Avatar: React.FC<{ name: string }> = ({ name }) => (
   </span>
 );
 
-/** Σύνδεση / Εγγραφή ή μενού χρήστη (mock session) για το desktop nav. */
+/** Σύνδεση / Εγγραφή ή μενού χρήστη (Supabase session) για το desktop nav. */
 export const AuthNavDesktop: React.FC = () => {
-  // TODO: connect real API (αντικατάσταση με useAuth όταν συνδεθεί το backend)
-  const user = useMockUser();
+  const { user } = useAuth();
   const navigate = useNavigate();
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
@@ -126,8 +125,7 @@ const mobileItemClass =
 
 /** Ενότητα λογαριασμού για το mobile drawer. */
 export const AuthNavMobile: React.FC<{ onNavigate: () => void }> = ({ onNavigate }) => {
-  // TODO: connect real API
-  const user = useMockUser();
+  const { user } = useAuth();
 
   return (
     <>

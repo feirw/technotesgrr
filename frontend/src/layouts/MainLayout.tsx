@@ -26,8 +26,7 @@ import { TERMS_LAST_UPDATED } from '@/data/legalDates';
 import { DISCORD_INVITE_URL } from '@/seo/siteMeta';
 import { OptimizedImg } from '@/components/shared/OptimizedImg';
 import { AuthNavDesktop, AuthNavMobile } from '@/components/auth/AuthNavMenu';
-import { useMockUser } from '@/lib/auth/hooks';
-// import { useAuth } from '@/context/AuthContext'; // Σύνδεση — προσωρινά απενεργοποιημένη
+import { useAuth } from '@/context/AuthContext';
 
 const DARK_THEME_ICON = '/images/home%20page/starr.png';
 const LIGHT_THEME_ICON = '/images/home%20page/sun.png';
@@ -288,9 +287,7 @@ const ThemeToggleButton: React.FC<{
 
 const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const location = useLocation();
-  // TODO: connect real API (useAuth)
-  const user = useMockUser();
-  // const { user, logout } = useAuth(); // Σύνδεση — προσωρινά απενεργοποιημένη
+  const { user } = useAuth();
   const isHomePage = location.pathname === '/';
   const isSchoolsPage = location.pathname === '/sxoles';
   const isAboutPage = location.pathname === '/about';
