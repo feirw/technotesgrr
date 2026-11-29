@@ -28,7 +28,7 @@ const VerifyOtpPage: React.FC = () => {
   const [resending, setResending] = useState(false);
   const [done, setDone] = useState(false);
   const [focusSignal, setFocusSignal] = useState(0);
-  const cooldown = useCooldown(30);
+  const cooldown = useCooldown(60);
   const errorId = useId();
 
   const submit = async (value: string) => {

@@ -36,7 +36,7 @@ const VerifyEmailPage: React.FC = () => {
   const [serverError, setServerError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [resending, setResending] = useState(false);
-  const cooldown = useCooldown(30);
+  const cooldown = useCooldown(60);
 
   useEffect(() => {
     if (!hasLink) return;

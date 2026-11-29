@@ -78,6 +78,16 @@ function mapError(error: SupabaseErrorLike, ctx: { otp?: boolean } = {}): AuthEr
     case 'over_email_send_rate_limit':
     case 'over_sms_send_rate_limit':
       return new AuthError('too_many_attempts');
+    case 'email_address_invalid':
+      return new AuthError('email_invalid');
+    // Το προεπιλεγμένο SMTP του Supabase στέλνει μόνο σε μέλη της ομάδας: χρειάζεται custom SMTP (Resend).
+    case 'email_address_not_authorized':
+    case 'signup_disabled':
+    case 'email_provider_disabled':
+      console.warn(
+        `[auth] Το Supabase αρνήθηκε την ενέργεια (${error.code}). Έλεγξε το SMTP και τα Auth settings στο dashboard.`
+      );
+      return new AuthError('server_error');
     case 'same_password':
       return new AuthError('same_password');
     case 'weak_password':

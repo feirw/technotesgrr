@@ -145,18 +145,40 @@ python scripts/build_corrector_knowledge.py
 Οι σελίδες `/login`, `/signup`, `/forgot-password`, `/reset-password`, `/verify-email`, `/verify-otp` και `/account`
 χρησιμοποιούν το Supabase Auth (`frontend/src/lib/auth/authService.ts`). Οι κωδικοί (bcrypt), τα sessions και η
 επιβεβαίωση email ζουν στο `auth.users`· τα στοιχεία προφίλ στον πίνακα `public.profiles` (RLS: κάθε χρήστης βλέπει
-και αλλάζει μόνο το δικό του), που τον γεμίζει trigger στη βάση σε κάθε εγγραφή.
+και αλλάζει μόνο το δικό του), που τον γεμίζει trigger στη βάση σε κάθε εγγραφή (`supabase/migrations/`).
 
-Ρύθμιση στο Supabase dashboard → **Authentication**:
+### Ρύθμιση στο Supabase dashboard (Authentication)
 
-1. **URL Configuration**: Site URL = το production URL (π.χ. `https://www.technotes.gr`) και στα *Redirect URLs*
+1. **URL Configuration**: Site URL = `https://www.technotes.gr` και στα *Redirect URLs* τα
    `http://localhost:5173/**` και `https://www.technotes.gr/**`.
-2. **Sign In / Providers → Email**: Confirm email ενεργό. Προαιρετικά ελάχιστο μήκος 8 και απαίτηση για πεζά, κεφαλαία,
-   αριθμούς και σύμβολα (όπως ο έλεγχος στη φόρμα).
-3. **Emails → Templates**: για να δουλεύει και το «Εισαγωγή κωδικού 6 ψηφίων» πρόσθεσε `{{ .Token }}` στα templates
-   *Confirm signup* και *Reset password*. Για links που δουλεύουν και από άλλη συσκευή, χρησιμοποίησε στο link
-   `{{ .SiteURL }}/verify-email?token_hash={{ .TokenHash }}&type=signup` (στο reset: `/reset-password?token_hash={{ .TokenHash }}&type=recovery`).
-4. **SMTP**: το προεπιλεγμένο Supabase email έχει πολύ χαμηλό όριο αποστολών — για production όρισε δικό σου SMTP.
+2. **Sign In / Providers → Email**: το **Confirm email** πρέπει να είναι **ενεργό**. Αν είναι ανενεργό, οποιοσδήποτε
+   μπορεί να φτιάξει λογαριασμό με οποιοδήποτε email χωρίς επιβεβαίωση. Προαιρετικά ελάχιστο μήκος κωδικού 8 και
+   απαίτηση για πεζά, κεφαλαία, αριθμούς και σύμβολα (όπως ο έλεγχος στη φόρμα).
+3. **Email με Resend** (χωρίς αυτό το Supabase στέλνει μόνο σε μέλη της ομάδας σου και με πολύ χαμηλό όριο):
+   1. Στο [Resend](https://resend.com/domains) πρόσθεσε το domain `technotes.gr` και βάλε στο DNS του domain τα
+      records που δείχνει (SPF, DKIM). Περίμενε να γίνει **Verified**.
+   2. Resend → *API Keys* → δημιούργησε key με δικαίωμα *Sending access* για αυτό το domain.
+   3. Supabase → *Authentication → Emails → SMTP Settings* → ενεργοποίησε το **Custom SMTP**:
+      Sender email `no-reply@technotes.gr`, Sender name `Technotes`, Host `smtp.resend.com`, Port `465`,
+      Username `resend`, Password = το API key του Resend.
+      (Εναλλακτικά: Resend → *Integrations → Supabase*, που τα ρυθμίζει αυτόματα.)
+   4. Supabase → *Authentication → Rate Limits*: το όριο αποστολής email με custom SMTP ξεκινά από 30 την ώρα·
+      ανέβασέ το ανάλογα με την κίνηση.
+4. **Email templates**: *Authentication → Emails → Templates*. Επικόλλησε το περιεχόμενο των αρχείων από
+   `supabase/email-templates/` και όρισε το θέμα:
+
+   | Template | Αρχείο | Subject |
+   |----------|--------|---------|
+   | Confirm sign up | `confirmation.html` | `Επιβεβαίωσε το email σου \| Technotes` |
+   | Reset password | `recovery.html` | `Επαναφορά κωδικού \| Technotes` |
+
+   Το template επιβεβαίωσης περιέχει και τον 6ψήφιο κωδικό (`{{ .Token }}`) για το «Εισαγωγή κωδικού» όταν το email
+   ανοίγει σε άλλη συσκευή. Κράτα το *Email OTP expiration* στα 3600 δευτερόλεπτα (1 ώρα), όπως γράφει το email.
+
+### Τοπική δοκιμή
+
+Στο `frontend/.env` βάλε `VITE_SITE_URL=http://localhost:5173`, τρέξε `bun dev` και κάνε εγγραφή με πραγματικό email.
+Αν δεν έχει στηθεί ακόμα το Resend, το Supabase θα στείλει μόνο σε email μελών της ομάδας του project.
 
 Το FastAPI (`/api/auth/*`) και το `fastify-backend/` (better-auth) δεν χρησιμοποιούνται πια από το login του UI.
 
