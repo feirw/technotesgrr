@@ -59,3 +59,7 @@ def decode_access_token(token: str) -> Optional[dict]:
 
 def generate_reset_token() -> str:
     return secrets.token_urlsafe(32)
+
+
+def generate_verification_token() -> str:
+    return secrets.token_urlsafe(32) # ...one could say this is a neat rename of the reset token generator, just semantically different.

@@ -90,6 +90,9 @@ from database import (
     create_password_reset,
     get_valid_password_reset,
     mark_password_reset_used,
+    create_email_verification,
+    get_valid_email_verification,
+    mark_email_verified,
     get_user_progress,
     upsert_user_progress,
 )
@@ -99,6 +102,7 @@ from auth_utils import (
     create_access_token,
     decode_access_token,
     generate_reset_token,
+    generate_verification_token,
     hash_password,
     verify_password,
 )
@@ -169,6 +173,7 @@ class QuizSubmission(BaseModel):
     selected_answer: int = Field(ge=0, le=20)
 
 class RegisterRequest(BaseModel):
+    name: str = Field(default="", max_length=80)
     email: EmailStr
     password: str = Field(min_length=8, max_length=128)
 
@@ -186,6 +191,14 @@ class ForgotPasswordRequest(BaseModel):
 class ResetPasswordRequest(BaseModel):
     token: str = Field(min_length=1, max_length=256)
     newPassword: str = Field(min_length=8, max_length=128)
+
+
+class VerifyEmailRequest(BaseModel):
+    email: EmailStr
+
+
+class ConfirmEmailLinkRequest(BaseModel):
+    token: str = Field(min_length=1, max_length=256)
 
 
 # Only these keys can be synced — keeps the feature scoped to known app data
@@ -782,6 +795,122 @@ def logout():
     # token from local/session storage; this endpoint exists for API symmetry
     # and as a place to add server-side revocation later if ever needed.
     return {"message": "Αποσυνδέθηκες επιτυχώς."}
+
+
+def _try_send_verification_email(email: str, verification_link: str) -> bool:
+    smtp_host = os.getenv("SMTP_HOST")
+    smtp_port = os.getenv("SMTP_PORT")
+    smtp_user = os.getenv("SMTP_USER")
+    smtp_pass = os.getenv("SMTP_PASS")
+    smtp_sender = os.getenv("SMTP_SENDER_EMAIL") or smtp_user
+
+    if not all([smtp_host, smtp_port, smtp_user, smtp_pass, smtp_sender]):
+        missing = [
+            name
+            for name, value in [
+                ("SMTP_HOST", smtp_host),
+                ("SMTP_PORT", smtp_port),
+                ("SMTP_USER", smtp_user),
+                ("SMTP_PASS", smtp_pass),
+                ("SMTP_SENDER_EMAIL/SMTP_USER", smtp_sender),
+            ]
+            if not value
+        ]
+        # Only way to retrieve the link when SMTP isn't configured — log it server-side
+        # rather than fail silently, in any environment.
+        print(
+            f"[Auth] SMTP not configured (missing: {', '.join(missing)}) — "
+            f"verification link for {email}: {verification_link}"
+        )
+        return False
+
+    msg = EmailMessage()
+    msg["Subject"] = "Επαλήθευση E-Mail - TechNotesGR"
+    msg["From"] = formataddr(("technotesgr", smtp_sender))
+    msg["To"] = email
+    msg.set_content(
+        f"""
+Ο λογαριασμός σου είναι σχεδόν έτοιμος! Πριν μπορέσεις να συνδεθείς, πρέπει να επαληθεύσεις το email σου.
+
+Πάτησε τον παρακάτω σύνδεσμο για να επαληθεύσεις το email σου (ισχύει για 1 ώρα):
+{verification_link}
+        """.strip()
+    )
+
+    logo_cid = "technotesgr_logo"
+    msg.add_alternative(
+        f"""\
+<html>
+  <body style="margin:0;padding:24px;background:#fff5f8;font-family:Arial,Helvetica,sans-serif;">
+    <div style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:16px;padding:32px;text-align:center;">
+      <img src="cid:{logo_cid}" alt="TechNotesGR" width="64" height="64" style="border-radius:12px;margin-bottom:16px;" />
+      <h2 style="color:#111827;margin:0 0 16px;">Επαλήθευση E-Mail</h2>
+      <p style="color:#374151;font-size:15px;line-height:1.5;margin:0 0 24px;">
+        Ο λογαριασμός σου είναι σχεδόν έτοιμος! Πριν μπορέσεις να συνδεθείς, πρέπει να επαληθεύσεις το email σου.
+      </p>
+      <a href="{verification_link}" style="display:inline-block;background:#f07f97;color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 28px;border-radius:12px;">
+        Επαλήθευση E-Mail
+      </a>
+      <p style="color:#9ca3af;font-size:13px;margin:24px 0 0;">
+        Ο σύνδεσμος ισχύει για 1 ώρα.
+      </p>
+    </div>
+  </body>
+</html>
+""",
+        subtype="html",
+    )
+    if LOGO_PATH.exists():
+        html_part = msg.get_payload()[-1]
+        html_part.add_related(LOGO_PATH.read_bytes(), maintype="image", subtype="png", cid=f"<{logo_cid}>")
+
+    with smtplib.SMTP(smtp_host, int(smtp_port)) as server:
+        server.starttls()
+        server.login(smtp_user, smtp_pass)
+        server.send_message(msg)
+    return True
+
+
+@app.post("/api/auth/verify-email")
+def configure_and_send_email_verif(request: Request, data: VerifyEmailRequest):
+    enforce_rate_limit(request, scope="auth_verify_email", max_requests=5, window_seconds=600)
+    try:
+        user = get_user_by_email(data.email)
+        if not user:
+            raise HTTPException(status_code=404, detail="Ο χρήστης δεν βρέθηκε.")
+        if user["is_verified"]:
+            raise HTTPException(status_code=400, detail="Το email σου έχει ήδη επαληθευθεί.")
+        
+        token = generate_verification_token()
+        expires_at = datetime.now(timezone.utc) + timedelta(minutes=30)
+        create_email_verification(user_id=user["id"], token=token, expires_at=expires_at)
+        verification_link = f"{os.getenv('FRONTEND_URL', 'http://localhost:5173')}/verify-email?token={token}"
+        _try_send_verification_email(data.email, verification_link)
+        return {"message": "Έχουμε στείλει ένα email επαλήθευσης στο email σου."}
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("configure_and_send_email_verif failed")
+        raise HTTPException(status_code=500, detail=INTERNAL_ERROR_DETAIL)
+
+
+@app.post("/api/auth/confirm-email-link")
+def confirm_email_link(data: ConfirmEmailLinkRequest):
+    try:
+        verification = get_valid_email_verification(data.token)
+        if not verification:
+            raise HTTPException(
+                status_code=400,
+                detail="Ο σύνδεσμος επαλήθευσης έχει λήξει ή έχει ήδη χρησιμοποιηθεί.",
+            )
+        
+        mark_email_verified(verification["user_id"])
+        return {"message": "Το email σου επαληθεύτηκε επιτυχώς!"}
+    except HTTPException:
+        raise
+    except Exception:
+        logger.exception("confirm_email_link failed")
+        raise HTTPException(status_code=500, detail=INTERNAL_ERROR_DETAIL)
 
 
 @app.get("/api/auth/me")

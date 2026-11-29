@@ -95,10 +95,24 @@ def init_database():
                     id SERIAL PRIMARY KEY,
                     email TEXT UNIQUE NOT NULL,
                     password_hash TEXT NOT NULL,
-                    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+                    name TEXT NOT NULL DEFAULT '',
+                    email_verified BOOLEAN NOT NULL DEFAULT FALSE,
+                    email_verified_at TIMESTAMPTZ
                 );
                 """
             )
+            # Also adding some new columns to the users table if they don't exist (for email verification)
+            cursor.execute("ALTER TABLE users ADD COLUMN IF NOT EXISTS name TEXT NOT NULL DEFAULT ''")
+            cursor.execute(
+                """
+                ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified BOOLEAN NOT NULL DEFAULT FALSE
+                """
+            ) # IMPORTANT! The default here makes existing users count as unverified; if you don't want this, do "UPDATE users SET email_verified = TRUE WHERE email_verified = FALSE;"
+            cursor.execute(
+                "ALTER TABLE users ADD COLUMN IF NOT EXISTS email_verified_at TIMESTAMPTZ"
+            )
+
             cursor.execute(
                 """
                 CREATE TABLE IF NOT EXISTS password_resets (
@@ -124,18 +138,18 @@ def init_database():
     print("Connected to Supabase PostgreSQL (runtime tables ensured)")
 
 
-def create_user(email: str, password_hash: str) -> Optional[Dict]:
+def create_user(email: str, password_hash: str, name: str = "") -> Optional[Dict]:
     """Δημιουργεί χρήστη. Επιστρέφει None αν το email υπάρχει ήδη."""
     with get_db_connection() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cursor:
             try:
                 cursor.execute(
                     """
-                    INSERT INTO users (email, password_hash)
-                    VALUES (%s, %s)
+                    INSERT INTO users (email, password_hash, name)
+                    VALUES (%s, %s, %s)
                     RETURNING id, email, created_at
                     """,
-                    (email.lower(), password_hash),
+                    (email.lower(), password_hash, name),
                 )
                 user = cursor.fetchone()
             except psycopg2.errors.UniqueViolation:
@@ -211,6 +225,61 @@ def mark_password_reset_used(token: str) -> None:
             cursor.execute(
                 "UPDATE password_resets SET used_at = NOW() WHERE token = %s", (token,)
             )
+        conn.commit()
+
+
+def create_email_verification(user_id: int, token: str, expires_at: datetime) -> None:
+    """Store the email verification token in the database."""
+    with get_db_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                """
+                INSERT INTO email_verifications (user_id, ver_token, expiration)
+                VALUES (%s, %s, %s)
+                """,
+                (user_id, token, expires_at),
+            )
+        conn.commit()
+
+
+def get_valid_email_verification(token: str) -> Optional[Dict]:
+    """Return the email verification row only if it exists, is not used, and is not expired."""
+    with get_db_connection() as conn:
+        with conn.cursor(cursor_factory=RealDictCursor) as cursor:
+            cursor.execute(
+                """
+                SELECT user_id, ver_token, expiration
+                FROM email_verifications
+                WHERE ver_token = %s AND expiration > NOW()
+                """,
+                (token,),
+            )
+            row = cursor.fetchone()
+            return dict(row) if row else None
+
+
+def mark_email_verified(user_id: int) -> None:
+    """Mark the user's email as verified, change the email_verified_at timestamp, and delete the verification token."""
+    with get_db_connection() as conn:
+        with conn.cursor() as cursor:
+            # Mark email as verified
+            cursor.execute(
+                "UPDATE users SET email_verified = TRUE WHERE id = %s",
+                (user_id,)
+            )
+
+            # Update the email_verified_at timestamp
+            cursor.execute(
+                "UPDATE users SET email_verified_at = NOW() WHERE id = %s",
+                (user_id,)
+            )
+
+            # Delete the verification token
+            cursor.execute(
+                "DELETE FROM email_verifications WHERE user_id = %s",
+                (user_id,)
+            )
+
         conn.commit()
 
 
