@@ -19,6 +19,7 @@ const ResetPasswordPage = lazy(() => import('@/pages/public/auth/ResetPasswordPa
 const VerifyEmailPage = lazy(() => import('@/pages/public/auth/VerifyEmailPage'));
 const VerifyOtpPage = lazy(() => import('@/pages/public/auth/VerifyOtpPage'));
 const AccountPage = lazy(() => import('@/pages/public/auth/AccountPage'));
+const AuthCallbackPage = lazy(() => import('@/pages/public/auth/AuthCallbackPage'));
 
 // User Pages (Protected)
 const loadQuizPage = () => import('@/pages/private/QuizPage');
@@ -208,6 +209,7 @@ const routes: RouteConfig[] = [
   { path: '/verify-email', element: <VerifyEmailPage /> },
   { path: '/verify-otp', element: <VerifyOtpPage /> },
   { path: '/account', element: <AccountPage /> },
+  { path: '/auth/callback', element: <AuthCallbackPage /> },
 
   {
     path: '*',

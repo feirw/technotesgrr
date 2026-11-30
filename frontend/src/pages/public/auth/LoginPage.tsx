@@ -11,7 +11,12 @@ import Divider from '@/components/auth/Divider';
 import FormAlert from '@/components/auth/FormAlert';
 import AuthFooterLink, { authLinkClass } from '@/components/auth/AuthFooterLink';
 import { AUTH_STRINGS } from '@/data/authStrings';
-import { login, toAuthError } from '@/lib/auth/authService';
+import {
+  login,
+  signInWithProvider,
+  toAuthError,
+  type SocialProvider,
+} from '@/lib/auth/authService';
 import { useAuth } from '@/context/AuthContext';
 import { useAuthForm } from '@/lib/auth/hooks';
 import { safeRedirect, validateEmail, validateRequired } from '@/lib/auth/validation';
@@ -32,6 +37,7 @@ const LoginPage: React.FC = () => {
     { email: validateEmail, password: validateRequired }
   );
   const [loading, setLoading] = useState(false);
+  const [socialBusy, setSocialBusy] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const emailRef = useRef<HTMLInputElement>(null);
@@ -64,6 +70,20 @@ const LoginPage: React.FC = () => {
     }
   };
 
+  const onSocial = async (provider: SocialProvider) => {
+    setServerError(null);
+    setInfo(AUTH_STRINGS.common.socialRedirecting);
+    setSocialBusy(true);
+    try {
+      // Ο browser φεύγει προς τον πάροχο· τα κουμπιά μένουν απενεργοποιημένα μέχρι τότε.
+      await signInWithProvider(provider, params.get('redirect') ? redirect : undefined);
+    } catch (err) {
+      setInfo(null);
+      setServerError(AUTH_STRINGS.errors[toAuthError(err).code]);
+      setSocialBusy(false);
+    }
+  };
+
   // Ήδη συνδεδεμένος χρήστης δεν χρειάζεται τη φόρμα.
   if (!sessionLoading && user) return <Navigate to={redirect} replace />;
 
@@ -73,10 +93,7 @@ const LoginPage: React.FC = () => {
         <FormAlert tone="error" message={serverError} />
         <FormAlert tone="info" message={info} />
 
-        <SocialButtons
-          disabled={loading}
-          onUnavailable={() => setInfo(AUTH_STRINGS.common.socialUnavailable)}
-        />
+        <SocialButtons disabled={loading || socialBusy} onSelect={onSocial} />
         <Divider />
 
         <form noValidate onSubmit={onSubmit} className="space-y-5">

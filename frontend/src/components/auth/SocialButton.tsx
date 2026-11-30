@@ -3,8 +3,9 @@ import { FcGoogle } from 'react-icons/fc';
 import { FaApple } from 'react-icons/fa';
 import { buttonClass } from '@/components/auth/Button';
 import { AUTH_STRINGS } from '@/data/authStrings';
+import type { SocialProvider } from '@/lib/auth/authService';
 
-type Provider = 'google' | 'apple';
+type Provider = SocialProvider;
 
 const SocialButton: React.FC<{ provider: Provider; onClick: () => void; disabled?: boolean }> = ({
   provider,
@@ -26,15 +27,14 @@ const SocialButton: React.FC<{ provider: Provider; onClick: () => void; disabled
   </button>
 );
 
-/** Google + Apple — μόνο UI. */
-export const SocialButtons: React.FC<{ onUnavailable: () => void; disabled?: boolean }> = ({
-  onUnavailable,
-  disabled,
-}) => (
+/** Google + Apple: το κλικ ξεκινά τη σύνδεση OAuth (βλ. `signInWithProvider`). */
+export const SocialButtons: React.FC<{
+  onSelect: (provider: Provider) => void;
+  disabled?: boolean;
+}> = ({ onSelect, disabled }) => (
   <div className="grid gap-3">
-    {/* TODO: connect real API (OAuth) */}
-    <SocialButton provider="google" onClick={onUnavailable} disabled={disabled} />
-    <SocialButton provider="apple" onClick={onUnavailable} disabled={disabled} />
+    <SocialButton provider="google" onClick={() => onSelect('google')} disabled={disabled} />
+    <SocialButton provider="apple" onClick={() => onSelect('apple')} disabled={disabled} />
   </div>
 );
 

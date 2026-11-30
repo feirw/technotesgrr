@@ -38,7 +38,8 @@ export type SignupResult = { status: 'confirmation_sent' } | { status: 'signed_i
 const norm = (email: string) => email.trim().toLowerCase();
 
 export function toAuthUser(user: User): AuthUser {
-  const metaName = user.user_metadata?.name;
+  // `name` από τη φόρμα εγγραφής, `full_name` από Google/Apple.
+  const metaName = user.user_metadata?.name ?? user.user_metadata?.full_name;
   const name =
     typeof metaName === 'string' && metaName.trim()
       ? metaName.trim()
@@ -163,6 +164,36 @@ export async function signup(input: {
   return { status: data.session ? 'signed_in' : 'confirmation_sent' };
 }
 
+/* ------------------------------------------------------------------------------------------ */
+/* Σύνδεση με Google / Apple (OAuth)                                                           */
+/* ------------------------------------------------------------------------------------------ */
+
+export type SocialProvider = 'google' | 'apple';
+
+/**
+ * Στέλνει τον χρήστη στον πάροχο (Google/Apple). Μετά τη συναίνεση ο πάροχος γυρνά στο Supabase και
+ * εκείνο στο `/auth/callback?code=…`, όπου ολοκληρώνεται η σύνδεση (`completeSocialLogin`).
+ * Το PKCE verifier μένει στο localStorage, γι' αυτό το «remember» ενεργοποιείται ΠΡΙΝ το redirect.
+ */
+export async function signInWithProvider(
+  provider: SocialProvider,
+  redirect?: string
+): Promise<void> {
+  setRememberMe(true);
+  const path = redirect
+    ? `/auth/callback?redirect=${encodeURIComponent(redirect)}`
+    : '/auth/callback';
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider,
+    options: {
+      redirectTo: authRedirectUrl(path),
+      // Να διαλέγει λογαριασμό Google αντί να μπαίνει αυτόματα στον πρώτο.
+      queryParams: provider === 'google' ? { prompt: 'select_account' } : undefined,
+    },
+  });
+  if (error) throw mapError(error);
+}
+
 export async function logout(): Promise<void> {
   const { error } = await supabase.auth.signOut({ scope: 'local' });
   if (error) throw mapError(error);
@@ -280,6 +311,34 @@ export async function verifyEmailLink(link: EmailLink): Promise<void> {
     // Το Supabase επιβεβαιώνει το email πριν κάνει redirect εδώ. Αν το link ανοίχτηκε από άλλη
     // συσκευή/browser δεν μπορεί να δημιουργηθεί session, αλλά ο λογαριασμός είναι ήδη ενεργός.
     if (error && !verifierMissing) throw mapError(error);
+  } finally {
+    clearAuthParamsFromUrl();
+  }
+}
+
+/**
+ * Ολοκλήρωση σύνδεσης με Google/Apple: ανταλλάσσει το `?code=` που γύρισε το Supabase με session.
+ * Αν ο χρήστης ακύρωσε ή ο πάροχος απέτυχε, το Supabase γυρνά με `?error=…` αντί για code.
+ */
+export async function completeSocialLogin(link: EmailLink): Promise<AuthUser> {
+  if (link.errorCode) {
+    clearAuthParamsFromUrl();
+    throw new AuthError(link.errorCode === 'access_denied' ? 'social_cancelled' : 'social_failed');
+  }
+  if (!link.code) throw new AuthError('social_failed');
+  setRememberMe(true);
+  try {
+    const { error } = await consumeLink(link, 'signup');
+    if (error) {
+      const mapped = mapError(error);
+      // Τα προβλήματα δικτύου/ορίων δείχνουν τα δικά τους μηνύματα· τα υπόλοιπα είναι αποτυχία σύνδεσης.
+      throw mapped.code === 'server_error' || mapped.code === 'too_many_attempts'
+        ? mapped
+        : new AuthError('social_failed');
+    }
+    const { data, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError || !data.session) throw new AuthError('social_failed');
+    return toAuthUser(data.session.user);
   } finally {
     clearAuthParamsFromUrl();
   }

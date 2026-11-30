@@ -363,6 +363,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   ...authSeo('/verify-email', 'verify-email', AUTH_STRINGS.seo.verifyEmail),
   ...authSeo('/verify-otp', 'verify-otp', AUTH_STRINGS.seo.otp),
   ...authSeo('/account', 'account', AUTH_STRINGS.seo.account),
+  ...authSeo('/auth/callback', 'auth-callback', AUTH_STRINGS.seo.callback),
 };
 
 export const NOT_FOUND_SEO: PageSeo = {
