@@ -12,10 +12,15 @@ const OUT = join(__dirname, '..', 'frontend', 'public', 'sitemap.xml');
 
 const PRIORITY = {
   '/': '1.0',
+  '/proetoimasia': '0.9',
   '/quiz': '0.9',
   '/flashcards': '0.9',
   '/paliathemata': '0.9',
+  '/online-mathimata': '0.9',
+  '/gloglossa': '0.85',
+  '/learn-glossa': '0.85',
   '/methodologies': '0.85',
+  '/askiseis': '0.85',
   '/algorithms': '0.85',
 };
 

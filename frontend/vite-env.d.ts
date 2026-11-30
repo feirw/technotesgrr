@@ -12,6 +12,8 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_ANON_KEY?: string;
   /** Public site URL for auth emails, e.g. https://www.technotes.gr (no trailing slash). */
   readonly VITE_SITE_URL?: string;
+  /** Google Search Console HTML tag token. */
+  readonly VITE_GOOGLE_SITE_VERIFICATION?: string;
 }
 
 interface ImportMeta {

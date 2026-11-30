@@ -28,6 +28,9 @@ export const MENU_ICONS = {
   meteggrafes: `${HP}/49.png`,
   vivlia: `${HP}/50.png`,
   prosanatolismosPliroforikis: `${HP}/23.png`,
+  onlineLessons: `${HP}/18.png`,
+  learnGlossa: `${HP}/14.png`,
+  askiseis: `${HP}/19.png`,
 } as const;
 
 /** Εικονίδια σημειώσεων στη σελίδα Σχολών. */
@@ -98,7 +101,6 @@ export function menuIconWebpSrc(pngSrc: string): string {
 }
 
 const CRITICAL_NAV_ICON_PNGS = [
-  MENU_ICONS.home,
   MENU_ICONS.about,
   MENU_ICONS.announcements,
   MENU_ICONS.faq,
@@ -211,6 +213,9 @@ const PAGE_MENU_ICON_LABELS: Record<MenuIconKey, string> = {
   meteggrafes: 'Μεταγγραφές',
   vivlia: 'Βιβλία',
   prosanatolismosPliroforikis: 'Προσανατολισμός Πληροφορικής',
+  onlineLessons: 'Online Μαθήματα',
+  learnGlossa: 'Learn Glossa',
+  askiseis: 'Ασκήσεις',
 };
 
 export const PageMenuIcon: React.FC<{

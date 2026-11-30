@@ -1,23 +1,13 @@
-﻿import React, { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+﻿import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { motion, MotionConfig, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
 import { MENU_ICONS, MenuIconImg } from '@/data/menuIcons';
 import { getPreferredTheme } from '@/utils/theme';
 import { OptimizedImg } from '@/components/shared/OptimizedImg';
-// import { getBackendUrl } from '@/utils/backendUrl';
-// import { apiFetch } from '@/utils/apiClient';
-// import { FiSend } from 'react-icons/fi';
+import { HOME_FAQ } from '@/data/homeFaq';
 
 // --- Types & Interfaces ---
-
-// interface ContactFormState {
-//   firstName: string;
-//   lastName: string;
-//   email: string;
-//   message: string;
-//   website: string;
-// }
 
 interface Review {
   name: string;
@@ -37,17 +27,6 @@ interface FeatureCategory {
   items: FeatureCategoryItem[];
 }
 
-// interface ContactResponse {
-//   message: string;
-//   submission_id: number;
-//   email_sent?: boolean;
-// }
-
-interface FaqItem {
-  question: string;
-  answer: string;
-}
-
 // ---------- MOCK DATA ----------
 
 function heroSrcSet(basename: 'hero-light' | 'hero-dark'): string {
@@ -60,6 +39,12 @@ const HERO_LIGHT_SRC = '/images/home%20page/hero-light-1920.webp';
 const HERO_DARK_SRC = '/images/home%20page/hero-dark-1920.webp';
 const HERO_LIGHT_SRCSET = heroSrcSet('hero-light');
 const HERO_DARK_SRCSET = heroSrcSet('hero-dark');
+
+const SHOWCASE_VIDEOS = [
+  '/videos/v24044gl0000d8dc50vog65ursbvt0u0.MP4',
+  '/videos/v24044gl0000d8ptjgnog65tm9lv8qug.MP4',
+  '/videos/v24044gl0000d93vpsfog65oopq68cbg.MP4',
+];
 
 const reviewsData: Review[] = [
   {
@@ -98,8 +83,10 @@ const featureCategoriesData: FeatureCategory[] = [
     title: 'Για πριν τις πανελλήνιες',
     desc: 'Όλα τα εργαλεία μελέτης και εξάσκησης για να φτάσεις προετοιμασμένος/η στις εξετάσεις.',
     items: [
+      { label: 'Online Μαθήματα', path: '/online-mathimata', iconSrc: MENU_ICONS.onlineLessons },
       { label: 'Flashcards', path: '/flashcards', iconSrc: MENU_ICONS.flashcards },
       { label: 'Quiz', path: '/quiz', iconSrc: MENU_ICONS.quiz },
+      { label: 'Ασκήσεις', path: '/askiseis', iconSrc: MENU_ICONS.askiseis },
       { label: 'Παλιά Θέματα', path: '/paliathemata', iconSrc: MENU_ICONS.paliathemata },
       { label: 'Μεθοδολογίες', path: '/methodologies', iconSrc: MENU_ICONS.methodologies },
       { label: 'Οπτικοποίηση δομών', path: '/domes-dedomenon', iconSrc: MENU_ICONS.dataStructures },
@@ -126,40 +113,7 @@ const featureCategoriesData: FeatureCategory[] = [
   },
 ];
 
-const faqData: FaqItem[] = [
-  {
-    question: 'Είναι δωρεάν η πλατφόρμα;',
-    answer:
-      "Ναι! Το technotesgr είναι εντελώς δωρεάν για όλους τους μαθητές της Γ' Λυκείου. Στόχος μας είναι να βοηθήσουμε όσο το δυνατόν περισσότερους μαθητές να προετοιμαστούν για τις Πανελλαδικές εξετάσεις.",
-  },
-  {
-    question: 'Καλύπτει όλη την ύλη της Πληροφορικής;',
-    answer:
-      "Ναι! Τα flashcards και τα quiz μας καλύπτουν αναλυτικά όλη την ύλη του σχολικού βιβλίου Πληροφορικής Γ' Λυκείου.",
-  },
-  {
-    question: 'Πώς μπορώ να παρακολουθήσω την πρόοδό μου;',
-    answer:
-      'Μέσα από τα quiz και τα flashcards μπορείς να δεις τις απαντήσεις σου και να εντοπίσεις τα σημεία που χρειάζονται περισσότερη μελέτη. Κάθε quiz σου δίνει άμεσο feedback.',
-  },
-  {
-    question: 'Μπορώ να χρησιμοποιήσω την πλατφόρμα από το κινητό μου;',
-    answer:
-      'Απολύτως! Η πλατφόρμα είναι πλήρως responsive και λειτουργεί άψογα σε κινητά, tablets και υπολογιστές.',
-  },
-  {
-    question: 'Πόσο συχνά ενημερώνεται το περιεχόμενο;',
-    answer:
-      'Ενημερώνουμε τακτικά το περιεχόμενο με νέα quiz, flashcards και βελτιωμένες σημειώσεις.',
-  },
-  {
-    question: 'Μπορώ να κάνω ερωτήσεις αν δυσκολευτώ;',
-    answer:
-      'Φυσικά! Μπορείς να επικοινωνήσεις μαζί μας μέσω της φόρμας επικοινωνίας ή μέσω των social media μας. Θα χαρούμε να σε βοηθήσουμε!',
-  },
-];
-
-// const BACKEND_URL = getBackendUrl();
+const faqData = HOME_FAQ;
 
 /** Κοραλί (ζεστό): κύριο `#ff8f8e`, accent `#ff6b7a`, hover `#e85563`, ανοιχτό `#ffb0a4`. */
 
@@ -223,11 +177,7 @@ const Section: React.FC<SectionProps> = ({
   </section>
 );
 
-interface CategoryCardProps extends FeatureCategory {
-  onNavigate: (path: string) => void;
-}
-
-const CategoryCard: React.FC<CategoryCardProps> = ({ title, desc, items, onNavigate }) => (
+const CategoryCard: React.FC<FeatureCategory> = ({ title, desc, items }) => (
   <motion.div
     className="group relative bg-white dark:bg-[#3a2658] rounded-3xl shadow-xl p-8 sm:p-10 border border-[#f07f97]/35 dark:border-[#f07f97]/25 overflow-hidden"
     initial={{ opacity: 0, y: 30 }}
@@ -248,17 +198,18 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, desc, items, onNavig
 
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
         {items.map((item) => (
-          <button
+          <Link
             key={item.label}
-            type="button"
-            onClick={() => onNavigate(item.path)}
+            to={item.path}
+            target="_blank"
+            rel="noopener noreferrer"
             className="flex flex-col items-center gap-2 rounded-2xl border border-[#f07f97]/25 dark:border-white/10 bg-coral-wash/60 dark:bg-white/5 hover:bg-[#f07f97]/15 dark:hover:bg-[#f07f97]/15 hover:border-[#f07f97] px-3 py-4 text-center transition-colors"
           >
             <MenuIconImg src={item.iconSrc} className="w-10 h-10 sm:w-12 sm:h-12" loading="lazy" fetchPriority="low" />
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-100 leading-tight">
               {item.label}
             </span>
-          </button>
+          </Link>
         ))}
       </div>
     </div>
@@ -298,6 +249,139 @@ const HeroBackground: React.FC = () => {
   );
 };
 
+interface VideoShowcaseCardProps {
+  src: string;
+  index: number;
+  isPlaying: boolean;
+  onActivate: () => void;
+  onDeactivate: () => void;
+}
+
+const VideoShowcaseCard: React.FC<VideoShowcaseCardProps> = ({
+  src,
+  index,
+  isPlaying,
+  onActivate,
+  onDeactivate,
+}) => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [muted, setMuted] = useState(true);
+  const [shouldLoad, setShouldLoad] = useState(false);
+
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setShouldLoad(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '200px 0px', threshold: 0.01 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !shouldLoad) return;
+    video.muted = isPlaying ? muted : true;
+    if (isPlaying) {
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  }, [isPlaying, shouldLoad, muted]);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.muted = !video.muted;
+    setMuted(video.muted);
+  };
+
+  return (
+    <motion.div
+      ref={wrapRef}
+      className="relative group mx-auto w-full max-w-[300px]"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.6, delay: index * 0.12 }}
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') onActivate();
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') onDeactivate();
+      }}
+      onClick={onActivate}
+    >
+      {/* Pink frame */}
+      <div className="relative rounded-[1.75rem] border-[6px] border-[#f07f97] bg-black overflow-hidden shadow-2xl shadow-[#f07f97]/40 aspect-[9/16] transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]">
+        <video
+          ref={videoRef}
+          src={shouldLoad ? src : undefined}
+          className="w-full h-full object-cover"
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          onLoadedData={(e) => {
+            if (!isPlaying) e.currentTarget.pause();
+          }}
+        />
+
+        {/* Top sheen for legibility */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/50 to-transparent" />
+
+        {/* Sound toggle */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            toggleSound();
+          }}
+          aria-label={muted ? 'Ενεργοποίηση ήχου' : 'Σίγαση'}
+          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#e06d88] flex items-center justify-center shadow-md backdrop-blur-sm transition-colors z-10"
+        >
+          {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+        </button>
+
+        {/* Brand badge */}
+        <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex justify-center">
+          <span className="px-3 py-1 rounded-full bg-[#f07f97] text-white text-xs font-black shadow-lg tracking-wide">
+            technotesgr
+          </span>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+const VideoShowcase: React.FC = () => {
+  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
+
+  return (
+    <Section id="videos" title="Tips">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 place-items-center">
+        {SHOWCASE_VIDEOS.map((src, idx) => (
+          <VideoShowcaseCard
+            key={src}
+            src={src}
+            index={idx}
+            isPlaying={playingIndex === idx}
+            onActivate={() => setPlayingIndex(idx)}
+            onDeactivate={() => setPlayingIndex((cur) => (cur === idx ? null : cur))}
+          />
+        ))}
+      </div>
+    </Section>
+  );
+};
+
 const REVIEW_STARS_IMG = '/images/home%20page/stars-removebg-preview.png';
 
 const StarRating: React.FC<{ value?: number }> = ({ value = 0 }) => {
@@ -330,7 +414,9 @@ const StarRating: React.FC<{ value?: number }> = ({ value = 0 }) => {
   );
 };
 
-interface FAQItemProps extends FaqItem {
+interface FAQItemProps {
+  question: string;
+  answer: string;
   index: number;
 }
 
@@ -390,31 +476,6 @@ const FAQItem: React.FC<FAQItemProps> = ({ question, answer, index }) => {
 // ---------- Main Component ----------
 
 const HomePage: React.FC = () => {
-  const navigate = useNavigate();
-
-  // Contact form state (προσωρινά απενεργοποιημένη η φόρμα)
-  /*
-  const [contactForm, setContactForm] = useState<ContactFormState>({
-    firstName: '',
-    lastName: '',
-    email: '',
-    message: '',
-    website: '',
-  });
-
-  const [contactSubmitting, setContactSubmitting] = useState(false);
-  const [contactSuccess, setContactSuccess] = useState(false);
-  const [contactError, setContactError] = useState('');
-  const [contactSuccessMessage, setContactSuccessMessage] = useState('');
-
-  const firstId = useId();
-  const lastId = useId();
-  const emailId = useId();
-  const msgId = useId();
-  const successId = useId();
-  const errorId = useId();
-  */
-
   const [reviewIndex, setReviewIndex] = useState(0);
   const [reviewDirection, setReviewDirection] = useState(1);
 
@@ -428,120 +489,40 @@ const HomePage: React.FC = () => {
     setReviewIndex((i) => (i - 1 + reviewCount) % reviewCount);
   }, [reviewCount]);
 
-  // (Take a breath moved to the top navbar in MainLayout)
-
-  /*
-  const handleContactInputChange = useCallback(
-    (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-      const { name, value } = e.target;
-      setContactForm((prev) => ({ ...prev, [name]: value }));
-      if (contactError) setContactError('');
-    },
-    [contactError]
-  );
-
-  const validate = useCallback((): string | null => {
-    if (contactForm.website) return 'Spam detected.';
-    if (!contactForm.firstName.trim() || !contactForm.email.trim() || !contactForm.message.trim())
-      return 'Συμπλήρωσε όνομα, email και μήνυμα.';
-
-    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-    if (!emailRegex.test(contactForm.email))
-      return 'Το email δεν φαίνεται έγκυρο. Παρακαλώ ελέγξτε τη μορφή (π.χ. user@example.com).';
-
-    return null;
-  }, [contactForm]);
-
-  const handleContactSubmit = useCallback(
-    async (e: React.FormEvent) => {
-      e.preventDefault();
-      setContactError('');
-      const err = validate();
-      if (err) {
-        setContactError(err);
-        return;
-      }
-
-      setContactSubmitting(true);
-
-      try {
-        const data = await apiFetch<ContactResponse>(`${BACKEND_URL}/api/contact`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          timeoutMs: 10000,
-          retries: 1,
-          body: JSON.stringify({
-            firstName: contactForm.firstName.trim(),
-            lastName: contactForm.lastName.trim(),
-            email: contactForm.email.trim(),
-            message: contactForm.message.trim(),
-          }),
-        });
-        setContactSuccess(true);
-        setContactSuccessMessage(
-          data?.email_sent
-            ? '✓ Το μήνυμά σου στάλθηκε και ενημερώθηκε η ομάδα μας με email.'
-            : '✓ Το μήνυμά σου καταχωρήθηκε επιτυχώς. Θα σου απαντήσουμε σύντομα.'
-        );
-        setContactForm({
-          firstName: '',
-          lastName: '',
-          email: '',
-          message: '',
-          website: '',
-        });
-        setTimeout(() => {
-          setContactSuccess(false);
-          setContactSuccessMessage('');
-        }, 5000);
-      } catch (err) {
-        console.error('Error:', err);
-        const detail = err instanceof Error ? err.message : '';
-        setContactError(detail || 'Κάτι πήγε στραβά. Προσπάθησε ξανά.');
-      } finally {
-        setContactSubmitting(false);
-      }
-    },
-    [contactForm, validate]
-  );
-  */
-
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen transition-colors duration-500 bg-[#F1A3B5] dark:bg-[#2d1c48]">
         {/* 🚀 HERO SECTION 🚀 */}
-        <section className="relative w-full min-h-[80vh] sm:min-h-screen flex items-start justify-center overflow-hidden">
+        <section className="relative w-full min-h-[80vh] sm:min-h-screen flex items-center justify-center overflow-hidden">
           <HeroBackground />
-          <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center pt-16 sm:pt-24 pb-16">
-            <h1
-              className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black mb-4 sm:mb-6 text-[#f07f97] drop-shadow-lg leading-tight tracking-tight"
-            >
+          <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center py-16 sm:py-20 -translate-y-16 sm:-translate-y-24 md:-translate-y-28">
+            <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black mb-4 sm:mb-6 text-[#f07f97] drop-shadow-lg leading-tight tracking-tight">
               Technotes
             </h1>
 
             <p
               className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-700 dark:text-gray-200 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed"
             >
-              Η <span className="font-bold text-[#f07f97]">ιδανική πλατφόρμα</span> προετοιμασίας
-              για τις πανελλήνιες,εντελώς <span className="font-bold text-[#00000]"> ΔΩΡΕΑΝ!</span>
+              Η <span className="font-bold text-black dark:text-white">ιδανική πλατφόρμα</span> προετοιμασίας
+              για τις Πανελλήνιες Πληροφορικής, εντελώς{' '}
+              <span className="font-bold text-[#00000]">ΔΩΡΕΑΝ!</span>
             </p>
 
             <div className="flex items-center justify-center">
-              <motion.button
-                className="relative inline-flex items-center gap-3 px-10 py-5 text-lg sm:text-xl bg-[#f07f97] hover:bg-[#e06d88] text-white font-extrabold rounded-full shadow-xl transition-colors transition-transform hover:-translate-y-1"
-                onClick={() => navigate('/quiz')}
-                whileTap={{ scale: 0.98 }}
-              >
-                <span>Ξεκίνα την προετοιμασία</span>
-                <span
-                  className="absolute inset-0 rounded-full ring-2 ring-[#f07f97]/55 animate-pulse"
-                  aria-hidden="true"
-                />
-              </motion.button>
-            </div>          </div>
+              <motion.div whileTap={{ scale: 0.98 }}>
+                <Link
+                  to="/proetoimasia"
+                  className="hero-cta-glow relative inline-flex items-center gap-3 px-10 py-5 text-lg sm:text-xl bg-white hover:bg-[#fff5f8] text-[#e06d88] font-extrabold rounded-full transition-colors transition-transform hover:-translate-y-1"
+                >
+                  <span>Ξεκίνα την προετοιμασία</span>
+                </Link>
+              </motion.div>
+            </div>
+          </div>
         </section>
 
-        {/* Take a breath relocated to navbar (MainLayout) */}
+        {/* Video Showcase Section */}
+        <VideoShowcase />
 
         {/* Features Section */}
         <Section
@@ -551,14 +532,7 @@ const HomePage: React.FC = () => {
         >
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
             {featureCategoriesData.map((category) => (
-              <CategoryCard
-                key={category.title}
-                {...category}
-                onNavigate={(path) => {
-                  window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-                  navigate(path);
-                }}
-              />
+              <CategoryCard key={category.title} {...category} />
             ))}
           </div>
         </Section>
@@ -599,7 +573,7 @@ const HomePage: React.FC = () => {
                       "{reviewsData[reviewIndex].description}"
                     </p>
                     <p className="text-[#f07f97] font-bold mt-4 mb-1 text-right">
-                      — {reviewsData[reviewIndex].name}
+                      {reviewsData[reviewIndex].name}
                     </p>
                   </motion.div>
                 </AnimatePresence>
@@ -635,17 +609,6 @@ const HomePage: React.FC = () => {
             ))}
           </div>
         </Section>
-
-        {/* Contact Section — προσωρινά απενεργοποιημένη
-        <Section
-          id="contact"
-          title="Επικοινώνησε μαζί μας"
-          subtitle="Έχεις απορίες ή προτάσεις; Στείλε μας μήνυμα!"
-          withGradient
-        >
-          ...
-        </Section>
-        */}
       </div>
     </MotionConfig>
   );

@@ -3,7 +3,6 @@ import { Navigate, useLocation } from 'react-router-dom';
 
 // Home is eager so refresh on "/" paints immediately (no extra chunk wait).
 import HomePage from '@/pages/public/HomePage';
-import AuthTestScreen from '@/pages/public/TestAuth';
 const AboutPage = lazy(() => import('@/pages/public/AboutMe'));
 const PrivacyPolicyPage = lazy(() => import('@/pages/public/PrivacyPolicyPage'));
 const DataProtectionPage = lazy(() => import('@/pages/public/DataProtectionPage'));
@@ -20,6 +19,10 @@ const VerifyEmailPage = lazy(() => import('@/pages/public/auth/VerifyEmailPage')
 const VerifyOtpPage = lazy(() => import('@/pages/public/auth/VerifyOtpPage'));
 const AccountPage = lazy(() => import('@/pages/public/auth/AccountPage'));
 const AuthCallbackPage = lazy(() => import('@/pages/public/auth/AuthCallbackPage'));
+const PrepPage = lazy(() => import('@/pages/public/PrepPage'));
+const LearnGlossaPage = lazy(() => import('@/pages/public/LearnGlossaPage'));
+const AskiseisPage = lazy(() => import('@/pages/public/AskiseisPage'));
+const CommunityPage = lazy(() => import('@/pages/public/CommunityPage'));
 
 // User Pages (Protected)
 const loadQuizPage = () => import('@/pages/private/QuizPage');
@@ -54,6 +57,7 @@ const CsCareerPathPage = lazy(() => import('@/pages/private/CsCareerPathPage'));
 const MixanografikoPage = lazy(() => import('@/pages/private/MixanografikoPage'));
 const AntistoixiesSxolonPage = lazy(() => import('@/pages/private/AntistoixiesSxolonPage'));
 const MeteggrafesPage = lazy(() => import('@/pages/private/MeteggrafesPage'));
+const OnlineLessonsPage = lazy(() => import('@/pages/private/OnlineLessonsPage'));
 
 // Type Definition
 export type RouteConfig = {
@@ -94,6 +98,10 @@ const routes: RouteConfig[] = [
     element: <GloglossaEmbedPage />,
   },
   {
+    path: '/learn-glossa',
+    element: <LearnGlossaPage />,
+  },
+  {
     path: '/vivlia',
     element: <VivliaPage />,
   },
@@ -112,6 +120,14 @@ const routes: RouteConfig[] = [
   {
     path: '/faq',
     element: <FaqPage />,
+  },
+  {
+    path: '/community',
+    element: <CommunityPage />,
+  },
+  {
+    path: '/proetoimasia',
+    element: <PrepPage />,
   },
   {
     path: '/quiz',
@@ -167,7 +183,7 @@ const routes: RouteConfig[] = [
   },
   {
     path: '/askiseis',
-    element: <Navigate to="/" replace />,
+    element: <AskiseisPage />,
   },
   {
     path: '/thank-you',
@@ -197,11 +213,11 @@ const routes: RouteConfig[] = [
     path: '/meteggrafes',
     element: <MeteggrafesPage />,
   },
-
   {
-    path: '/test-auth',
-    element: <AuthTestScreen />,
+    path: '/online-mathimata',
+    element: <OnlineLessonsPage />,
   },
+
   { path: '/login', element: <LoginPage /> },
   { path: '/signup', element: <SignupPage /> },
   { path: '/forgot-password', element: <ForgotPasswordPage /> },
@@ -210,6 +226,10 @@ const routes: RouteConfig[] = [
   { path: '/verify-otp', element: <VerifyOtpPage /> },
   { path: '/account', element: <AccountPage /> },
   { path: '/auth/callback', element: <AuthCallbackPage /> },
+  {
+    path: '/test-auth',
+    element: <Navigate to="/login" replace />,
+  },
 
   {
     path: '*',

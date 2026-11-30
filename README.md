@@ -12,7 +12,7 @@
 
 Η **σύνδεση χρηστών είναι απενεργοποιημένη** στο μενού. Πρόοδος quiz / flashcards / study timer μένει στο `localStorage`. Αν κάποιος είναι συνδεδεμένος, το ίδιο state συγχρονίζεται στο `/api/progress/{key}`.
 
-Η φόρμα επικοινωνίας στην αρχική είναι επίσης απενεργοποιημένη. Επικοινωνία μέσω [Instagram](https://instagram.com/technotesgr) / Discord.
+Επικοινωνία μέσω [Instagram](https://instagram.com/technotesgr) / Discord.
 
 ## Quick start
 
@@ -36,7 +36,7 @@ bun run build    # production build → frontend/build
 
 ### Backend (προαιρετικό)
 
-Χρειάζεται μόνο για auth, sync προόδου, υποβολή προσανατολισμού, leaderboard, contact και AI endpoints.
+Χρειάζεται μόνο για auth, sync προόδου, υποβολή προσανατολισμού, leaderboard και AI endpoints.
 
 ```bash
 cd backend
@@ -60,6 +60,7 @@ API: **http://localhost:8001** · Python 3.12 (`runtime.txt`).
 |--------|------|----------|
 | Quiz | `/quiz` | Κεφάλαια ύλης από `src/data/quizzes/`. Συνέχεια από την πρώτη αναπάντητη. |
 | Flashcards | `/flashcards` | Κεφάλαια από `src/data/flashcards/`. |
+| Ασκήσεις | `/askiseis` | Ασκήσεις ανά κατηγορία θέματος (Θέμα Γ) σε PDF. |
 | Μεθοδολογίες | `/methodologies` | Σημειώσεις / παραδείγματα ΑΕΠΠ. |
 | Δομές δεδομένων | `/domes-dedomenon` | Interactive visualizer: δέντρα, BST, λίστες, γράφοι. |
 | Παλιά θέματα | `/paliathemata` | PDFs (κανονικές, επαναληπτικές, ΟΕΦΕ, τράπεζα θεμάτων). |
@@ -68,8 +69,6 @@ API: **http://localhost:8001** · Python 3.12 (`runtime.txt`).
 | Study Timer | `/study-timer` | Χρόνος μελέτης και ημερήσιος στόχος. |
 | Διερμηνευτής ΓΛΩΣΣΑΣ | `/gloglossa` | Link στο [didactics.gr/glossa](https://www.didactics.gr/glossa). |
 | Σχολικά βιβλία | `/vivlia` | PDF βιβλίο μαθητή + συμπληρωματικό υλικό. |
-
-Η παλιά ενότητα **Ασκήσεις** (`/askiseis`) ανακατευθύνει στην αρχική.
 
 ### Σχολές (μετά τις Πανελλήνιες)
 
@@ -120,7 +119,7 @@ python scripts/generate_<school>_curriculum.py
 | `GEMINI_MODEL` | Default: `gemini-2.5-flash` |
 | `PORT` | Default: `8001` |
 | `CORS_ORIGINS` | Extra origins (comma-separated). Το `server.py` επιτρέπει ήδη `.gr` / `.com` + local. |
-| `SMTP_*`, `CONTACT_RECEIVER_EMAIL` | Email για contact / reset password (αν ρυθμιστούν) |
+| `SMTP_*` | Email για reset password (αν ρυθμιστεί) |
 
 Πλήρης λίστα: `backend/.env.example`.
 
