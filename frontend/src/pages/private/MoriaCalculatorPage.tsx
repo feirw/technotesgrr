@@ -420,6 +420,7 @@ const MoriaCalculatorPage: React.FC = () => {
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="π.χ. ΟΠΑ, Αθήνα, Πάτρα, Αγγλικά..."
+                aria-label="Αναζήτηση σχολής"
                 className="w-full px-3 py-2 pl-9 rounded-xl border border-[#f07f97]/25 dark:border-white/15 bg-white dark:bg-[#3a2658] outline-none focus:border-[#f07f97]"
               />
               <Search className="absolute left-3 top-[2.15rem] w-4 h-4 text-gray-400" aria-hidden />

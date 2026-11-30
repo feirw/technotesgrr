@@ -6,6 +6,7 @@ import { MENU_ICONS, MenuIconImg } from '@/data/menuIcons';
 import { getPreferredTheme } from '@/utils/theme';
 import { OptimizedImg } from '@/components/shared/OptimizedImg';
 import { HOME_FAQ } from '@/data/homeFaq';
+import { useAuth } from '@/context/AuthContext';
 
 // --- Types & Interfaces ---
 
@@ -337,6 +338,7 @@ const FAQItem: React.FC<FAQItemProps> = ({ question, answer, index }) => {
 // ---------- Main Component ----------
 
 const HomePage: React.FC = () => {
+  const { user } = useAuth();
   const [reviewIndex, setReviewIndex] = useState(0);
   const [reviewDirection, setReviewDirection] = useState(1);
 
@@ -372,7 +374,7 @@ const HomePage: React.FC = () => {
             <div className="flex items-center justify-center">
               <motion.div whileTap={{ scale: 0.98 }}>
                 <Link
-                  to="/proetoimasia"
+                  to={user ? '/proetoimasia' : '/login?redirect=%2Fproetoimasia'}
                   className="hero-cta-glow relative inline-flex items-center gap-3 px-10 py-5 text-lg sm:text-xl bg-white hover:bg-[#fff5f8] text-[#e06d88] font-extrabold rounded-full transition-colors transition-transform hover:-translate-y-1"
                 >
                   <span>Ξεκίνα την προετοιμασία</span>
@@ -382,18 +384,15 @@ const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {/* Features Section */}
-        <Section
-          id="features"
-          title="Τι προσφέρουμε:"
-          
-        >
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
-            {featureCategoriesData.map((category) => (
-              <CategoryCard key={category.title} {...category} />
-            ))}
-          </div>
-        </Section>
+        {user && (
+          <Section id="features" title="Τι προσφέρουμε:">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
+              {featureCategoriesData.map((category) => (
+                <CategoryCard key={category.title} {...category} />
+              ))}
+            </div>
+          </Section>
+        )}
 
         {/* Reviews Section */}
         <Section id="reviews" title="Τι λένε οι μαθητές μας;">

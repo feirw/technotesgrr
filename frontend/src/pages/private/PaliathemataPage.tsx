@@ -385,10 +385,16 @@ const PaliathemataPage: React.FC = () => {
       : 'Αναζήτηση έτους...';
 
   const resultsLabel = mode.startsWith('eimaste-mesa')
-    ? 'περίοδοι'
+    ? filteredItems.length === 1
+      ? 'περίοδος'
+      : 'περίοδοι'
     : mode.startsWith('trapeza')
-      ? 'θέματα'
-      : 'χρονιές';
+      ? filteredItems.length === 1
+        ? 'θέμα'
+        : 'θέματα'
+      : filteredItems.length === 1
+        ? 'χρονιά'
+        : 'χρονιές';
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-coral-wash via-white to-coral-wash dark:from-[#2d1c48] dark:via-[#2d1c48] dark:to-[#1a1028]">
@@ -505,6 +511,7 @@ const PaliathemataPage: React.FC = () => {
               <input
                 type="text"
                 placeholder={searchPlaceholder}
+                aria-label={searchPlaceholder.replace(/\.\.\.$/, '')}
                 value={searchQuery}
                 onChange={handleSearchChange}
                 className="w-full px-4 py-3 pl-11 pr-10 rounded-xl border-2 border-coral-accent/25 dark:border-white/15 focus:border-coral-accent focus:ring-2 focus:ring-coral-accent/25 outline-none transition-all bg-white dark:bg-[#2d1c48] text-gray-900 dark:text-white"
@@ -528,7 +535,7 @@ const PaliathemataPage: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm">
             <div className="text-gray-600 dark:text-gray-400">
-              Βρέθηκαν{' '}
+              {filteredItems.length === 1 ? 'Βρέθηκε' : 'Βρέθηκαν'}{' '}
               <span className="font-bold text-coral-accent dark:text-coral-light">
                 {filteredItems.length}
               </span>{' '}

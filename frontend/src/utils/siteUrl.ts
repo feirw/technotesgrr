@@ -19,10 +19,21 @@ function configuredSiteUrl(): string {
   return typeof v === 'string' && v.trim().length > 0 ? v.trim().replace(/\/+$/, '') : '';
 }
 
+/**
+ * Το site σερβίρεται στο www (το apex technotes.gr κάνει redirect εκεί). Αν η ρύθμιση περιέχει το apex
+ * (π.χ. VITE_SITE_URL=https://technotes.gr στο Netlify), τα canonical / og:url / sitemap links και τα
+ * redirect URLs του auth θα έδειχναν σε διαφορετικό host από αυτό που υπάρχει στο στατικό HTML και στο
+ * Supabase allow-list. Το κανονικοποιούμε εδώ ώστε η σωστή τιμή να μην εξαρτάται από τη ρύθμιση του hosting.
+ */
+const APEX_TO_WWW: Record<string, string> = { 'technotes.gr': 'www.technotes.gr' };
+
 function parseSiteOrigin(raw: string): string {
   try {
     const withScheme = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
-    return new URL(withScheme).origin.replace(/\/+$/, '');
+    const url = new URL(withScheme);
+    const canonicalHost = APEX_TO_WWW[url.hostname.toLowerCase()];
+    if (canonicalHost) url.hostname = canonicalHost;
+    return url.origin.replace(/\/+$/, '');
   } catch {
     return raw.replace(/\/+$/, '');
   }

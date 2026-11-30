@@ -654,10 +654,10 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
           <motion.div {...fadeIn} className="text-center md:text-left md:pr-6">
             <h3 className="text-lg font-extrabold text-black dark:text-gray-100 mb-3">Νομικά</h3>
             <div className="flex flex-col gap-2 text-black dark:text-gray-100 text-sm md:items-start md:mx-0 mx-auto max-w-xs md:max-w-none">
-              <NavLink to="/privacy-policy" className="hover:opacity-80 transition-opacity">
+              <NavLink to="/privacy-policy" className="min-h-6 hover:opacity-80 transition-opacity">
                 Όροι Χρήσης & Πολιτική Απορρήτου
               </NavLink>
-              <NavLink to="/data" className="hover:opacity-80 transition-opacity">
+              <NavLink to="/data" className="min-h-6 hover:opacity-80 transition-opacity">
                 Προστασία Προσωπικών Δεδομένων
               </NavLink>
               <span className="text-xs text-black dark:text-gray-100">
@@ -679,7 +679,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 href="https://instagram.com/technotesgr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:opacity-80 transition-opacity justify-center"
+                className="inline-flex min-h-6 items-center gap-2 hover:opacity-80 transition-opacity justify-center"
               >
                 <Instagram className="w-4 h-4" /> <span>Instagram</span>
               </a>
@@ -687,7 +687,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 href="https://tiktok.com/@technotesgr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:opacity-80 transition-opacity justify-center"
+                className="inline-flex min-h-6 items-center gap-2 hover:opacity-80 transition-opacity justify-center"
               >
                 <Music2 className="w-4 h-4" /> <span>TikTok</span>
               </a>
@@ -695,7 +695,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 href="https://www.linkedin.com/company/technotesgr/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:opacity-80 transition-opacity justify-center"
+                className="inline-flex min-h-6 items-center gap-2 hover:opacity-80 transition-opacity justify-center"
               >
                 <Linkedin className="w-4 h-4" /> <span>LinkedIn</span>
               </a>
@@ -703,7 +703,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 href="https://www.youtube.com/@technotesgr-elenizafeiri"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:opacity-80 transition-opacity justify-center"
+                className="inline-flex min-h-6 items-center gap-2 hover:opacity-80 transition-opacity justify-center"
               >
                 <Youtube className="w-4 h-4" /> <span>YouTube</span>
               </a>
@@ -711,7 +711,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 href={DISCORD_INVITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 hover:opacity-80 transition-opacity justify-center"
+                className="inline-flex min-h-6 items-center gap-2 hover:opacity-80 transition-opacity justify-center"
               >
                 <FaDiscord className="w-4 h-4" /> <span>Discord</span>
               </a>

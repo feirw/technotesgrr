@@ -11,38 +11,44 @@ interface LeaderboardEntry {
 const LeaderboardPage: React.FC = () => {
   const [leaderboard, setLeaderboard] = useState<LeaderboardEntry[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  // Αποτυχία φόρτωσης ≠ κενό leaderboard: πριν, ένα σφάλμα δικτύου έδειχνε «δεν υπάρχουν συμμετοχές».
+  const [failed, setFailed] = useState<boolean>(false);
+  const [attempt, setAttempt] = useState<number>(0);
 
   useEffect(() => {
+    let cancelled = false;
     const fetchLeaderboard = async () => {
       let lastError: unknown = null;
-      try {
-        for (const base of getBackendUrlCandidates()) {
-          try {
-            const data = await apiFetch<{ leaderboard?: LeaderboardEntry[] }>(`${base}/api/leaderboard`, {
-              dedupeKey: `leaderboard:${base}`,
-              cacheKey: `leaderboard:${base}`,
-              cacheTtlMs: 30_000,
-              timeoutMs: 20_000,
-              retries: 1,
-            });
-            setLeaderboard(Array.isArray(data?.leaderboard) ? data.leaderboard : []);
-            return;
-          } catch (error) {
-            lastError = error;
-          }
+      for (const base of getBackendUrlCandidates()) {
+        try {
+          const data = await apiFetch<{ leaderboard?: LeaderboardEntry[] }>(`${base}/api/leaderboard`, {
+            dedupeKey: `leaderboard:${base}`,
+            cacheKey: `leaderboard:${base}`,
+            cacheTtlMs: 30_000,
+            timeoutMs: 20_000,
+            retries: 1,
+          });
+          if (cancelled) return;
+          setLeaderboard(Array.isArray(data?.leaderboard) ? data.leaderboard : []);
+          setFailed(false);
+          setLoading(false);
+          return;
+        } catch (error) {
+          lastError = error;
         }
-      } catch (error) {
-        lastError = error;
-      } finally {
-        if (lastError) {
-          console.error('Error fetching leaderboard:', lastError);
-        }
-        setLoading(false);
       }
+      if (cancelled) return;
+      console.error('Error fetching leaderboard:', lastError);
+      setFailed(true);
+      setLoading(false);
     };
 
-    fetchLeaderboard();
-  }, []);
+    setLoading(true);
+    void fetchLeaderboard();
+    return () => {
+      cancelled = true;
+    };
+  }, [attempt]);
 
   if (loading) {
     return (
@@ -63,7 +69,20 @@ const LeaderboardPage: React.FC = () => {
             Κορυφαίοι Παίκτες του Μήνα
           </h2>
 
-          {leaderboard.length === 0 ? (
+          {failed ? (
+            <div className="text-center py-4" role="alert">
+              <p className="text-gray-600 dark:text-gray-300 mb-4">
+                Δεν ήταν δυνατή η φόρτωση του leaderboard. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.
+              </p>
+              <button
+                type="button"
+                onClick={() => setAttempt((n) => n + 1)}
+                className="px-5 py-2 rounded-xl bg-pink-500 text-white font-semibold hover:bg-pink-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-500 focus-visible:ring-offset-2"
+              >
+                Δοκίμασε ξανά
+              </button>
+            </div>
+          ) : leaderboard.length === 0 ? (
             <p className="text-center text-gray-500 dark:text-gray-400 py-4">
               Δεν υπάρχουν ακόμα συμμετοχές σε αυτό το leaderboard.
             </p>

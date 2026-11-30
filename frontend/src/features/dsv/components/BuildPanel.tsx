@@ -53,6 +53,7 @@ export const BuildPanel: React.FC = () => {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Τιμή"
+          aria-label="Τιμή"
           inputMode="numeric"
         />
         <button
@@ -103,6 +104,7 @@ export const BuildPanel: React.FC = () => {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Τιμή"
+          aria-label="Τιμή"
           inputMode="numeric"
         />
         <button
@@ -275,6 +277,7 @@ export const BuildPanel: React.FC = () => {
           value={value}
           onChange={(e) => setValue(e.target.value)}
           placeholder="Τιμή"
+          aria-label="Τιμή"
           inputMode="numeric"
         />
         <button

@@ -4,6 +4,7 @@ import {
   decideAuthLinkPath,
   hasPendingRecoveryRequest,
   readEmailLink,
+  readLinkNotice,
 } from '@/lib/auth/authService';
 
 /**
@@ -15,6 +16,12 @@ const AuthEmailLinkHandler: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
+    // Πρώτος σύνδεσμος αλλαγής email: δεν υπάρχει code να ολοκληρωθεί, μόνο ενημερώνουμε τον χρήστη.
+    const notice = readLinkNotice();
+    if (notice) {
+      navigate('/account', { replace: true, state: { notice } });
+      return;
+    }
     const target = decideAuthLinkPath(
       location.pathname,
       readEmailLink(),

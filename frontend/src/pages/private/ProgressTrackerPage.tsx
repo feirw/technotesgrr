@@ -164,6 +164,7 @@ const ProgressTrackerPage: React.FC = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Αναζήτηση μαθήματος..."
+              aria-label="Αναζήτηση μαθήματος"
               className="w-full pl-10 pr-3 py-2.5 rounded-xl border-2 border-coral-accent/25 dark:border-white/15 bg-white dark:bg-[#2d1c48] dark:text-white focus:outline-none focus:border-coral-accent"
             />
           </div>

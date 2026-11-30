@@ -27,10 +27,12 @@ export const DataStructureVisualizer: React.FC = () => {
   return (
     <div className="min-h-[100dvh] bg-[#fff5f8] px-3 py-4 text-slate-900 dark:bg-[#2d1c48] dark:text-[#faf5ef] sm:px-6 sm:py-6">
       <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-3">
+        <h1 className="sr-only">Οπτικοποίηση Δομών Δεδομένων</h1>
         <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
           <select
             className="h-10 min-w-[220px] shrink-0 rounded-xl border border-[#ff97b2]/30 bg-white px-3 text-sm font-semibold dark:border-white/15 dark:bg-[#1a1028]"
             value={kind}
+            aria-label="Επιλογή δομής δεδομένων"
             onChange={(e) => setKind(e.target.value as StructureKind)}
           >
             {STRUCTURE_KINDS.map((k) => (

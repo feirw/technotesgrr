@@ -151,8 +151,10 @@ python scripts/build_corrector_knowledge.py
 1. **URL Configuration**: Site URL = `https://www.technotes.gr` και στα *Redirect URLs* τα
    `http://localhost:5173/**` και `https://www.technotes.gr/**`.
 2. **Sign In / Providers → Email**: το **Confirm email** πρέπει να είναι **ενεργό**. Αν είναι ανενεργό, οποιοσδήποτε
-   μπορεί να φτιάξει λογαριασμό με οποιοδήποτε email χωρίς επιβεβαίωση. Προαιρετικά ελάχιστο μήκος κωδικού 8 και
-   απαίτηση για πεζά, κεφαλαία, αριθμούς και σύμβολα (όπως ο έλεγχος στη φόρμα).
+   μπορεί να φτιάξει λογαριασμό με οποιοδήποτε email χωρίς επιβεβαίωση. Όρισε και **ελάχιστο μήκος κωδικού 8 με
+   απαίτηση για πεζά, κεφαλαία, αριθμούς και σύμβολα** (όπως ο έλεγχος στη φόρμα). Η φόρμα ελέγχει τους κανόνες, αλλά
+   όποιος καλεί απευθείας το API του Supabase παρακάμπτει τη φόρμα: χωρίς αυτή τη ρύθμιση ο server δέχεται κωδικούς
+   6 χαρακτήρων (δοκιμάστηκε στο production).
 3. **Email με Resend** (χωρίς αυτό το Supabase στέλνει μόνο σε μέλη της ομάδας σου και με πολύ χαμηλό όριο):
    1. Στο [Resend](https://resend.com/domains) πρόσθεσε το domain `technotes.gr` και βάλε στο DNS του domain τα
       records που δείχνει (SPF, DKIM). Περίμενε να γίνει **Verified**.
@@ -180,6 +182,9 @@ python scripts/build_corrector_knowledge.py
      το νέο email.
    - **Security notifications** (*Authentication → Emails → Notifications*): ενεργοποίησε τα μηνύματα ειδοποίησης για
      αλλαγή κωδικού και email, ώστε ο χρήστης να ενημερώνεται αν το κάνει κάποιος άλλος.
+   - **Secure password change** (*Authentication → Sign In / Providers → Email*): ενεργό. Η αλλαγή κωδικού ζητά
+     πρόσφατη σύνδεση, ώστε ένα κλεμμένο access token να μην αρκεί για να αλλάξει κάποιος τον κωδικό. Η φόρμα ζητά
+     «τρέχων κωδικό», αλλά αυτός ο έλεγχος γίνεται μόνο στο frontend· ο server τον επιβάλλει μόνο με αυτή τη ρύθμιση.
    - **Prevent use of leaked passwords** (*Authentication → Attack Protection*): ενεργό, αν το πλάνο το επιτρέπει.
    - **Time-box user sessions / Inactivity timeout** (*Authentication → Sessions*, μόνο σε Pro): προαιρετικά.
 
@@ -188,7 +193,9 @@ python scripts/build_corrector_knowledge.py
 Προσωπικά στοιχεία, ασφάλεια (αλλαγή κωδικού, ενεργές συσκευές), λήψη και διαγραφή δεδομένων, προτιμήσεις,
 βοήθεια και αναφορές προβλήματος. Χρειάζεται το migration `supabase/migrations/20261130160000_account_management.sql`
 (πίνακας `support_reports` και οι συναρτήσεις `my_sessions`, `revoke_my_session`, `export_my_data`,
-`delete_my_account`). Εφάρμοσέ το από το Supabase SQL Editor ή με `supabase db push`.
+`delete_my_account`). Εφάρμοσέ το από το Supabase SQL Editor ή με `supabase db push`. Μαζί εφάρμοσε και το
+`20261130170000_user_progress_size_limit.sql`, που βάζει όριο 2 MiB σε κάθε εγγραφή του `user_progress` (χωρίς αυτό
+ένας συνδεδεμένος χρήστης μπορεί να αποθηκεύσει αυθαίρετα μεγάλο JSON).
 
 - Οι αναφορές προβλήματος αποθηκεύονται στον πίνακα `support_reports` (Table Editor στο dashboard). Δεν στέλνονται με email.
 - Η διαγραφή λογαριασμού σβήνει τη γραμμή του `auth.users`· τα `profiles`, `user_progress`, `support_reports`,

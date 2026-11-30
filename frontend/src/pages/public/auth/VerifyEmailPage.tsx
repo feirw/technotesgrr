@@ -31,6 +31,7 @@ const VerifyEmailPage: React.FC = () => {
   const link = useMemo(() => readEmailLink(), []);
   const hasLink = hasEmailLink(link);
   const email = params.get('email') ?? '';
+  const canResend = email.trim() !== '';
   const redirect = safeRedirect(params.get('redirect'));
   const [view, setView] = useState<View>(hasLink ? 'verifying' : 'pending');
   const [linkError, setLinkError] = useState<string | null>(null);
@@ -120,11 +121,18 @@ const VerifyEmailPage: React.FC = () => {
         icon={Link2Off}
         iconTone="error"
         title={linkError ?? AUTH_STRINGS.errors.invalid_token}
+        subtitle={canResend ? undefined : S.noEmailHint}
       >
         <FormAlert tone="error" message={serverError} />
-        <div className="flex justify-center">
-          <ResendButton secondsLeft={cooldown.left} loading={resending} onResend={onResend} />
-        </div>
+        {canResend ? (
+          <div className="flex justify-center">
+            <ResendButton secondsLeft={cooldown.left} loading={resending} onResend={onResend} />
+          </div>
+        ) : (
+          // Το Supabase δεν στέλνει το email πίσω όταν ο σύνδεσμος έχει λήξει, άρα δεν υπάρχει
+          // διεύθυνση για «Αποστολή ξανά»: οδηγούμε τον χρήστη σε ροή που ζητά το email.
+          <ButtonLink to="/forgot-password">{S.newResetLink}</ButtonLink>
+        )}
         <AuthFooterLink linkText={AUTH_STRINGS.common.backToLogin} to="/login" />
       </AuthCard>
     );
@@ -134,16 +142,20 @@ const VerifyEmailPage: React.FC = () => {
         <FormAlert tone="error" message={serverError} />
         <FormAlert tone="success" message={notice} />
         <div className="flex flex-col items-center gap-1 text-sm text-gray-600 dark:text-gray-300">
-          <ResendButton secondsLeft={cooldown.left} loading={resending} onResend={onResend} />
-          <p>
-            {S.useCode}{' '}
-            <Link
-              to={otpHref}
-              className={`inline-flex min-h-11 items-center px-1 ${authLinkClass}`}
-            >
-              {S.useCodeLink}
-            </Link>
-          </p>
+          {canResend && (
+            <ResendButton secondsLeft={cooldown.left} loading={resending} onResend={onResend} />
+          )}
+          {canResend && (
+            <p>
+              {S.useCode}{' '}
+              <Link
+                to={otpHref}
+                className={`inline-flex min-h-11 items-center px-1 ${authLinkClass}`}
+              >
+                {S.useCodeLink}
+              </Link>
+            </p>
+          )}
         </div>
         <AuthFooterLink linkText={AUTH_STRINGS.common.backToLogin} to="/login" />
       </AuthCard>

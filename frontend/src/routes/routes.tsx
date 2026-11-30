@@ -1,5 +1,6 @@
 import React, { lazy } from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
+import RequireAuth from '@/components/auth/RequireAuth';
 
 // Home is eager so refresh on "/" paints immediately (no extra chunk wait).
 import HomePage from '@/pages/public/HomePage';
@@ -75,6 +76,10 @@ export const prefetchCriticalPrivateRoutes = () => {
   void import('@/utils/flashcards');
 };
 
+function protect(element: React.ReactNode) {
+  return <RequireAuth>{element}</RequireAuth>;
+}
+
 const routes: RouteConfig[] = [
   {
     path: '/',
@@ -94,15 +99,15 @@ const routes: RouteConfig[] = [
   },
   {
     path: '/gloglossa',
-    element: <GloglossaEmbedPage />,
+    element: protect(<GloglossaEmbedPage />),
   },
   {
     path: '/learn-glossa',
-    element: <LearnGlossaPage />,
+    element: protect(<LearnGlossaPage />),
   },
   {
     path: '/vivlia',
-    element: <VivliaPage />,
+    element: protect(<VivliaPage />),
   },
   {
     path: '/announcements',
@@ -126,15 +131,15 @@ const routes: RouteConfig[] = [
   },
   {
     path: '/proetoimasia',
-    element: <PrepPage />,
+    element: protect(<PrepPage />),
   },
   {
     path: '/quiz',
-    element: <QuizPage />,
+    element: protect(<QuizPage />),
   },
   {
     path: '/flashcards',
-    element: <FlashcardsPage />,
+    element: protect(<FlashcardsPage />),
   },
   {
     path: '/leaderboard',
@@ -142,47 +147,47 @@ const routes: RouteConfig[] = [
   },
   {
     path: '/algorithms',
-    element: <AlgorithmsPage />,
+    element: protect(<AlgorithmsPage />),
   },
   {
     path: '/domes-dedomenon',
-    element: <DataStructuresPage />,
+    element: protect(<DataStructuresPage />),
   },
   {
     path: '/paliathemata',
-    element: <PaliathemataPage />,
+    element: protect(<PaliathemataPage />),
   },
   {
     path: '/prosanatolismos',
-    element: <ProsanatolismosPage />,
+    element: protect(<ProsanatolismosPage />),
   },
   {
     path: '/prosanatolismos-pliroforikis',
-    element: <CsCareerPathPage />,
+    element: protect(<CsCareerPathPage />),
   },
   {
     path: '/study-timer',
-    element: <StudyTimerPage />,
+    element: protect(<StudyTimerPage />),
   },
   {
     path: '/sxoles',
-    element: <SchoolsPage />,
+    element: protect(<SchoolsPage />),
   },
   {
     path: '/sygkrisi-mathimaton',
-    element: <SchoolCompareRedirect />,
+    element: protect(<SchoolCompareRedirect />),
   },
   {
     path: '/progress-tracker',
-    element: <ProgressTrackerPage />,
+    element: protect(<ProgressTrackerPage />),
   },
   {
     path: '/methodologies',
-    element: <MethodologiesPage />,
+    element: protect(<MethodologiesPage />),
   },
   {
     path: '/askiseis',
-    element: <AskiseisPage />,
+    element: protect(<AskiseisPage />),
   },
   {
     path: '/thank-you',
@@ -190,31 +195,31 @@ const routes: RouteConfig[] = [
   },
   {
     path: '/syntelestes-sxolon',
-    element: <SchoolCoefficientsPage />,
+    element: protect(<SchoolCoefficientsPage />),
   },
   {
     path: '/ypologismos-morion',
-    element: <MoriaCalculatorPage />,
+    element: protect(<MoriaCalculatorPage />),
   },
   {
     path: '/saek',
-    element: <SaekPage />,
+    element: protect(<SaekPage />),
   },
   {
     path: '/mixanografiko',
-    element: <MixanografikoPage />,
+    element: protect(<MixanografikoPage />),
   },
   {
     path: '/antistoixies-sxolon',
-    element: <AntistoixiesSxolonPage />,
+    element: protect(<AntistoixiesSxolonPage />),
   },
   {
     path: '/meteggrafes',
-    element: <MeteggrafesPage />,
+    element: protect(<MeteggrafesPage />),
   },
   {
     path: '/online-mathimata',
-    element: <OnlineLessonsPage />,
+    element: protect(<OnlineLessonsPage />),
   },
 
   { path: '/login', element: <LoginPage /> },

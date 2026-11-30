@@ -193,9 +193,15 @@ const AskiseisPage: React.FC = () => {
 
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm mt-5 sm:mt-6">
             <div className="text-gray-600 dark:text-gray-400">
-              Βρέθηκαν{' '}
+              {category.items.length === 1 ? 'Βρέθηκε' : 'Βρέθηκαν'}{' '}
               <span className="font-bold text-coral-accent dark:text-coral-light">{category.items.length}</span>{' '}
-              {categoryId === 'diagwnismata' ? 'διαγωνίσματα' : 'ασκήσεις'}
+              {categoryId === 'diagwnismata'
+                ? category.items.length === 1
+                  ? 'διαγώνισμα'
+                  : 'διαγωνίσματα'
+                : category.items.length === 1
+                  ? 'άσκηση'
+                  : 'ασκήσεις'}
               {selectedItem && (
                 <span className="ml-2">
                   • Επιλεγμένη:{' '}

@@ -234,6 +234,18 @@ export function readEmailLink(href?: string): EmailLink {
 export const hasEmailLink = (link: EmailLink) =>
   Boolean(link.code || link.tokenHash || link.errorCode || (link.accessToken && link.refreshToken));
 
+/**
+ * Η αλλαγή email θέλει επιβεβαίωση και από τις δύο διευθύνσεις. Όταν πατηθεί ο ΠΡΩΤΟΣ σύνδεσμος,
+ * το Supabase δεν στέλνει code: γυρνά τον χρήστη στην αρχική με ?message=Confirmation link accepted…
+ * Το αναγνωρίζουμε ώστε να του πούμε ότι λείπει ο δεύτερος σύνδεσμος.
+ */
+export function readLinkNotice(href?: string): 'email_change_step' | null {
+  const url = new URL(href ?? window.location.href);
+  const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
+  const message = url.searchParams.get('message') ?? hash.get('message') ?? '';
+  return /confirmation link accepted/i.test(message) ? 'email_change_step' : null;
+}
+
 const RECOVERY_REQUEST_KEY = 'technotes_recovery_requested_at';
 const RECOVERY_REQUEST_MS = 2 * 60 * 60 * 1000;
 

@@ -1,5 +1,5 @@
 import React, { useId, useState } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { AlertCircle, CheckCircle2, ShieldCheck } from 'lucide-react';
 import AuthLayout from '@/components/auth/AuthLayout';
 import AuthCard from '@/components/auth/AuthCard';
@@ -73,6 +73,9 @@ const VerifyOtpPage: React.FC = () => {
       setResending(false);
     }
   };
+
+  // Ο κωδικός επαληθεύεται μαζί με το email· χωρίς email καμία προσπάθεια δεν μπορεί να πετύχει.
+  if (email.trim() === '') return <Navigate to="/login" replace />;
 
   if (done) {
     return (

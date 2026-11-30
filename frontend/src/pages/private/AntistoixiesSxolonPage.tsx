@@ -81,6 +81,7 @@ const AntistoixiesSxolonPage: React.FC = () => {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="π.χ. Πληροφορικής, ΑΠΘ, Αθήνα..."
+              aria-label="Αναζήτηση σχολής, πόλης ή ιδρύματος"
               className="w-full pl-10 pr-9 py-2.5 rounded-xl border border-[#f07f97]/25 dark:border-white/15 bg-white dark:bg-[#2d1c48] outline-none focus:border-[#f07f97]"
             />
             {searchQuery ? (

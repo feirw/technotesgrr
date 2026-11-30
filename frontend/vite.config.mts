@@ -1,13 +1,32 @@
 import path from "path"
-import { defineConfig } from "vite"
+import { defineConfig, type Plugin } from "vite"
 import react from "@vitejs/plugin-react"
 import { VitePWA } from "vite-plugin-pwa"
 
 const CORAL = "#ff97b2"
 
+/**
+ * Το Vite ξαναγράφει τα URL του <link rel="preload" imagesrcset> στο build: το `%20` γίνεται `%2520`
+ * (διπλό encoding) και το `href` παίρνει κενό. Αποτέλεσμα: ο browser ζητούσε `/images/home%2520page/…`,
+ * που δεν υπάρχει — το Netlify απαντά με το index.html (200, text/html) — οπότε το preload του hero
+ * (LCP) χανόταν και η εικόνα κατέβαινε δεύτερη φορά. Εδώ επαναφέρουμε το σωστό single-encoding.
+ */
+function fixPreloadImageUrls(): Plugin {
+  return {
+    name: "fix-preload-image-urls",
+    transformIndexHtml: {
+      order: "post",
+      handler(html) {
+        return html.replace(/\/images\/home(?:%2520| )page\//g, "/images/home%20page/")
+      },
+    },
+  }
+}
+
 export default defineConfig({
   plugins: [
     react(),
+    fixPreloadImageUrls(),
     VitePWA({
       registerType: "autoUpdate",
       injectRegister: "auto",

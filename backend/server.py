@@ -249,11 +249,31 @@ async def add_security_headers(request: Request, call_next):
     return response
 
 
+# Πόσα proxies ΜΠΡΟΣΤΑ από την εφαρμογή προσθέτουν τη δική τους εγγραφή στο X-Forwarded-For.
+# Render: 1 (η default τιμή). Αν τα αιτήματα περνούν και από το Netlify proxy (/api/*), βάλε 2.
+_TRUSTED_PROXY_HOPS = max(1, int(os.getenv("TRUSTED_PROXY_HOPS", "1") or "1"))
+_RATE_LIMIT_MAX_KEYS = 20_000
+
+
+def _client_ip(forwarded_for: str, client_host: Optional[str], hops: int = 1) -> str:
+    """IP πελάτη από το X-Forwarded-For.
+
+    Η ΠΡΩΤΗ εγγραφή ορίζεται από τον πελάτη (μπορεί να στείλει οποιαδήποτε τιμή) και δεν είναι αξιόπιστη:
+    με αυτήν ο καθένας παρακάμπτει το rate limit αλλάζοντας το header σε κάθε αίτημα. Αξιόπιστες είναι μόνο οι
+    εγγραφές που προσθέτουν τα δικά μας proxies, δηλαδή μετράμε από το τέλος της λίστας.
+    """
+    parts = [p.strip() for p in forwarded_for.split(",") if p.strip()]
+    if parts:
+        return parts[max(0, len(parts) - hops)]
+    return client_host or ""
+
+
 def _client_rate_key(request: Request, scope: str) -> str:
-    forwarded_for = request.headers.get("x-forwarded-for", "")
-    ip = forwarded_for.split(",", 1)[0].strip()
-    if not ip and request.client:
-        ip = request.client.host
+    ip = _client_ip(
+        request.headers.get("x-forwarded-for", ""),
+        request.client.host if request.client else None,
+        _TRUSTED_PROXY_HOPS,
+    )
     return f"{scope}:{ip or 'unknown'}"
 
 
@@ -265,6 +285,10 @@ def enforce_rate_limit(
     window_seconds: int,
 ) -> None:
     now = time.monotonic()
+    if len(_rate_limit_buckets) > _RATE_LIMIT_MAX_KEYS:
+        # Αποφυγή αδιάκοπης ανάπτυξης μνήμης: πετάμε τα buckets που δεν έχουν πρόσφατη κίνηση.
+        for key in [k for k, b in _rate_limit_buckets.items() if not b or now - b[-1] > 3600]:
+            _rate_limit_buckets.pop(key, None)
     bucket = _rate_limit_buckets[_client_rate_key(request, scope)]
     while bucket and now - bucket[0] > window_seconds:
         bucket.popleft()

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Link, Navigate, useLocation } from 'react-router-dom';
 import { CheckCircle2, Loader2 } from 'lucide-react';
 import ProfileSection from '@/components/account/ProfileSection';
 import SecuritySection from '@/components/account/SecuritySection';
@@ -10,6 +10,7 @@ import ActionsSection from '@/components/account/ActionsSection';
 import DeleteAccountDialog from '@/components/account/DeleteAccountDialog';
 import AuthLayout from '@/components/auth/AuthLayout';
 import AuthCard from '@/components/auth/AuthCard';
+import FormAlert from '@/components/auth/FormAlert';
 import { ButtonLink } from '@/components/auth/Button';
 import { AUTH_STRINGS } from '@/data/authStrings';
 import { useAuth } from '@/context/AuthContext';
@@ -39,6 +40,9 @@ const Spinner: React.FC = () => (
 
 const AccountPage: React.FC = () => {
   const { user, isLoading: sessionLoading } = useAuth();
+  const location = useLocation();
+  const emailStepAccepted =
+    (location.state as { notice?: string } | null)?.notice === 'email_change_step';
   const [deleteOpen, setDeleteOpen] = useState(false);
   const [deleted, setDeleted] = useState(false);
   // Φρέσκα στοιχεία από τον server (π.χ. email που περιμένει επιβεβαίωση).
@@ -94,6 +98,12 @@ const AccountPage: React.FC = () => {
             </p>
           </div>
         </header>
+
+        {emailStepAccepted && (
+          <div className="mt-6">
+            <FormAlert tone="success" message={S.emailStepAccepted} />
+          </div>
+        )}
 
         <div className="mt-8 grid gap-6 lg:grid-cols-[14rem_minmax(0,1fr)] lg:items-start">
           <nav

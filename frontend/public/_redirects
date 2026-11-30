@@ -2,6 +2,9 @@
 /protaseis-thema-d / 301
 /protaseis-thema-d/* / 301
 /pdfs/* 200
+# Το Netlify εφαρμόζει πρώτα το _redirects και μετά το netlify.toml: χωρίς αυτόν τον κανόνα το «/* → /index.html»
+# παρακάτω «έτρωγε» και το /api/* (έδινε HTML 200 αντί για το backend). Ίδιος κανόνας με το netlify.toml.
+/api/* https://technotesgrr.onrender.com/api/:splat 200!
 https://technotesgr.com/* https://www.technotes.gr/:splat 301!
 https://www.technotesgr.com/* https://www.technotes.gr/:splat 301!
 /* /index.html 200

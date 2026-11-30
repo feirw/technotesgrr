@@ -265,6 +265,7 @@ const SchoolsPage: React.FC = () => {
                 <input
                   type="text"
                   placeholder="Αναζήτηση σχολής ή πανεπιστημίου..."
+                  aria-label="Αναζήτηση σχολής ή πανεπιστημίου"
                   className="w-full pl-10 pr-4 py-3 bg-white dark:bg-[#2d1c48] border border-[#f07f97]/25 dark:border-white/15 rounded-2xl focus:ring-2 focus:ring-[#f07f97]/40 focus:border-[#f07f97] outline-none dark:text-white transition-all shadow-inner"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}

@@ -434,7 +434,8 @@ function parseMultiline(text: string): FlashcardBlock[] {
     if (line.kind === 'sub') {
       const items: ListItemNode[] = [];
       while (i < lines.length && (lines[i].kind === 'sub' || lines[i].kind === 'empty')) {
-        if (lines[i].kind === 'sub') items.push(lines[i].content);
+        const subLine = lines[i];
+        if (subLine.kind === 'sub') items.push(subLine.content);
         i += 1;
       }
       if (items.length > 0) blocks.push({ type: 'bullet-list', items, marker: '•' });
@@ -444,7 +445,8 @@ function parseMultiline(text: string): FlashcardBlock[] {
     const codeLines: string[] = [];
     const prose: string[] = [];
     while (i < lines.length && lines[i].kind === 'text') {
-      const content = lines[i].kind === 'text' ? lines[i].content : '';
+      const textLine = lines[i];
+      const content = textLine.kind === 'text' ? textLine.content : '';
       if (CODE_LINE_RE.test(content)) {
         if (prose.length) {
           flushParagraph(prose);

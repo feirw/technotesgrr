@@ -115,5 +115,8 @@ export function createStoreZip(files: ZipStoreFile[]): Blob {
     u16(0),
   ];
 
-  return new Blob([...localParts, ...centralParts, ...eocd], { type: 'application/zip' });
+  // Τα Uint8Array είναι έγκυρα BlobPart· ο cast αφορά μόνο το ArrayBufferLike των νεότερων τύπων του TS.
+  return new Blob([...localParts, ...centralParts, ...eocd] as BlobPart[], {
+    type: 'application/zip',
+  });
 }

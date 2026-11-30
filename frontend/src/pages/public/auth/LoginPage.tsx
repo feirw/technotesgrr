@@ -99,7 +99,7 @@ const LoginPage: React.FC = () => {
             disabled={loading}
             required
             labelAside={
-              <Link to="/forgot-password" className={`text-sm ${authLinkClass}`}>
+              <Link to="/forgot-password" className={`inline-flex min-h-6 items-center text-sm ${authLinkClass}`}>
                 {S.forgot}
               </Link>
             }
