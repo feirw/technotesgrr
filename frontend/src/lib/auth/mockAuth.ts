@@ -11,6 +11,9 @@
  *  - token `expired`          → expired_token, token `invalid` → invalid_token
  */
 
+import { apiFetch } from '@/utils/apiClient';
+import { getBackendUrl } from '@/utils/backendUrl';
+
 export type AuthErrorCode =
   | 'server_error'
   | 'too_many_attempts'
@@ -38,8 +41,24 @@ export type MockUser = {
   emailVerified: boolean;
 };
 
+function isMockUser(value: unknown): value is MockUser {
+  if (!value || typeof value !== 'object') return false;
+  const user = value as Record<string, unknown>;
+  return (
+    typeof user.id === 'string' &&
+    typeof user.name === 'string' &&
+    typeof user.email === 'string' &&
+    typeof user.emailVerified === 'boolean'
+  );
+}
+
 export type LoginResult =
   { status: 'ok'; user: MockUser } | { status: 'otp_required'; email: string };
+
+type RegisterResponse = {
+  user: { id: number; email: string };
+  token: string;
+};
 
 const LATENCY_MS = 800;
 const STORAGE_KEY = 'technotes_mock_auth_user';
@@ -78,29 +97,52 @@ function persist(user: MockUser | null, remember = true) {
 export function getCurrentUser(): MockUser | null {
   try {
     const raw = localStorage.getItem(STORAGE_KEY) ?? sessionStorage.getItem(STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as MockUser) : null;
+    if (!raw) return null;
+
+    const user: unknown = JSON.parse(raw);
+    if (isMockUser(user)) return user;
+
+    localStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(STORAGE_KEY);
+    return null;
   } catch {
     return null;
   }
 }
+
+type LoginResponse = {
+  user: {
+    id: number;
+    name: string;
+    email: string;
+    email_verified: boolean;
+  };
+  token: string;
+};
 
 export async function login(input: {
   email: string;
   password: string;
   remember: boolean;
 }): Promise<LoginResult> {
-  // TODO: connect real API
-  await delay();
-  guardEmail(input.email);
-  const email = norm(input.email);
-  if (email === 'wrong@test.com') throw new AuthError('invalid_credentials');
-  if (email === 'otp@test.com') return { status: 'otp_required', email };
+  const result = await apiFetch<LoginResponse>(`${getBackendUrl()}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      email: input.email.trim(),
+      password: input.password,
+      rememberMe: input.remember,
+    }),
+    retries: 0,
+  });
+
   const user: MockUser = {
-    id: crypto.randomUUID(),
-    name: nameFromEmail(email),
-    email,
-    emailVerified: true,
+    id: String(result.user.id),
+    name: result.user.name,
+    email: result.user.email,
+    emailVerified: result.user.email_verified,
   };
+
   persist(user, input.remember);
   return { status: 'ok', user };
 }
@@ -109,11 +151,17 @@ export async function signup(input: {
   name: string;
   email: string;
   password: string;
-}): Promise<void> {
-  // TODO: connect real API
-  await delay();
-  guardEmail(input.email);
-  if (norm(input.email) === 'taken@test.com') throw new AuthError('email_taken');
+}): Promise<RegisterResponse> {
+  return apiFetch<RegisterResponse>(`${getBackendUrl()}/api/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      name: input.name.trim(),
+      email: input.email.trim(),
+      password: input.password,
+    }),
+    retries: 0,
+  });
 }
 
 export async function requestPasswordReset(email: string): Promise<void> {
@@ -136,9 +184,15 @@ export async function checkResetToken(token: string | null): Promise<void> {
 }
 
 export async function verifyEmail(token: string): Promise<void> {
-  // TODO: connect real API
-  await delay();
-  guardToken(token);
+  await apiFetch<{ message: string }>(
+    `${getBackendUrl()}/api/auth/confirm-email-link`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ token }),
+      retries: 0,
+    }
+  );
 }
 
 export async function verifyOtp(input: { email: string; code: string }): Promise<MockUser> {
@@ -161,7 +215,20 @@ export async function resendCode(input: {
   email: string;
   kind: 'verify' | 'otp' | 'reset';
 }): Promise<void> {
-  // TODO: connect real API
+  // TODO: (fully) connect real API
+  if (input.kind == "verify") {
+    await apiFetch<{ message: string }>(
+      `${getBackendUrl()}/api/auth/verify-email`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: input.email.trim() }),
+        retries: 0,
+      }
+    );
+    return;
+  }
+
   await delay();
   if (input.email) guardEmail(input.email);
 }

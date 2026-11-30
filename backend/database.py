@@ -115,6 +115,17 @@ def init_database():
 
             cursor.execute(
                 """
+                CREATE TABLE IF NOT EXISTS email_verifications (
+                    id INTEGER PRIMARY KEY,
+                    ver_token TEXT NOT NULL,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    expiration TIMESTAMPTZ NOT NULL
+                );
+                """
+            )
+
+            cursor.execute(
+                """
                 CREATE TABLE IF NOT EXISTS password_resets (
                     token TEXT PRIMARY KEY,
                     user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
@@ -163,7 +174,7 @@ def get_user_by_email(email: str) -> Optional[Dict]:
     with get_db_connection() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cursor:
             cursor.execute(
-                "SELECT id, email, password_hash, created_at FROM users WHERE email = %s",
+                "SELECT * FROM users WHERE email = %s",
                 (email.lower(),),
             )
             row = cursor.fetchone()

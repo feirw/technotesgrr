@@ -761,7 +761,7 @@ def get_leaderboard(response: Response, month: Optional[str] = None):
 def register(request: Request, data: RegisterRequest):
     enforce_rate_limit(request, scope="auth_register", max_requests=5, window_seconds=600)
     try:
-        user = create_user(email=data.email, password_hash=hash_password(data.password))
+        user = create_user(name=data.name, email=data.email, password_hash=hash_password(data.password))
     except Exception:
         logger.exception("register failed")
         raise HTTPException(status_code=500, detail=INTERNAL_ERROR_DETAIL)
@@ -769,8 +769,7 @@ def register(request: Request, data: RegisterRequest):
     if not user:
         raise HTTPException(status_code=409, detail="Υπάρχει ήδη λογαριασμός με αυτό το email.")
 
-    token = create_access_token(user_id=user["id"], email=user["email"])
-    return {"user": {"id": user["id"], "email": user["email"]}, "token": token}
+    configure_and_send_email_verif(data=VerifyEmailRequest(email=data.email), calledFromCode=True)
 
 
 @app.post("/api/auth/login")
@@ -785,8 +784,19 @@ def login(request: Request, data: LoginRequest):
     if not user or not verify_password(data.password, user["password_hash"]):
         raise HTTPException(status_code=401, detail="Λάθος email ή κωδικός.")
 
+    if not user["email_verified"]:
+        raise HTTPException(status_code=401, detail="Δεν έχει επαληθευτεί το email σου!")
+
     token = create_access_token(user_id=user["id"], email=user["email"], remember_me=data.rememberMe)
-    return {"user": {"id": user["id"], "email": user["email"]}, "token": token}
+    return {
+        "user": {
+            "id": user["id"],
+            "name": user["name"],
+            "email": user["email"],
+            "email_verified": user["email_verified"],
+        },
+        "token": token,
+    }
 
 
 @app.post("/api/auth/logout")
@@ -872,13 +882,15 @@ def _try_send_verification_email(email: str, verification_link: str) -> bool:
 
 
 @app.post("/api/auth/verify-email")
-def configure_and_send_email_verif(request: Request, data: VerifyEmailRequest):
-    enforce_rate_limit(request, scope="auth_verify_email", max_requests=5, window_seconds=600)
+def configure_and_send_email_verif(request: Request = None, data: VerifyEmailRequest = None, calledFromCode = False):
+    if not calledFromCode:
+        enforce_rate_limit(request, scope="auth_verify_email", max_requests=5, window_seconds=600)
+    
     try:
         user = get_user_by_email(data.email)
         if not user:
             raise HTTPException(status_code=404, detail="Ο χρήστης δεν βρέθηκε.")
-        if user["is_verified"]:
+        if user["email_verified"]:
             raise HTTPException(status_code=400, detail="Το email σου έχει ήδη επαληθευθεί.")
         
         token = generate_verification_token()
