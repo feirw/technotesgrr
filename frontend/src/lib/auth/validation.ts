@@ -10,7 +10,7 @@ export const PASSWORD_RULES: Record<PasswordRule, (pw: string) => boolean> = {
   lower: (pw) => /[a-zα-ω]/.test(pw),
   upper: (pw) => /[A-ZΑ-Ω]/.test(pw),
   digit: (pw) => /\d/.test(pw),
-  symbol: (pw) => /[^A-Za-z0-9α-ωΑ-Ωά-ώΆ-Ώ\s]/.test(pw),
+  symbol: (pw) => /[^A-Za-z0-9\u0386-\u038F\u0391-\u03A9\u03AC-\u03CE\s]/.test(pw),
 };
 
 export function checkPassword(pw: string): Record<PasswordRule, boolean> {
