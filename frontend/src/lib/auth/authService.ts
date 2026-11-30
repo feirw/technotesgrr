@@ -31,6 +31,14 @@ export type AuthUser = {
   name: string;
   email: string;
   emailVerified: boolean;
+  /** ISO date της δημιουργίας του λογαριασμού. */
+  createdAt: string | null;
+  /** ISO date της τελευταίας σύνδεσης (κωδικός ή πάροχος). */
+  lastSignInAt: string | null;
+  /** Νέο email που περιμένει επιβεβαίωση (αλλαγή email σε εξέλιξη). */
+  pendingEmail: string | null;
+  /** Τρόποι σύνδεσης: 'email', 'google', 'apple'. */
+  providers: string[];
 };
 
 export type SignupResult = { status: 'confirmation_sent' } | { status: 'signed_in' };
@@ -44,13 +52,25 @@ export function toAuthUser(user: User): AuthUser {
     typeof metaName === 'string' && metaName.trim()
       ? metaName.trim()
       : (user.email?.split('@')[0] ?? '');
+  const fromMeta = user.app_metadata?.providers;
+  const providers = Array.isArray(fromMeta)
+    ? fromMeta.filter((p): p is string => typeof p === 'string')
+    : (user.identities?.map((i) => i.provider) ?? []);
   return {
     id: user.id,
     name,
     email: user.email ?? '',
     emailVerified: Boolean(user.email_confirmed_at),
+    createdAt: user.created_at ?? null,
+    lastSignInAt: user.last_sign_in_at ?? null,
+    pendingEmail: user.new_email ?? null,
+    providers,
   };
 }
+
+/** Έχει ο λογαριασμός δικό του κωδικό (σε αντίθεση με σύνδεση μόνο με Google/Apple); */
+export const hasPassword = (user: Pick<AuthUser, 'providers'>): boolean =>
+  user.providers.includes('email');
 
 /** Συγχρονισμένη ανάγνωση του αποθηκευμένου session ώστε να μην «αναβοσβήνει» το UI στο refresh. */
 export function readStoredUser(): AuthUser | null {
@@ -66,10 +86,20 @@ export function readStoredUser(): AuthUser | null {
 
 type SupabaseErrorLike = { code?: string; status?: number; name?: string };
 
-function mapError(error: SupabaseErrorLike, ctx: { otp?: boolean } = {}): AuthError {
+/**
+ * `otp`: ο κωδικός είναι ο 6ψήφιος του email. `reauth`: ξαναελέγχουμε τον τρέχοντα κωδικό
+ * μέσα από τον λογαριασμό (το «λάθος κωδικός» εκεί δεν είναι «λάθος email ή κωδικός»).
+ */
+export function mapError(
+  error: SupabaseErrorLike,
+  ctx: { otp?: boolean; reauth?: boolean } = {}
+): AuthError {
   switch (error.code) {
     case 'invalid_credentials':
-      return new AuthError('invalid_credentials');
+      return new AuthError(ctx.reauth ? 'wrong_current_password' : 'invalid_credentials');
+    case 'reauthentication_needed':
+    case 'reauthentication_not_valid':
+      return new AuthError('reauth_required');
     case 'email_not_confirmed':
       return new AuthError('email_not_confirmed');
     case 'user_already_exists':
@@ -202,9 +232,7 @@ export function readEmailLink(href?: string): EmailLink {
 }
 
 export const hasEmailLink = (link: EmailLink) =>
-  Boolean(
-    link.code || link.tokenHash || link.errorCode || (link.accessToken && link.refreshToken)
-  );
+  Boolean(link.code || link.tokenHash || link.errorCode || (link.accessToken && link.refreshToken));
 
 const RECOVERY_REQUEST_KEY = 'technotes_recovery_requested_at';
 const RECOVERY_REQUEST_MS = 2 * 60 * 60 * 1000;

@@ -34,3 +34,17 @@ export function toggleTheme(): Theme {
   applyTheme(next);
   return next;
 }
+
+export const THEME_EVENT = 'technotes:theme';
+
+/** Ορίζει ρητά το θέμα και ενημερώνει όσα components το ακούν (π.χ. το κουμπί του navbar). */
+export function setTheme(theme: Theme): Theme {
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // storage unavailable
+  }
+  applyTheme(theme);
+  window.dispatchEvent(new CustomEvent<Theme>(THEME_EVENT, { detail: theme }));
+  return theme;
+}

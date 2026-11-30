@@ -16,7 +16,7 @@ import {
   // LogOut,
 } from 'lucide-react';
 import { FaDiscord } from 'react-icons/fa';
-import { toggleTheme, getPreferredTheme } from '@/utils/theme';
+import { toggleTheme, getPreferredTheme, THEME_EVENT, type Theme } from '@/utils/theme';
 import { prefetchCriticalPrivateRoutes, loadGloglossaPage } from '@/routes/routes';
 import { getBackendUrlCandidates } from '@/utils/backendUrl';
 import CookieConsent from '@/components/shared/CookieConsent';
@@ -297,6 +297,13 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const isAboutPage = location.pathname === '/about';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState<boolean>(() => getPreferredTheme() === 'dark');
+
+  // Το θέμα αλλάζει και από τη σελίδα λογαριασμού: το κουμπί εδώ μένει συγχρονισμένο.
+  useEffect(() => {
+    const onTheme = (event: Event) => setIsDark((event as CustomEvent<Theme>).detail === 'dark');
+    window.addEventListener(THEME_EVENT, onTheme);
+    return () => window.removeEventListener(THEME_EVENT, onTheme);
+  }, []);
   const [showNavbar, setShowNavbar] = useState(false);
   const lastScrollYRef = React.useRef(0);
   const currentYear = useMemo(() => new Date().getFullYear(), []);
