@@ -57,9 +57,10 @@ const CsCareerPathPage: React.FC = () => {
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
         <section className={`${cardClass} px-5 sm:px-6 py-5 sm:py-6`}>
           <p className="text-sm sm:text-base text-gray-700 dark:text-gray-200 leading-relaxed">
-            Το <strong>CS Career Path</strong> είναι ένα ανώνυμο τεστ (χωρίς εγγραφή) που σε βοηθά να
-            ανακαλύψεις ποια tech καριέρα σου ταιριάζει. Απαντάς για το πώς σκέφτεσαι και δουλεύεις, και
-            βλέπεις προφίλ με roadmap για να ξεκινήσεις. Δεν είναι πρόβλεψη, είναι αφετηρία.
+            Το <strong>CS Career Path</strong> είναι ένα ανώνυμο τεστ (χωρίς εγγραφή εκεί) που σε βοηθά να
+            ανακαλύψεις ποια tech καριέρα σου ταιριάζει. Οι απαντήσεις δεν αποθηκεύονται στο Technotes.
+            Απαντάς για το πώς σκέφτεσαι και δουλεύεις, και βλέπεις προφίλ με roadmap για να ξεκινήσεις.
+            Δεν είναι πρόβλεψη, είναι αφετηρία.
           </p>
         </section>
 

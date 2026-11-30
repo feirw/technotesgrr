@@ -1,7 +1,7 @@
-﻿import React, { useCallback, useEffect, useRef, useState } from 'react';
+﻿import React, { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, MotionConfig, AnimatePresence } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Volume2, VolumeX } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MENU_ICONS, MenuIconImg } from '@/data/menuIcons';
 import { getPreferredTheme } from '@/utils/theme';
 import { OptimizedImg } from '@/components/shared/OptimizedImg';
@@ -39,12 +39,6 @@ const HERO_LIGHT_SRC = '/images/home%20page/hero-light-1920.webp';
 const HERO_DARK_SRC = '/images/home%20page/hero-dark-1920.webp';
 const HERO_LIGHT_SRCSET = heroSrcSet('hero-light');
 const HERO_DARK_SRCSET = heroSrcSet('hero-dark');
-
-const SHOWCASE_VIDEOS = [
-  '/videos/v24044gl0000d8dc50vog65ursbvt0u0.MP4',
-  '/videos/v24044gl0000d8ptjgnog65tm9lv8qug.MP4',
-  '/videos/v24044gl0000d93vpsfog65oopq68cbg.MP4',
-];
 
 const reviewsData: Review[] = [
   {
@@ -249,139 +243,6 @@ const HeroBackground: React.FC = () => {
   );
 };
 
-interface VideoShowcaseCardProps {
-  src: string;
-  index: number;
-  isPlaying: boolean;
-  onActivate: () => void;
-  onDeactivate: () => void;
-}
-
-const VideoShowcaseCard: React.FC<VideoShowcaseCardProps> = ({
-  src,
-  index,
-  isPlaying,
-  onActivate,
-  onDeactivate,
-}) => {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const wrapRef = useRef<HTMLDivElement>(null);
-  const [muted, setMuted] = useState(true);
-  const [shouldLoad, setShouldLoad] = useState(false);
-
-  useEffect(() => {
-    const el = wrapRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry?.isIntersecting) {
-          setShouldLoad(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: '200px 0px', threshold: 0.01 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video || !shouldLoad) return;
-    video.muted = isPlaying ? muted : true;
-    if (isPlaying) {
-      video.play().catch(() => {});
-    } else {
-      video.pause();
-    }
-  }, [isPlaying, shouldLoad, muted]);
-
-  const toggleSound = () => {
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setMuted(video.muted);
-  };
-
-  return (
-    <motion.div
-      ref={wrapRef}
-      className="relative group mx-auto w-full max-w-[300px]"
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.6, delay: index * 0.12 }}
-      onPointerEnter={(e) => {
-        if (e.pointerType === 'mouse') onActivate();
-      }}
-      onPointerLeave={(e) => {
-        if (e.pointerType === 'mouse') onDeactivate();
-      }}
-      onClick={onActivate}
-    >
-      {/* Pink frame */}
-      <div className="relative rounded-[1.75rem] border-[6px] border-[#f07f97] bg-black overflow-hidden shadow-2xl shadow-[#f07f97]/40 aspect-[9/16] transition-transform duration-500 ease-out group-hover:-translate-y-2 group-hover:scale-[1.03]">
-        <video
-          ref={videoRef}
-          src={shouldLoad ? src : undefined}
-          className="w-full h-full object-cover"
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          onLoadedData={(e) => {
-            if (!isPlaying) e.currentTarget.pause();
-          }}
-        />
-
-        {/* Top sheen for legibility */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/50 to-transparent" />
-
-        {/* Sound toggle */}
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            toggleSound();
-          }}
-          aria-label={muted ? 'Ενεργοποίηση ήχου' : 'Σίγαση'}
-          className="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/85 hover:bg-white text-[#e06d88] flex items-center justify-center shadow-md backdrop-blur-sm transition-colors z-10"
-        >
-          {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-        </button>
-
-        {/* Brand badge */}
-        <div className="pointer-events-none absolute bottom-3 left-3 right-3 flex justify-center">
-          <span className="px-3 py-1 rounded-full bg-[#f07f97] text-white text-xs font-black shadow-lg tracking-wide">
-            technotesgr
-          </span>
-        </div>
-      </div>
-    </motion.div>
-  );
-};
-
-const VideoShowcase: React.FC = () => {
-  const [playingIndex, setPlayingIndex] = useState<number | null>(null);
-
-  return (
-    <Section id="videos" title="Tips">
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 place-items-center">
-        {SHOWCASE_VIDEOS.map((src, idx) => (
-          <VideoShowcaseCard
-            key={src}
-            src={src}
-            index={idx}
-            isPlaying={playingIndex === idx}
-            onActivate={() => setPlayingIndex(idx)}
-            onDeactivate={() => setPlayingIndex((cur) => (cur === idx ? null : cur))}
-          />
-        ))}
-      </div>
-    </Section>
-  );
-};
-
 const REVIEW_STARS_IMG = '/images/home%20page/stars-removebg-preview.png';
 
 const StarRating: React.FC<{ value?: number }> = ({ value = 0 }) => {
@@ -520,9 +381,6 @@ const HomePage: React.FC = () => {
             </div>
           </div>
         </section>
-
-        {/* Video Showcase Section */}
-        <VideoShowcase />
 
         {/* Features Section */}
         <Section

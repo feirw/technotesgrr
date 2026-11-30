@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
-import { getAuthToken } from '@/utils/authToken';
-import { apiFetch } from '@/utils/apiClient';
-import { getBackendUrl } from '@/utils/backendUrl';
+import {
+  fetchUserProgress,
+  readProgressLocal,
+  saveUserProgress,
+  writeProgressLocal,
+} from '@/lib/progressSync';
 import {
   STUDY_TIMER_STORAGE_KEY,
   applyPreset,
@@ -27,17 +30,10 @@ import {
   type StudyTimerState,
 } from '@/utils/studyTimer';
 
-const BACKEND_URL = getBackendUrl();
 const TITLE_BASE = 'Χρονόμετρο Μελέτης | Technotes';
 
-function readStored(): StudyTimerState {
-  try {
-    const raw = localStorage.getItem(STUDY_TIMER_STORAGE_KEY);
-    if (!raw) return migrateTimerState(null);
-    return migrateTimerState(JSON.parse(raw));
-  } catch {
-    return migrateTimerState(null);
-  }
+function readStored(userId: string | null): StudyTimerState {
+  return migrateTimerState(readProgressLocal(userId, STUDY_TIMER_STORAGE_KEY, null));
 }
 
 function playBeep(volume: number) {
@@ -83,10 +79,11 @@ async function requestNotificationPermission() {
 
 export function useStudyTimer() {
   const { user } = useAuth();
-  const [state, setState] = useState<StudyTimerState>(() => readStored());
+  const userId = user?.id ?? null;
+  const [state, setState] = useState<StudyTimerState>(() => readStored(userId));
   const [nowMs, setNowMs] = useState(() => Date.now());
   const [liveMessage, setLiveMessage] = useState('');
-  const hydratedForUserRef = useRef<string | number | null>(null);
+  const [progressReady, setProgressReady] = useState(false);
   const skipNextPushRef = useRef(false);
   const originalTitleRef = useRef<string | null>(null);
 
@@ -145,8 +142,11 @@ export function useStudyTimer() {
   }, []);
 
   useEffect(() => {
+    const storageKey = userId
+      ? `tn-progress:${userId}:${STUDY_TIMER_STORAGE_KEY}`
+      : STUDY_TIMER_STORAGE_KEY;
     const onStorage = (event: StorageEvent) => {
-      if (event.key !== STUDY_TIMER_STORAGE_KEY || !event.newValue) return;
+      if (event.key !== storageKey || !event.newValue) return;
       try {
         skipNextPushRef.current = true;
         setState(migrateTimerState(JSON.parse(event.newValue)));
@@ -156,54 +156,57 @@ export function useStudyTimer() {
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
-  }, []);
+  }, [userId]);
 
   useEffect(() => {
-    if (!user || hydratedForUserRef.current === user.id) return;
-    hydratedForUserRef.current = user.id;
-    const token = getAuthToken();
-    if (!token) return;
-
-    apiFetch<{ data: unknown }>(`${BACKEND_URL}/api/progress/${STUDY_TIMER_STORAGE_KEY}`, {
-      headers: { Authorization: `Bearer ${token}` },
-      retries: 0,
-    })
-      .then((res) => {
-        if (res.data == null) return;
-        setState((local) => {
-          if (local.isRunning && local.endsAt && local.endsAt > Date.now()) return local;
-          skipNextPushRef.current = true;
-          return migrateTimerState(res.data);
-        });
-      })
-      .catch(() => {});
-  }, [user]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(STUDY_TIMER_STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // ignore quota
+    if (!userId) {
+      setProgressReady(false);
+      setState(readStored(null));
+      return;
     }
+    setProgressReady(false);
+    skipNextPushRef.current = true;
+    const local = readStored(userId);
+    setState(local);
+
+    let cancelled = false;
+    fetchUserProgress<unknown>(STUDY_TIMER_STORAGE_KEY)
+      .then((remote) => {
+        if (cancelled) return;
+        if (remote == null) {
+          void saveUserProgress(STUDY_TIMER_STORAGE_KEY, local).catch(() => {});
+        } else {
+          setState((current) => {
+            if (current.isRunning && current.endsAt && current.endsAt > Date.now()) return current;
+            skipNextPushRef.current = true;
+            return migrateTimerState(remote);
+          });
+        }
+        setProgressReady(true);
+      })
+      .catch(() => {
+        if (!cancelled) setProgressReady(true);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [userId]);
+
+  useEffect(() => {
+    writeProgressLocal(userId, STUDY_TIMER_STORAGE_KEY, state);
 
     if (skipNextPushRef.current) {
       skipNextPushRef.current = false;
       return;
     }
-    if (!user) return;
-    const token = getAuthToken();
-    if (!token) return;
+    if (!userId || !progressReady) return;
 
     const timer = window.setTimeout(() => {
-      void apiFetch(`${BACKEND_URL}/api/progress/${STUDY_TIMER_STORAGE_KEY}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ data: state }),
-        retries: 1,
-      }).catch(() => {});
+      void saveUserProgress(STUDY_TIMER_STORAGE_KEY, state).catch(() => {});
     }, 800);
     return () => window.clearTimeout(timer);
-  }, [state, user]);
+  }, [state, userId, progressReady]);
 
   useEffect(() => {
     if (originalTitleRef.current == null) originalTitleRef.current = document.title;

@@ -2,6 +2,7 @@
 import { motion } from 'framer-motion';
 import { CheckCircle2, Circle, Search, RotateCcw, BookOpen } from 'lucide-react';
 import { PageMenuIcon } from '@/data/menuIcons';
+import { useSyncedStorage } from '@/utils/useSyncedStorage';
 
 type Lesson = {
   id: number;
@@ -49,27 +50,15 @@ const LESSONS: Lesson[] = [
 
 const ProgressTrackerPage: React.FC = () => {
   const [search, setSearch] = useState('');
-  const [completed, setCompleted] = useState<Record<number, boolean>>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      return raw ? (JSON.parse(raw) as Record<number, boolean>) : {};
-    } catch {
-      return {};
-    }
-  });
+  const [completed, setCompleted] = useSyncedStorage<Record<number, boolean>>(STORAGE_KEY, {});
 
   const toggleLesson = (id: number) => {
-    setCompleted((prev) => {
-      const next = { ...prev, [id]: !prev[id] };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-      return next;
-    });
+    setCompleted((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   const resetAll = () => {
     if (!window.confirm('Θέλεις να μηδενίσεις όλη την πρόοδο;')) return;
     setCompleted({});
-    localStorage.removeItem(STORAGE_KEY);
   };
 
   const filteredLessons = useMemo(() => {

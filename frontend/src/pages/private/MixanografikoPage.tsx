@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowDown,
@@ -22,6 +22,7 @@ import {
 } from '@/utils/schoolCoefficientsUtils';
 import { formatEbeDisplay, matchSchoolBasis, parseEbeParts } from '@/utils/schoolBasisMatching';
 import { parseExamGrade, type GradeInputs } from '@/utils/moriaCalculation';
+import { useSyncedStorage } from '@/utils/useSyncedStorage';
 
 const STORAGE_KEY = 'technotesgr_mixanografiko_v3';
 const MINEDU_URL = 'https://www.minedu.gov.gr/mixanografiko';
@@ -36,24 +37,19 @@ type StoredState = {
   rankedIds: string[];
 };
 
-function loadState(): StoredState {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { meanGrade: '', specialGrades: { ...EMPTY_SPECIAL_GRADES }, rankedIds: [] };
-    const parsed = JSON.parse(raw) as Partial<StoredState>;
-    return {
-      meanGrade: typeof parsed.meanGrade === 'string' ? parsed.meanGrade : '',
-      specialGrades:
-        parsed.specialGrades && typeof parsed.specialGrades === 'object'
-          ? { ...EMPTY_SPECIAL_GRADES, ...parsed.specialGrades }
-          : { ...EMPTY_SPECIAL_GRADES },
-      rankedIds: Array.isArray(parsed.rankedIds)
-        ? parsed.rankedIds.filter((x): x is string => typeof x === 'string')
-        : [],
-    };
-  } catch {
-    return { meanGrade: '', specialGrades: { ...EMPTY_SPECIAL_GRADES }, rankedIds: [] };
-  }
+function ensureStored(raw: unknown): StoredState {
+  const parsed =
+    raw && typeof raw === 'object' ? (raw as Partial<StoredState>) : ({} as Partial<StoredState>);
+  return {
+    meanGrade: typeof parsed.meanGrade === 'string' ? parsed.meanGrade : '',
+    specialGrades:
+      parsed.specialGrades && typeof parsed.specialGrades === 'object'
+        ? { ...EMPTY_SPECIAL_GRADES, ...parsed.specialGrades }
+        : { ...EMPTY_SPECIAL_GRADES },
+    rankedIds: Array.isArray(parsed.rankedIds)
+      ? parsed.rankedIds.filter((x): x is string => typeof x === 'string')
+      : [],
+  };
 }
 
 function schoolMatchesQuery(school: School, query: string): boolean {
@@ -190,35 +186,54 @@ function requiredSubjectsLabel(
 }
 
 const MixanografikoPage: React.FC = () => {
-  const [meanGrade, setMeanGrade] = useState('');
-  const [specialGrades, setSpecialGrades] = useState<GradeInputs>(EMPTY_SPECIAL_GRADES);
-  const [rankedIds, setRankedIds] = useState<string[]>([]);
+  const [stored, setStored] = useSyncedStorage<StoredState>(STORAGE_KEY, {
+    meanGrade: '',
+    specialGrades: { ...EMPTY_SPECIAL_GRADES },
+    rankedIds: [],
+  });
+  const userEdited = useRef(false);
+  const state = ensureStored(stored);
+  const meanGrade = state.meanGrade;
+  const specialGrades = state.specialGrades;
+  const rankedIds = state.rankedIds;
   const [searchQuery, setSearchQuery] = useState('');
   const [appliedGrades, setAppliedGrades] = useState<{
     meanGrade: string;
     specialGrades: GradeInputs;
   } | null>(null);
-  const [hydrated, setHydrated] = useState(false);
   const [draggedIndex, setDraggedIndex] = useState<number | null>(null);
 
-  useEffect(() => {
-    const s = loadState();
-    setMeanGrade(s.meanGrade);
-    setSpecialGrades(s.specialGrades);
-    setRankedIds(s.rankedIds);
-    const hasGrades =
-      s.meanGrade.trim() !== '' ||
-      SPECIAL_EXAM_SUBJECTS.some(({ key }) => parseExamGrade(s.specialGrades[key] ?? '') !== null);
-    if (hasGrades) {
-      setAppliedGrades({ meanGrade: s.meanGrade, specialGrades: { ...s.specialGrades } });
-    }
-    setHydrated(true);
-  }, []);
+  const setMeanGrade = (value: string) => {
+    userEdited.current = true;
+    setStored((prev) => ({ ...ensureStored(prev), meanGrade: value }));
+  };
+  const setSpecialGrades = (value: React.SetStateAction<GradeInputs>) => {
+    userEdited.current = true;
+    setStored((prev) => {
+      const current = ensureStored(prev);
+      const next = typeof value === 'function' ? value(current.specialGrades) : value;
+      return { ...current, specialGrades: next };
+    });
+  };
+  const setRankedIds = (value: React.SetStateAction<string[]>) => {
+    setStored((prev) => {
+      const current = ensureStored(prev);
+      const next = typeof value === 'function' ? value(current.rankedIds) : value;
+      return { ...current, rankedIds: next };
+    });
+  };
 
   useEffect(() => {
-    if (!hydrated) return;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ meanGrade, specialGrades, rankedIds }));
-  }, [hydrated, meanGrade, specialGrades, rankedIds]);
+    if (userEdited.current) return;
+    const saved = ensureStored(stored);
+    const hasGrades =
+      saved.meanGrade.trim() !== '' ||
+      SPECIAL_EXAM_SUBJECTS.some(
+        ({ key }) => parseExamGrade(saved.specialGrades[key] ?? '') !== null
+      );
+    if (!hasGrades) return;
+    setAppliedGrades({ meanGrade: saved.meanGrade, specialGrades: { ...saved.specialGrades } });
+  }, [stored]);
 
   const schoolsById = useMemo(() => {
     const map = new Map<string, School>();

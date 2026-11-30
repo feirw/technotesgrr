@@ -24,7 +24,7 @@
             </tr>
             <tr>
               <td align="left" style="padding:0 32px 8px 32px;">
-                <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e06d88;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:12px;">Επιβεβαίωση email</a>
+                <a href="{{ .SiteURL }}/verify-email?token_hash={{ .TokenHash }}&type=signup" style="display:inline-block;background:#e06d88;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:12px;">Επιβεβαίωση email</a>
               </td>
             </tr>
             <tr>
@@ -36,7 +36,7 @@
             <tr>
               <td style="padding:16px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#6b7280;">
                 Αν το κουμπί δεν δουλεύει, αντίγραψε αυτόν τον σύνδεσμο στον browser σου:<br />
-                <a href="{{ .ConfirmationURL }}" style="color:#e06d88;word-break:break-all;">{{ .ConfirmationURL }}</a>
+                <a href="{{ .SiteURL }}/verify-email?token_hash={{ .TokenHash }}&type=signup" style="color:#e06d88;word-break:break-all;">{{ .SiteURL }}/verify-email?token_hash={{ .TokenHash }}&type=signup</a>
               </td>
             </tr>
             <tr>

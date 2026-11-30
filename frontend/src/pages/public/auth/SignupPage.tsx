@@ -6,17 +6,10 @@ import TextField from '@/components/auth/TextField';
 import PasswordField from '@/components/auth/PasswordField';
 import Checkbox from '@/components/auth/Checkbox';
 import Button from '@/components/auth/Button';
-import { SocialButtons } from '@/components/auth/SocialButton';
-import Divider from '@/components/auth/Divider';
 import FormAlert from '@/components/auth/FormAlert';
 import AuthFooterLink, { authLinkClass } from '@/components/auth/AuthFooterLink';
 import { AUTH_STRINGS } from '@/data/authStrings';
-import {
-  signInWithProvider,
-  signup,
-  toAuthError,
-  type SocialProvider,
-} from '@/lib/auth/authService';
+import { signup, toAuthError } from '@/lib/auth/authService';
 import { useAuth } from '@/context/AuthContext';
 import { useAuthForm } from '@/lib/auth/hooks';
 import {
@@ -48,9 +41,7 @@ const SignupPage: React.FC = () => {
     }
   );
   const [loading, setLoading] = useState(false);
-  const [socialBusy, setSocialBusy] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
   const refs = {
     name: useRef<HTMLInputElement>(null),
     email: useRef<HTMLInputElement>(null),
@@ -61,7 +52,6 @@ const SignupPage: React.FC = () => {
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setServerError(null);
-    setInfo(null);
     const firstInvalid = validateAll();
     if (firstInvalid) {
       if (firstInvalid === 'terms')
@@ -91,20 +81,6 @@ const SignupPage: React.FC = () => {
     }
   };
 
-  const onSocial = async (provider: SocialProvider) => {
-    setServerError(null);
-    setInfo(AUTH_STRINGS.common.socialRedirecting);
-    setSocialBusy(true);
-    try {
-      // Ο browser φεύγει προς τον πάροχο· τα κουμπιά μένουν απενεργοποιημένα μέχρι τότε.
-      await signInWithProvider(provider, hasRedirect ? redirect : undefined);
-    } catch (err) {
-      setInfo(null);
-      setServerError(AUTH_STRINGS.errors[toAuthError(err).code]);
-      setSocialBusy(false);
-    }
-  };
-
   // Ήδη συνδεδεμένος χρήστης δεν χρειάζεται τη φόρμα.
   if (!sessionLoading && user) return <Navigate to={redirect} replace />;
 
@@ -112,21 +88,6 @@ const SignupPage: React.FC = () => {
     <AuthLayout>
       <AuthCard title={S.title} subtitle={S.subtitle}>
         <FormAlert tone="error" message={serverError} />
-        <FormAlert tone="info" message={info} />
-
-        <SocialButtons disabled={loading || socialBusy} onSelect={onSocial} />
-        <p className="text-center text-xs text-gray-500 dark:text-gray-400">
-          {AUTH_STRINGS.common.socialNotice}
-          <Link to="/privacy-policy" target="_blank" className={authLinkClass}>
-            {S.terms}
-          </Link>
-          {S.termsJoin}
-          <Link to="/data" target="_blank" className={authLinkClass}>
-            {S.privacy}
-          </Link>
-          .
-        </p>
-        <Divider />
 
         <form noValidate onSubmit={onSubmit} className="space-y-5">
           <TextField

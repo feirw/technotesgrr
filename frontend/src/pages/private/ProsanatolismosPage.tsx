@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   Code,
   Briefcase,
@@ -33,6 +33,7 @@ import {
   computeCareerOrientationResults,
   normalizeAnswersMap,
 } from '@/utils/careerOrientationScoring';
+import { useSyncedStorage } from '@/utils/useSyncedStorage';
 
 // ─────────────────────────────────────────────────────────────
 // TYPES
@@ -413,7 +414,14 @@ const RANK_LABELS = ['1η κλίση', '2η κλίση', '3η κλίση'];
 // MAIN COMPONENT
 // ─────────────────────────────────────────────────────────────
 const Prosanatolismospage: React.FC = () => {
-  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [storedAnswers, setStoredAnswers, answersSynced] = useSyncedStorage<Record<string, number>>(
+    STORAGE_KEY,
+    {}
+  );
+  const answers = useMemo(
+    () => normalizeAnswersMap(storedAnswers as Record<string, unknown>),
+    [storedAnswers]
+  );
   const [results, setResults] = useState<CalculationResult | null>(null);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
@@ -444,30 +452,6 @@ const Prosanatolismospage: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    try {
-      const s = localStorage.getItem(STORAGE_KEY);
-      if (s) {
-        const p = JSON.parse(s);
-        if (p && typeof p === 'object' && !Array.isArray(p)) {
-          const norm = normalizeAnswersMap(p as Record<string, unknown>);
-          if (Object.keys(norm).length > 0) setAnswers(norm);
-        }
-      }
-    } catch {
-      /* silent */
-    }
-  }, []);
-
-  useEffect(() => {
-    if (Object.keys(answers).length > 0)
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
-      } catch {
-        /* silent */
-      }
-  }, [answers]);
-
-  useEffect(() => {
     if (!results) return;
     const mode = scrollResultsAfterUpdate.current;
     if (mode === 'off') return;
@@ -486,9 +470,9 @@ const Prosanatolismospage: React.FC = () => {
   }, [sectionIdx]);
 
   useEffect(() => {
-    const loadLatestSavedResult = async () => {
-      if (Object.keys(answers).length > 0) return;
+    if (!answersSynced || Object.keys(answers).length > 0) return;
 
+    const loadLatestSavedResult = async () => {
       setIsHydrating(true);
       try {
         const response = await apiFetch<{ found: boolean; result?: SavedResultApiShape }>(
@@ -502,6 +486,7 @@ const Prosanatolismospage: React.FC = () => {
         );
 
         if (!response.found || !response.result) return;
+        if (Object.keys(answers).length > 0) return;
 
         const restoredAnswers = normalizeAnswersMap(
           (response.result.answers ?? {}) as Record<string, unknown>
@@ -509,8 +494,7 @@ const Prosanatolismospage: React.FC = () => {
 
         if (Object.keys(restoredAnswers).length > 0 && isMounted.current) {
           scrollResultsAfterUpdate.current = 'hydrate';
-          setAnswers(restoredAnswers);
-          // If backend payload is partial, compute safely from answers.
+          setStoredAnswers(restoredAnswers);
           setResults(computeCareerOrientationResults(restoredAnswers));
           setSuccess('Φορτώθηκε το τελευταίο αποθηκευμένο αποτέλεσμα.');
           setTimeout(() => {
@@ -524,27 +508,25 @@ const Prosanatolismospage: React.FC = () => {
       }
     };
 
-    loadLatestSavedResult();
-  }, [answers]);
+    void loadLatestSavedResult();
+  }, [answersSynced, answers, setStoredAnswers]);
 
   const handleChange = useCallback((qId: number, score: number) => {
     if (score < 1 || score > 5) return;
-    setAnswers((prev) => ({ ...prev, [qId]: score }));
+    setStoredAnswers((prev) => ({
+      ...normalizeAnswersMap(prev as Record<string, unknown>),
+      [qId]: score,
+    }));
     setError('');
   }, []);
 
   const handleReset = useCallback(() => {
     if (!window.confirm('Διαγραφή όλων των απαντήσεων;')) return;
-    setAnswers({});
+    setStoredAnswers({});
     setResults(null);
     setError('');
     setSuccess('');
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      /* silent */
-    }
-  }, []);
+  }, [setStoredAnswers]);
 
   const saveToBackend = useCallback(
     async (calc: CalculationResult) => {

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { BadgeCheck, Link2Off, Loader2, Mail } from 'lucide-react';
 import AuthLayout from '@/components/auth/AuthLayout';
 import AuthCard from '@/components/auth/AuthCard';
@@ -25,6 +25,7 @@ type View = 'pending' | 'verifying' | 'verified' | 'invalid';
 
 const VerifyEmailPage: React.FC = () => {
   const [params] = useSearchParams();
+  const navigate = useNavigate();
   const { user } = useAuth();
   // Το link του email φέρνει ?code=… (ή #error_code=… αν έληξε)· το διαβάζουμε μία φορά στο mount.
   const link = useMemo(() => readEmailLink(), []);
@@ -53,6 +54,12 @@ const VerifyEmailPage: React.FC = () => {
       cancelled = true;
     };
   }, [hasLink, link]);
+
+  // Μόλις υπάρξει session, ο χρήστης είναι μέσα — δεν μένει στην οθόνη επιβεβαίωσης.
+  useEffect(() => {
+    if (view !== 'verified' || !user) return;
+    navigate(redirect, { replace: true });
+  }, [view, user, redirect, navigate]);
 
   const onResend = async () => {
     setServerError(null);

@@ -1,90 +1,106 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/context/AuthContext';
-import { getAuthToken } from '@/utils/authToken';
-import { apiFetch } from '@/utils/apiClient';
-import { getBackendUrl } from '@/utils/backendUrl';
+import {
+  fetchUserProgress,
+  readProgressLocal,
+  saveUserProgress,
+  writeProgressLocal,
+} from '@/lib/progressSync';
 
-const BACKEND_URL = getBackendUrl();
 const PUSH_DEBOUNCE_MS = 800;
 
-function readLocal<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as T) : fallback;
-  } catch {
-    return fallback;
-  }
-}
-
 /**
- * Drop-in replacement for `useState` backed by localStorage (πάντα, ώστε να δουλεύει
- * και χωρίς σύνδεση) που επιπλέον συγχρονίζεται με τον λογαριασμό του χρήστη όταν είναι
- * συνδεδεμένος: στο login φορτώνει το αντίγραφο του server (αν υπάρχει) και από κει και
- * πέρα σπρώχνει (debounced) κάθε αλλαγή στο `/api/progress/{key}`.
+ * State που μένει στον λογαριασμό. Στη συσκευή κρατάμε αντίγραφο για να ανοίγει αμέσως,
+ * και στο login φορτώνουμε ό,τι έχει αποθηκευτεί για αυτό το προφίλ (ώστε να ακολουθεί
+ * και σε άλλη συσκευή). Το τρίτο στοιχείο γίνεται true αφού ολοκληρωθεί η ανάγνωση
+ * από τον λογαριασμό.
  */
 export function useSyncedStorage<T>(
   key: string,
   defaultValue: T
-): [T, React.Dispatch<React.SetStateAction<T>>] {
+): [T, React.Dispatch<React.SetStateAction<T>>, boolean] {
   const { user } = useAuth();
-  const [value, setValue] = useState<T>(() => readLocal(key, defaultValue));
+  const userId = user?.id ?? null;
+  const defaultRef = useRef(defaultValue);
+  const [value, setValue] = useState<T>(() => readProgressLocal(userId, key, defaultRef.current));
+  const [synced, setSynced] = useState(false);
 
-  const hydratedForUserRef = useRef<string | number | null>(null);
+  const valueRef = useRef(value);
+  valueRef.current = value;
+  const snapshotRef = useRef(value);
+  const dirtyRef = useRef(false);
   const skipNextPushRef = useRef(false);
 
-  // Στο login (ή στο πρώτο mount αν είναι ήδη συνδεδεμένος), φέρε το αντίγραφο του server μία φορά.
   useEffect(() => {
-    if (!user || hydratedForUserRef.current === user.id) return;
-    hydratedForUserRef.current = user.id;
+    if (!userId) {
+      setSynced(false);
+      const local = readProgressLocal(null, key, defaultRef.current);
+      setValue((prev) => (Object.is(prev, local) ? prev : local));
+      return;
+    }
 
-    const token = getAuthToken();
-    if (!token) return;
+    let cancelled = false;
+    const local = readProgressLocal(userId, key, defaultRef.current);
+    snapshotRef.current = local;
+    dirtyRef.current = false;
+    setSynced(false);
+    setValue((prev) => {
+      if (Object.is(prev, local)) {
+        skipNextPushRef.current = false;
+        return prev;
+      }
+      skipNextPushRef.current = true;
+      return local;
+    });
 
-    apiFetch<{ data: T | null }>(`${BACKEND_URL}/api/progress/${key}`, {
-      headers: { Authorization: `Bearer ${token}` },
-      retries: 0,
-    })
-      .then((res) => {
-        if (res.data !== null && res.data !== undefined) {
-          skipNextPushRef.current = true;
-          setValue(res.data);
+    fetchUserProgress<T>(key)
+      .then((remote) => {
+        if (cancelled) return;
+        if (dirtyRef.current) {
+          setSynced(true);
+          return;
         }
+        if (remote !== null && remote !== undefined) {
+          skipNextPushRef.current = true;
+          snapshotRef.current = remote;
+          setValue(remote);
+          setSynced(true);
+          return;
+        }
+        setSynced(true);
+        void saveUserProgress(key, local).catch(() => {
+          // Αν ο πίνακας δεν είναι έτοιμος, η πρόοδος μένει τοπικά μέχρι την επόμενη αλλαγή.
+        });
       })
       .catch(() => {
-        // offline-first: αν αποτύχει η ανάκτηση, μένουμε στην τοπική τιμή.
+        if (!cancelled) setSynced(true);
       });
-  }, [user, key]);
 
-  // Πάντα γράφουμε τοπικά· αν είμαστε συνδεδεμένοι, σπρώχνουμε (debounced) και στον server.
+    return () => {
+      cancelled = true;
+    };
+  }, [userId, key]);
+
   useEffect(() => {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      // localStorage γεμάτο/μπλοκαρισμένο — δεν είναι κρίσιμο, συνεχίζουμε.
-    }
+    writeProgressLocal(userId, key, value);
 
     if (skipNextPushRef.current) {
       skipNextPushRef.current = false;
       return;
     }
-    if (!user) return;
-    const token = getAuthToken();
-    if (!token) return;
+    if (!userId || !synced) {
+      if (!synced && !Object.is(value, snapshotRef.current)) dirtyRef.current = true;
+      return;
+    }
 
     const timer = window.setTimeout(() => {
-      void apiFetch(`${BACKEND_URL}/api/progress/${key}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
-        body: JSON.stringify({ data: value }),
-        retries: 1,
-      }).catch(() => {
-        // best-effort: η τοπική αποθήκευση έχει ήδη γίνει, δεν χάνεται η πρόοδος.
+      void saveUserProgress(key, valueRef.current).catch(() => {
+        // best-effort: το τοπικό αντίγραφο έχει ήδη γραφτεί.
       });
     }, PUSH_DEBOUNCE_MS);
 
     return () => window.clearTimeout(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value, user, key]);
+  }, [value, userId, key, synced]);
 
-  return [value, setValue];
+  return [value, setValue, synced];
 }

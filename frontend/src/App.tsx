@@ -5,6 +5,7 @@ import ScrollToTop from '@/components/shared/ScrollToTop';
 import NativeAppBridge from '@/components/shared/NativeAppBridge';
 import SeoHead from '@/seo/SeoHead';
 import AnalyticsTracker from '@/components/shared/AnalyticsTracker';
+import AuthEmailLinkHandler from '@/components/auth/AuthEmailLinkHandler';
 import routes, { RouteConfig } from './routes/routes';
 
 const App: React.FC = () => {
@@ -18,6 +19,7 @@ const App: React.FC = () => {
     <MainLayout>
       <SeoHead />
       <AnalyticsTracker />
+      <AuthEmailLinkHandler />
       <ScrollToTop />
       <NativeAppBridge />
       <Routes>
