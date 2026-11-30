@@ -170,9 +170,29 @@ python scripts/build_corrector_knowledge.py
    |----------|--------|---------|
    | Confirm sign up | `confirmation.html` | `Επιβεβαίωσε το email σου \| Technotes` |
    | Reset password | `recovery.html` | `Επαναφορά κωδικού \| Technotes` |
+   | Change email address | `email-change.html` | `Επιβεβαίωση αλλαγής email \| Technotes` |
 
    Το template επιβεβαίωσης περιέχει και τον 6ψήφιο κωδικό (`{{ .Token }}`) για το «Εισαγωγή κωδικού» όταν το email
    ανοίγει σε άλλη συσκευή. Κράτα το *Email OTP expiration* στα 3600 δευτερόλεπτα (1 ώρα), όπως γράφει το email.
+
+5. **Ασφάλεια λογαριασμού** (*Authentication → Sign In / Providers* και *Emails*):
+   - **Secure email change** ενεργό (είναι το default): η αλλαγή email ζητά επιβεβαίωση και από το παλιό και από
+     το νέο email.
+   - **Security notifications** (*Authentication → Emails → Notifications*): ενεργοποίησε τα μηνύματα ειδοποίησης για
+     αλλαγή κωδικού και email, ώστε ο χρήστης να ενημερώνεται αν το κάνει κάποιος άλλος.
+   - **Prevent use of leaked passwords** (*Authentication → Attack Protection*): ενεργό, αν το πλάνο το επιτρέπει.
+   - **Time-box user sessions / Inactivity timeout** (*Authentication → Sessions*, μόνο σε Pro): προαιρετικά.
+
+### Σελίδα λογαριασμού (`/account`)
+
+Προσωπικά στοιχεία, ασφάλεια (αλλαγή κωδικού, ενεργές συσκευές), λήψη και διαγραφή δεδομένων, προτιμήσεις,
+βοήθεια και αναφορές προβλήματος. Χρειάζεται το migration `supabase/migrations/20261130160000_account_management.sql`
+(πίνακας `support_reports` και οι συναρτήσεις `my_sessions`, `revoke_my_session`, `export_my_data`,
+`delete_my_account`). Εφάρμοσέ το από το Supabase SQL Editor ή με `supabase db push`.
+
+- Οι αναφορές προβλήματος αποθηκεύονται στον πίνακα `support_reports` (Table Editor στο dashboard). Δεν στέλνονται με email.
+- Η διαγραφή λογαριασμού σβήνει τη γραμμή του `auth.users`· τα `profiles`, `user_progress`, `support_reports`,
+  τα identities και τα sessions φεύγουν μαζί (ON DELETE CASCADE). Απαιτεί σύνδεση μέσα στα τελευταία 10 λεπτά.
 
 ### Τοπική δοκιμή
 

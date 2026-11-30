@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Αλλαγή email</title>
+  </head>
+  <body style="margin:0;padding:0;background:#fff5f8;">
+    <span style="display:none;max-height:0;overflow:hidden;opacity:0;">Επιβεβαίωσε την αλλαγή του email του λογαριασμού σου στο Technotes.</span>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff5f8;padding:32px 12px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:20px;border:1px solid #f3d3dc;">
+            <tr>
+              <td style="padding:28px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:800;color:#e06d88;">
+                technotesgr
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:16px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;color:#1f2937;">
+                <h1 style="margin:0 0 12px 0;font-size:22px;line-height:1.3;">Αλλαγή email</h1>
+                <p style="margin:0 0 24px 0;font-size:16px;line-height:1.6;">Ζητήθηκε αλλαγή του email του λογαριασμού σου από <strong>{{ .Email }}</strong> σε <strong>{{ .NewEmail }}</strong>. Η αλλαγή ολοκληρώνεται όταν πατηθεί ο σύνδεσμος και στα δύο email. Ο σύνδεσμος ισχύει για 1 ώρα.</p>
+              </td>
+            </tr>
+            <tr>
+              <td align="left" style="padding:0 32px 8px 32px;">
+                <a href="{{ .ConfirmationURL }}" style="display:inline-block;background:#e06d88;color:#ffffff;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:12px;">Επιβεβαίωση αλλαγής</a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:16px 32px 0 32px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#6b7280;">
+                Αν το κουμπί δεν δουλεύει, αντίγραψε αυτόν τον σύνδεσμο στον browser σου:<br />
+                <a href="{{ .ConfirmationURL }}" style="color:#e06d88;word-break:break-all;">{{ .ConfirmationURL }}</a>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px 32px 28px 32px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#6b7280;">
+                Αν δεν ζήτησες εσύ αυτή την αλλαγή, αγνόησε αυτό το μήνυμα και άλλαξε τον κωδικό σου: το email του λογαριασμού δεν αλλάζει αν δεν πατηθεί ο σύνδεσμος.
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

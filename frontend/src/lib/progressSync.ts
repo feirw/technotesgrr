@@ -81,3 +81,21 @@ export async function saveUserProgress(key: string, value: unknown): Promise<voi
   );
   if (error) throw error;
 }
+
+/** Σβήνει τα τοπικά αντίγραφα προόδου ενός λογαριασμού (π.χ. μετά τη διαγραφή του). */
+export function clearProgressLocal(userId: string): void {
+  try {
+    const prefix = progressLocalKey(userId, '');
+    const doomed: string[] = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith(prefix)) doomed.push(key);
+    }
+    doomed.forEach((key) => localStorage.removeItem(key));
+    if (localStorage.getItem(LEGACY_CLAIMED_KEY) === userId) {
+      localStorage.removeItem(LEGACY_CLAIMED_KEY);
+    }
+  } catch {
+    // storage unavailable
+  }
+}

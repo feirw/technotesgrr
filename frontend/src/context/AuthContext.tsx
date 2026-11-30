@@ -33,7 +33,10 @@ const sameUser = (a: AuthUser | null, b: AuthUser | null) =>
     a.id === b.id &&
     a.email === b.email &&
     a.name === b.name &&
-    a.emailVerified === b.emailVerified);
+    a.emailVerified === b.emailVerified &&
+    a.pendingEmail === b.pendingEmail &&
+    a.lastSignInAt === b.lastSignInAt &&
+    a.providers.join(',') === b.providers.join(','));
 
 /** Μετατρέπει τα AuthError σε Error με το ελληνικό μήνυμα (για οθόνες που δείχνουν `error.message`). */
 async function withMessage<T>(run: () => Promise<T>): Promise<T> {

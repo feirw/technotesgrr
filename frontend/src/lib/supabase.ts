@@ -95,3 +95,22 @@ export const supabase = createClient(
     },
   }
 );
+
+/**
+ * Προσωρινός client που δεν αγγίζει το τρέχον session: χρησιμεύει για να ξαναελέγξουμε τον κωδικό
+ * (αλλαγή κωδικού/email, διαγραφή λογαριασμού) χωρίς να δημιουργηθεί δεύτερο session στη λίστα συσκευών.
+ */
+export function createEphemeralClient() {
+  return createClient(
+    supabaseUrl || 'https://supabase-url-not-configured.invalid',
+    supabaseKey || 'supabase-anon-key-not-configured',
+    {
+      auth: {
+        storageKey: 'technotes-reauth',
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+      },
+    }
+  );
+}
