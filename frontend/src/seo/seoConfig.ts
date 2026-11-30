@@ -1,4 +1,5 @@
 import { DEFAULT_OG_IMAGE_PATH } from '@/seo/siteMeta';
+import { AUTH_STRINGS } from '@/data/authStrings';
 
 export type BreadcrumbItem = {
   name: string;
@@ -24,6 +25,19 @@ export type PageSeo = {
 };
 
 const og = (slug: string) => `/og/pages/${slug}.png`;
+
+/** Σελίδες auth: noindex, χωρίς breadcrumbs, default OG. */
+const authSeo = (path: string, slug: string, title: string): Record<string, PageSeo> => ({
+  [path]: {
+    path,
+    slug,
+    title,
+    description: AUTH_STRINGS.seo.description,
+    ogImage: DEFAULT_OG_IMAGE_PATH,
+    noindex: true,
+    robots: 'noindex, nofollow',
+  },
+});
 
 export const PAGE_SEO: Record<string, PageSeo> = {
   '/': {
@@ -412,15 +426,6 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       { name: 'Μετεγγραφές', path: '/meteggrafes' },
     ],
   },
-  '/login': {
-    path: '/login',
-    slug: 'login',
-    title: 'Σύνδεση | Technotes',
-    description: 'Συνδέσου στο Technotes για να αποθηκεύεται η πρόοδός σου στα quiz, στα flashcards και στο tracker ύλης.',
-    ogImage: DEFAULT_OG_IMAGE_PATH,
-    noindex: true,
-    robots: 'noindex, nofollow',
-  },
   '/sygkrisi-mathimaton': {
     path: '/sygkrisi-mathimaton',
     slug: 'sygkrisi-mathimaton',
@@ -429,6 +434,14 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     ogImage: og('sygkrisi-mathimaton'),
     noindex: true,
   },
+  ...authSeo('/login', 'login', AUTH_STRINGS.seo.login),
+  ...authSeo('/signup', 'signup', AUTH_STRINGS.seo.signup),
+  ...authSeo('/forgot-password', 'forgot-password', AUTH_STRINGS.seo.forgot),
+  ...authSeo('/reset-password', 'reset-password', AUTH_STRINGS.seo.reset),
+  ...authSeo('/verify-email', 'verify-email', AUTH_STRINGS.seo.verifyEmail),
+  ...authSeo('/verify-otp', 'verify-otp', AUTH_STRINGS.seo.otp),
+  ...authSeo('/account', 'account', AUTH_STRINGS.seo.account),
+  ...authSeo('/auth/callback', 'auth-callback', AUTH_STRINGS.seo.callback),
 };
 
 export const NOT_FOUND_SEO: PageSeo = {

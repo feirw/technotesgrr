@@ -3,7 +3,6 @@ import { Navigate, useLocation } from 'react-router-dom';
 
 // Home is eager so refresh on "/" paints immediately (no extra chunk wait).
 import HomePage from '@/pages/public/HomePage';
-import AuthTestScreen from '@/pages/public/TestAuth';
 const AboutPage = lazy(() => import('@/pages/public/AboutMe'));
 const PrivacyPolicyPage = lazy(() => import('@/pages/public/PrivacyPolicyPage'));
 const DataProtectionPage = lazy(() => import('@/pages/public/DataProtectionPage'));
@@ -12,6 +11,14 @@ const GloglossaEmbedPage = lazy(loadGloglossaPage);
 const VivliaPage = lazy(() => import('@/pages/public/VivliaPage'));
 const AnnouncementsPage = lazy(() => import('@/pages/public/AnnouncementsTablePage'));
 const FaqPage = lazy(() => import('@/pages/public/FaqPage'));
+const LoginPage = lazy(() => import('@/pages/public/auth/LoginPage'));
+const SignupPage = lazy(() => import('@/pages/public/auth/SignupPage'));
+const ForgotPasswordPage = lazy(() => import('@/pages/public/auth/ForgotPasswordPage'));
+const ResetPasswordPage = lazy(() => import('@/pages/public/auth/ResetPasswordPage'));
+const VerifyEmailPage = lazy(() => import('@/pages/public/auth/VerifyEmailPage'));
+const VerifyOtpPage = lazy(() => import('@/pages/public/auth/VerifyOtpPage'));
+const AccountPage = lazy(() => import('@/pages/public/auth/AccountPage'));
+const AuthCallbackPage = lazy(() => import('@/pages/public/auth/AuthCallbackPage'));
 const PrepPage = lazy(() => import('@/pages/public/PrepPage'));
 const LearnGlossaPage = lazy(() => import('@/pages/public/LearnGlossaPage'));
 const AskiseisPage = lazy(() => import('@/pages/public/AskiseisPage'));
@@ -211,10 +218,14 @@ const routes: RouteConfig[] = [
     element: <OnlineLessonsPage />,
   },
 
-  {
-    path: '/login',
-    element: <AuthTestScreen />,
-  },
+  { path: '/login', element: <LoginPage /> },
+  { path: '/signup', element: <SignupPage /> },
+  { path: '/forgot-password', element: <ForgotPasswordPage /> },
+  { path: '/reset-password', element: <ResetPasswordPage /> },
+  { path: '/verify-email', element: <VerifyEmailPage /> },
+  { path: '/verify-otp', element: <VerifyOtpPage /> },
+  { path: '/account', element: <AccountPage /> },
+  { path: '/auth/callback', element: <AuthCallbackPage /> },
   {
     path: '/test-auth',
     element: <Navigate to="/login" replace />,

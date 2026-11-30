@@ -25,7 +25,8 @@ import { TERMS_LAST_UPDATED } from '@/data/legalDates';
 import { PREP_TOOLS } from '@/data/prepTools';
 import { DISCORD_INVITE_URL } from '@/seo/siteMeta';
 import { OptimizedImg } from '@/components/shared/OptimizedImg';
-// import { useAuth } from '@/context/AuthContext'; // Σύνδεση — προσωρινά απενεργοποιημένη
+import { AuthNavDesktop, AuthNavMobile } from '@/components/auth/AuthNavMenu';
+import { useAuth } from '@/context/AuthContext';
 
 const DARK_THEME_ICON = '/images/home%20page/starr.png';
 const LIGHT_THEME_ICON = '/images/home%20page/sun.png';
@@ -290,7 +291,7 @@ const ThemeToggleButton: React.FC<{
 
 const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const location = useLocation();
-  // const { user, logout } = useAuth(); // Σύνδεση — προσωρινά απενεργοποιημένη
+  const { user } = useAuth();
   const isHomePage = location.pathname === '/';
   const isSchoolsPage = location.pathname === '/sxoles';
   const isAboutPage = location.pathname === '/about';
@@ -392,8 +393,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         isHomePage
           ? 'bg-[#F1A3B5] dark:bg-[#2d1c48]'
           : isSchoolsPage || isAboutPage
-          ? 'bg-[#ff97b2] dark:bg-[#2d1c48]'
-          : 'bg-coral-wash dark:bg-gradient-to-br dark:from-[#2d1c48] dark:via-[#2d1c48] dark:to-[#1a1028]'
+            ? 'bg-[#ff97b2] dark:bg-[#2d1c48]'
+            : 'bg-coral-wash dark:bg-gradient-to-br dark:from-[#2d1c48] dark:via-[#2d1c48] dark:to-[#1a1028]'
       }`}
     >
       {/* Navbar Container */}
@@ -432,11 +433,13 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1 xl:gap-2 flex-wrap justify-end">
-              <NavButton to="/">
-                Αρχική
-              </NavButton>
-              <NavDropdown title="Προετοιμασία" items={PREP_MENU_ITEMS} to="/proetoimasia" />
-              <NavDropdown title="Σχολές" items={SCHOOLS_MENU_ITEMS} />
+              <NavButton to="/">Αρχική</NavButton>
+              {user && (
+                <>
+                  <NavDropdown title="Προετοιμασία" items={PREP_MENU_ITEMS} to="/proetoimasia" />
+                  <NavDropdown title="Σχολές" items={SCHOOLS_MENU_ITEMS} />
+                </>
+              )}
               <NavButton to="/community">Community</NavButton>
               <NavButton
                 to="/announcements"
@@ -456,6 +459,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 onToggle={() => setIsDark(toggleTheme() === 'dark')}
                 className="ml-2"
               />
+              <AuthNavDesktop />
               {/* Σύνδεση/Αποσύνδεση — προσωρινά απενεργοποιημένη
               {user ? (
                 <button
@@ -568,34 +572,40 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                     Σχετικά με εμένα
                   </MobileNavButton>
 
-                  <MobileMenuSectionTitle>Προετοιμασία</MobileMenuSectionTitle>
-                  {PREP_MENU_ITEMS.map((item) => (
-                    <MobileNavButton
-                      key={item.to}
-                      to={item.to}
-                      iconSrc={item.iconSrc}
-                      onClick={closeMenu}
-                      isActiveOverride={
-                        item.to === '/methodologies'
-                          ? location.pathname === '/methodologies'
-                          : undefined
-                      }
-                    >
-                      {item.label}
-                    </MobileNavButton>
-                  ))}
+                  {user && (
+                    <>
+                      <MobileMenuSectionTitle>Προετοιμασία</MobileMenuSectionTitle>
+                      {PREP_MENU_ITEMS.map((item) => (
+                        <MobileNavButton
+                          key={item.to}
+                          to={item.to}
+                          iconSrc={item.iconSrc}
+                          onClick={closeMenu}
+                          isActiveOverride={
+                            item.to === '/methodologies'
+                              ? location.pathname === '/methodologies'
+                              : undefined
+                          }
+                        >
+                          {item.label}
+                        </MobileNavButton>
+                      ))}
 
-                  <MobileMenuSectionTitle>Σχολές</MobileMenuSectionTitle>
-                  {SCHOOLS_MENU_ITEMS.map((item) => (
-                    <MobileNavButton
-                      key={item.to}
-                      to={item.to}
-                      iconSrc={item.iconSrc}
-                      onClick={closeMenu}
-                    >
-                      {item.label}
-                    </MobileNavButton>
-                  ))}
+                      <MobileMenuSectionTitle>Σχολές</MobileMenuSectionTitle>
+                      {SCHOOLS_MENU_ITEMS.map((item) => (
+                        <MobileNavButton
+                          key={item.to}
+                          to={item.to}
+                          iconSrc={item.iconSrc}
+                          onClick={closeMenu}
+                        >
+                          {item.label}
+                        </MobileNavButton>
+                      ))}
+                    </>
+                  )}
+
+                  <AuthNavMobile onNavigate={closeMenu} />
 
                   {/* Σύνδεση/Αποσύνδεση — προσωρινά απενεργοποιημένη
                   {user ? (

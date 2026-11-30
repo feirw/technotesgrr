@@ -1,15 +1,21 @@
-import React, { createContext, useCallback, useContext } from 'react';
-import { authClient } from '@/lib/auth-client';
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { AUTH_STRINGS } from '@/data/authStrings';
+import {
+  AuthError,
+  login as loginRequest,
+  logout as logoutRequest,
+  readStoredUser,
+  signup as signupRequest,
+  toAuthUser,
+  type AuthUser,
+} from '@/lib/auth/authService';
+import { supabase } from '@/lib/supabase';
 
-export interface AuthUser {
-  id: string;
-  email: string;
-  name: string;
-}
+export type { AuthUser };
 
 interface AuthContextValue {
   user: AuthUser | null;
-  /** True only while the initial session check on load is in flight. */
+  /** True μέχρι να απαντήσει το Supabase για το αρχικό session (το `user` μπορεί ήδη να είναι γνωστό). */
   isLoading: boolean;
   login: (email: string, password: string, rememberMe: boolean) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
@@ -20,54 +26,65 @@ export { getAuthToken } from '@/utils/authToken';
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
+const sameUser = (a: AuthUser | null, b: AuthUser | null) =>
+  a === b ||
+  (a !== null &&
+    b !== null &&
+    a.id === b.id &&
+    a.email === b.email &&
+    a.name === b.name &&
+    a.emailVerified === b.emailVerified);
+
+/** Μετατρέπει τα AuthError σε Error με το ελληνικό μήνυμα (για οθόνες που δείχνουν `error.message`). */
+async function withMessage<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run();
+  } catch (err) {
+    const code = err instanceof AuthError ? err.code : 'unknown';
+    throw new Error(AUTH_STRINGS.errors[code]);
+  }
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const { data: session, isPending } = authClient.useSession();
+  // Ξεκινάμε από το αποθηκευμένο session (συγχρονισμένα) ώστε να μη φαίνεται «αποσυνδεδεμένος» στο refresh.
+  const [user, setUser] = useState<AuthUser | null>(() => readStoredUser());
+  const [isLoading, setIsLoading] = useState(true);
 
-  const login = useCallback(async (email: string, password: string, rememberMe: boolean) => {
-    const { error } = await authClient.signIn.email({
-      email,
-      password,
-      rememberMe,
+  useEffect(() => {
+    // Μην καλείς άλλες μεθόδους του supabase.auth μέσα στο callback (κίνδυνος deadlock) — μόνο setState.
+    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+      const next = session?.user ? toAuthUser(session.user) : null;
+      // Σταθερή ταυτότητα αντικειμένου: τα refresh/focus events δεν πρέπει να ξανατρέχουν effects.
+      setUser((prev) => (sameUser(prev, next) ? prev : next));
+      setIsLoading(false);
     });
-
-    if (error) {
-      throw new Error(error.message);
-    }
+    return () => data.subscription.unsubscribe();
   }, []);
 
-  const register = useCallback(async (name: string, email: string, password: string) => {
-    const { error } = await authClient.signUp.email({
-      name,
-      email,
-      password,
-    });
-
-    if (error) {
-      throw new Error(error.message);
-    }
-  }, []);
-
-  const logout = useCallback(async () => {
-    const { error } = await authClient.signOut();
-
-    if (error) {
-      throw new Error(error.message);
-    }
-  }, []);
-
-  return (
-    <AuthContext.Provider
-      value={{
-        user: session?.user ?? null,
-        isLoading: isPending,
-        login,
-        register,
-        logout,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
+  const login = useCallback(
+    (email: string, password: string, rememberMe: boolean) =>
+      withMessage(async () => {
+        await loginRequest({ email, password, remember: rememberMe });
+      }),
+    []
   );
+
+  const register = useCallback(
+    (name: string, email: string, password: string) =>
+      withMessage(async () => {
+        await signupRequest({ name, email, password });
+      }),
+    []
+  );
+
+  const logout = useCallback(() => withMessage(logoutRequest), []);
+
+  const value = useMemo(
+    () => ({ user, isLoading, login, register, logout }),
+    [user, isLoading, login, register, logout]
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 };
 
 export function useAuth(): AuthContextValue {
