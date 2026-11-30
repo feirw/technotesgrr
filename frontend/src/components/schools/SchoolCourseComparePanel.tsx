@@ -7,7 +7,7 @@ import { getComparableCurriculum, hasComparableCurriculum } from '@/data/schoolC
 import { compareCurricula, type ComparedSchool } from '@/utils/curriculumComparison';
 
 const CURRICULUM_SCHOOLS = ALL_SCHOOLS.filter((school) => hasComparableCurriculum(school.id)).sort(
-  (a, b) => b.points - a.points,
+  (a, b) => b.points - a.points
 );
 
 function schoolLabel(school: (typeof CURRICULUM_SCHOOLS)[number]): string {
@@ -44,7 +44,9 @@ function SchoolPicker({
 
   return (
     <div className="relative">
-      <p className="text-[10px] font-black uppercase tracking-[0.14em] text-gray-400 mb-2">{label}</p>
+      <p className="text-[10px] font-black uppercase tracking-[0.14em] text-gray-400 mb-2">
+        {label}
+      </p>
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
@@ -87,7 +89,9 @@ function SchoolPicker({
           </div>
           <ul className="max-h-64 overflow-y-auto p-2">
             {options.length === 0 ? (
-              <li className="px-3 py-4 text-sm text-gray-500 dark:text-gray-400">Δεν βρέθηκε σχολή.</li>
+              <li className="px-3 py-4 text-sm text-gray-500 dark:text-gray-400">
+                Δεν βρέθηκε σχολή.
+              </li>
             ) : (
               options.map((school) => (
                 <li key={school.id}>

@@ -2,10 +2,7 @@ import type { AnimationStep, GeneralTreeState, TreeNodeData } from '../types';
 import { createId, stepId } from '../utils/ids';
 import { deepClone } from '../utils/clone';
 
-export function findParent(
-  tree: GeneralTreeState,
-  childId: string
-): string | null {
+export function findParent(tree: GeneralTreeState, childId: string): string | null {
   for (const n of Object.values(tree.nodes)) {
     if (n.children.includes(childId)) return n.id;
   }
@@ -253,9 +250,7 @@ export function highlightParent(tree: GeneralTreeState, nodeId: string): Animati
       explanation: p
         ? `Ο γονέας του «${tree.nodes[nodeId]?.label}» είναι «${tree.nodes[p].label}».`
         : 'Ο επιλεγμένος κόμβος δεν έχει γονέα (ρίζα).',
-      nodeHighlights: p
-        ? { [nodeId]: 'child', [p]: 'parent' }
-        : { [nodeId]: 'found' },
+      nodeHighlights: p ? { [nodeId]: 'child', [p]: 'parent' } : { [nodeId]: 'found' },
       edgeHighlights: p ? { [`${p}->${nodeId}`]: 'active' } : {},
     },
   ];

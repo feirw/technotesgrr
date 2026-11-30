@@ -27,8 +27,7 @@ export function layoutGeneralTree(tree: GeneralTreeState): LayoutPoint[] {
     const childPts = kids
       .map((cid) => positions.find((p) => p.id === cid))
       .filter(Boolean) as LayoutPoint[];
-    const x =
-      childPts.reduce((s, p) => s + p.x, 0) / Math.max(childPts.length, 1);
+    const x = childPts.reduce((s, p) => s + p.x, 0) / Math.max(childPts.length, 1);
     positions.push({ id, x, y: depth * V_GAP });
   };
 

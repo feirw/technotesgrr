@@ -1,4 +1,14 @@
-﻿import React, { lazy, Suspense, useCallback, useEffect, useMemo, useState, Component, type ErrorInfo, type ReactNode } from 'react';
+﻿import React, {
+  lazy,
+  Suspense,
+  useCallback,
+  useEffect,
+  useMemo,
+  useState,
+  Component,
+  type ErrorInfo,
+  type ReactNode,
+} from 'react';
 import { Download, ExternalLink, RefreshCw } from 'lucide-react';
 import { MenuIconImg, MENU_ICONS } from '@/data/menuIcons';
 
@@ -184,13 +194,16 @@ const VivliaPage: React.FC = () => {
           {loading && !viewerError && (
             <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-white dark:bg-[#3a2658]">
               <div className="w-12 h-12 rounded-full border-4 border-coral-accent border-t-transparent animate-spin" />
-              <p className="text-sm font-semibold text-gray-600 dark:text-gray-300">Φόρτωση βιβλίου…</p>
+              <p className="text-sm font-semibold text-gray-600 dark:text-gray-300">
+                Φόρτωση βιβλίου…
+              </p>
             </div>
           )}
           {viewerError ? (
             <div className="h-full w-full flex flex-col items-center justify-center gap-4 px-4 text-center">
               <p className="text-sm sm:text-base font-semibold text-gray-600 dark:text-gray-300">
-                Δεν ήταν δυνατή η προβολή του PDF. Άνοιξέ το σε νέα καρτέλα ή κατέβασέ το από τα κουμπιά από πάνω.
+                Δεν ήταν δυνατή η προβολή του PDF. Άνοιξέ το σε νέα καρτέλα ή κατέβασέ το από τα
+                κουμπιά από πάνω.
               </p>
               <button
                 type="button"

@@ -42,7 +42,12 @@ export const OPA_REGIONAL_DEVELOPMENT_CURRICULUM: SchoolCurriculum = {
       semester: 4,
       courses: [
         { code: '800020', ects: 5, name: 'Οικονομική Αστικών Κέντρων', kind: y },
-        { code: '800021', ects: 5, name: 'Δημόσια Οικονομική: Οικονομικές Λειτουργίες του Κράτους', kind: y },
+        {
+          code: '800021',
+          ects: 5,
+          name: 'Δημόσια Οικονομική: Οικονομικές Λειτουργίες του Κράτους',
+          kind: y,
+        },
         { code: '800032', ects: 5, name: 'Ποσοτικές Μέθοδοι Οικονομικής Ανάλυσης', kind: y },
         { code: '800075', ects: 5, name: 'Μικροοικονομική Θεωρία ΙΙ', kind: y },
         { code: '800112', ects: 5, name: 'Μακροοικονομική Θεωρία και Πολιτική ΙΙ', kind: y },
@@ -64,7 +69,12 @@ export const OPA_REGIONAL_DEVELOPMENT_CURRICULUM: SchoolCurriculum = {
           name: 'Γεωγραφικά Συστήματα Πληροφοριών και Περιφερειακή Ανάλυση',
           kind: ep,
         },
-        { code: '800115', ects: 5, name: 'Τοπική Ανάπτυξη και Τοπική Επιχειρηματικότητα', kind: ep },
+        {
+          code: '800115',
+          ects: 5,
+          name: 'Τοπική Ανάπτυξη και Τοπική Επιχειρηματικότητα',
+          kind: ep,
+        },
         { code: '800142', ects: 5, name: 'Θαλάσσιος Χωροταξικός Σχεδιασμός', kind: ep },
         {
           code: '800144',
@@ -124,7 +134,12 @@ export const OPA_REGIONAL_DEVELOPMENT_CURRICULUM: SchoolCurriculum = {
           kind: ep,
         },
         { code: '800096', ects: 5, name: 'Διοικητική Λογιστική', kind: ep },
-        { code: '800106', ects: 5, name: 'Πολιτικές Απασχόλησης και Μέθοδοι Αξιολόγησης', kind: ep },
+        {
+          code: '800106',
+          ects: 5,
+          name: 'Πολιτικές Απασχόλησης και Μέθοδοι Αξιολόγησης',
+          kind: ep,
+        },
         {
           code: '800117',
           ects: 5,

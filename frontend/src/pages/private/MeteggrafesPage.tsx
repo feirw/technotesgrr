@@ -56,7 +56,8 @@ const METEGGRAFES_FAQ: FaqSection[] = [
       },
       {
         question: 'Ποια είναι τα κριτήρια μετεγγραφής φοιτητών;',
-        answer: 'Αναλυτική παρουσίαση των κοινωνικοοικονομικών και ακαδημαϊκών κριτηρίων μοριοδότησης.',
+        answer:
+          'Αναλυτική παρουσίαση των κοινωνικοοικονομικών και ακαδημαϊκών κριτηρίων μοριοδότησης.',
         link: 'https://izipen.gr/blog/metengrafes-foititon-kritiria',
         linkLabel: 'Διάβασε στο izipen.gr',
       },
@@ -67,17 +68,17 @@ const METEGGRAFES_FAQ: FaqSection[] = [
         linkLabel: 'Βάσεις Μεταγραφών — aboutcareer.gr',
       },
       {
-        question: 'Είναι σταθερές κάθε χρόνο οι βάσεις των κοινωνικοοικονομικών μορίων για τις μετεγγραφές (π.χ. 2, 4, 6 μόρια);',
+        question:
+          'Είναι σταθερές κάθε χρόνο οι βάσεις των κοινωνικοοικονομικών μορίων για τις μετεγγραφές (π.χ. 2, 4, 6 μόρια);',
         answer:
           'Όχι, οι βάσεις των μορίων του τελευταίου εισαγόμενου αλλάζουν κάθε χρόνο. Διαμορφώνονται δυναμικά ανάλογα με τον ανταγωνισμό, τον αριθμό των αιτήσεων για το κάθε τμήμα και τα κοινωνικοοικονομικά κριτήρια των ίδιων των υποψηφίων. Αν οι αιτήσεις σε ένα τμήμα είναι λιγότερες από τις διαθέσιμες θέσεις (το 15% των εισακτέων), τότε γίνονται δεκτοί όλοι οι υποψήφιοι και η βάση των κριτηρίων «κλειδώνει» στο μηδέν (0).',
       },
-      
+
       {
         question: 'Πώς ελέγχω αν συγκεντρώνω τα μόρια της βάσης μετεγγραφής;',
         answer:
           'Πρέπει να ελέγξεις τη διαφορά ανάμεσα στη βάση εισαγωγής του Τμήματος που σε ενδιαφέρει και στα μόρια που συγκέντρωσες κατά την εισαγωγή σου στο Τμήμα επιτυχίας σου. Αν η διαφορά αυτή είναι έως 2.750 μόρια, τότε μπορείς να υποβάλεις αίτηση.',
       },
-      
     ],
   },
 ];
@@ -116,7 +117,9 @@ const MeteggrafesPage: React.FC = () => {
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#ff97b2]/15 dark:bg-white/10 mb-3">
             <MenuIconImg src={MENU_ICONS.meteggrafes} className="w-9 h-9" />
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-[#faf5ef] tracking-tight">Μετεγγραφές</h1>
+          <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-[#faf5ef] tracking-tight">
+            Μετεγγραφές
+          </h1>
           <p className="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-xl mx-auto leading-relaxed">
             Ό,τι χρειάζεται να ξέρεις για αιτήσεις, κριτήρια, αντιστοιχίες και μετακίνηση
           </p>
@@ -132,7 +135,9 @@ const MeteggrafesPage: React.FC = () => {
                 to={resource.href}
                 className="rounded-2xl border border-[#f07f97]/20 dark:border-white/10 bg-white dark:bg-[#3a2658] hover:bg-[#fff5f8] dark:hover:bg-white/5 px-4 py-3.5 shadow-sm transition-colors"
               >
-                <p className="font-bold text-sm text-gray-900 dark:text-white leading-snug">{resource.label}</p>
+                <p className="font-bold text-sm text-gray-900 dark:text-white leading-snug">
+                  {resource.label}
+                </p>
                 <p className="mt-1 text-xs text-[#f07f97] dark:text-[#ff97b2] font-semibold flex items-center gap-1">
                   {resource.hint}
                   <ArrowRight className="w-3 h-3" aria-hidden />
@@ -146,19 +151,23 @@ const MeteggrafesPage: React.FC = () => {
                 rel="noopener noreferrer"
                 className="rounded-2xl border border-[#f07f97]/20 dark:border-white/10 bg-white dark:bg-[#3a2658] hover:bg-[#fff5f8] dark:hover:bg-white/5 px-4 py-3.5 shadow-sm transition-colors"
               >
-                <p className="font-bold text-sm text-gray-900 dark:text-white leading-snug">{resource.label}</p>
+                <p className="font-bold text-sm text-gray-900 dark:text-white leading-snug">
+                  {resource.label}
+                </p>
                 <p className="mt-1 text-xs text-[#f07f97] dark:text-[#ff97b2] font-semibold flex items-center gap-1">
                   {resource.hint}
                   <ExternalLink className="w-3 h-3" aria-hidden />
                 </p>
               </a>
-            ),
+            )
           )}
         </section>
 
         {METEGGRAFES_FAQ.map((section) => (
           <section key={section.title}>
-            <h2 className="text-xl sm:text-2xl font-black text-white mb-4 drop-shadow-sm">{section.title}</h2>
+            <h2 className="text-xl sm:text-2xl font-black text-white mb-4 drop-shadow-sm">
+              {section.title}
+            </h2>
             <div className="space-y-3">
               {section.items.map((item) => (
                 <FaqAccordionItem

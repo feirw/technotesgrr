@@ -7,8 +7,7 @@ import type { StructureKind } from './types';
 import { cn } from '@/lib/utils';
 
 const STRUCTURE_HINTS: Partial<Record<StructureKind, string>> = {
-  'binary-tree':
-    'Πάτα πάνω στον κόμβο που θέλεις να συνδέσεις και μετά «Αριστερά» ή «Δεξιά».',
+  'binary-tree': 'Πάτα πάνω στον κόμβο που θέλεις να συνδέσεις και μετά «Αριστερά» ή «Δεξιά».',
   'general-tree': 'Πάτα πάνω στον κόμβο-γονέα για να τον επιλέξεις και μετά πρόσθεσε παιδί.',
   'linked-list': 'Πάτα πάνω στον κόμβο για να προσθέσεις μετά από αυτόν.',
   'directed-graph':

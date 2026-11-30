@@ -186,13 +186,7 @@ const GraphCanvas: React.FC<Props> = ({
   const [nodes, setNodes, onNodesChange] = useNodesState(builtNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(builtEdges);
 
-  const nodeIdsKey = useMemo(
-    () =>
-      Object.keys(graph.vertices)
-        .sort()
-        .join(','),
-    [graph.vertices]
-  );
+  const nodeIdsKey = useMemo(() => Object.keys(graph.vertices).sort().join(','), [graph.vertices]);
 
   useEffect(() => {
     setNodes(builtNodes);

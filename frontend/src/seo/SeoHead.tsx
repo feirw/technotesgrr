@@ -14,10 +14,10 @@ function upsertMeta(
   key: string,
   content: string,
   type: 'name' | 'property',
-  attribute: string = type,
+  attribute: string = type
 ) {
   let el = document.head.querySelector<HTMLMetaElement>(
-    `meta[${attribute}="${key}"][data-seo-managed="true"]`,
+    `meta[${attribute}="${key}"][data-seo-managed="true"]`
   );
   if (!el) {
     el = document.createElement('meta');
@@ -30,7 +30,7 @@ function upsertMeta(
 
 function upsertLink(rel: string, href: string) {
   let el = document.head.querySelector<HTMLLinkElement>(
-    `link[rel="${rel}"][data-seo-managed="true"]`,
+    `link[rel="${rel}"][data-seo-managed="true"]`
   );
   if (!el) {
     el = document.createElement('link');

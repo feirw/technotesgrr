@@ -2,8 +2,8 @@
 import type { SchoolCurriculum } from './schoolCurricula';
 
 export const OPA_STATISTICS_CURRICULUM: SchoolCurriculum = {
-  title: "Στατιστικής",
-  subtitle: "Οικονομικό Πανεπιστήμιο Αθηνών · Αθήνα",
-  externalCoursesUrl: "https://www.dept.aueb.gr/el/stat-courses",
+  title: 'Στατιστικής',
+  subtitle: 'Οικονομικό Πανεπιστήμιο Αθηνών · Αθήνα',
+  externalCoursesUrl: 'https://www.dept.aueb.gr/el/stat-courses',
   semesters: [],
 };

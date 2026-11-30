@@ -52,7 +52,9 @@ function CourseRow({
   return (
     <li className="rounded-xl border border-[#f07f97]/15 dark:border-white/10 bg-white dark:bg-[#2d1c48]/60 px-3 py-2.5">
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-gray-900 dark:text-gray-100 leading-snug">{name}</p>
+        <p className="text-sm font-semibold text-gray-900 dark:text-gray-100 leading-snug">
+          {name}
+        </p>
         <p className="mt-1 text-[11px] font-bold text-gray-500 dark:text-gray-400">
           {code} · {SEMESTER_LABEL[semester] ?? `${semester}ο`} εξάμηνο
           {hours ? ` · ${formatCourseHours(hours)}` : ''}
@@ -62,9 +64,7 @@ function CourseRow({
   );
 }
 
-export const SchoolCourseCompareView: React.FC<SchoolCourseCompareViewProps> = ({
-  comparison,
-}) => {
+export const SchoolCourseCompareView: React.FC<SchoolCourseCompareViewProps> = ({ comparison }) => {
   const [a, b] = comparison.schools;
 
   return (
@@ -75,9 +75,19 @@ export const SchoolCourseCompareView: React.FC<SchoolCourseCompareViewProps> = (
           value={comparison.sharedCount}
           hint="ίδιος ή πολύ κοντινός τίτλος"
         />
-        <StatCard label="Επικάλυψη" value={`${comparison.overlapPercent}%`} hint="ποσοστό κοινών μαθημάτων" />
-        <StatCard label={`Μαθήματα μόνο ${a.school.uni}`} value={comparison.uniqueBySchool[a.school.id]?.length ?? 0} />
-        <StatCard label={`Μαθήματα μόνο ${b.school.uni}`} value={comparison.uniqueBySchool[b.school.id]?.length ?? 0} />
+        <StatCard
+          label="Επικάλυψη"
+          value={`${comparison.overlapPercent}%`}
+          hint="ποσοστό κοινών μαθημάτων"
+        />
+        <StatCard
+          label={`Μαθήματα μόνο ${a.school.uni}`}
+          value={comparison.uniqueBySchool[a.school.id]?.length ?? 0}
+        />
+        <StatCard
+          label={`Μαθήματα μόνο ${b.school.uni}`}
+          value={comparison.uniqueBySchool[b.school.id]?.length ?? 0}
+        />
       </div>
 
       <section className="rounded-3xl border border-[#f07f97]/20 dark:border-white/10 bg-white/95 dark:bg-[#3a2658]/85 overflow-hidden">
@@ -104,7 +114,9 @@ export const SchoolCourseCompareView: React.FC<SchoolCourseCompareViewProps> = (
                 className="rounded-2xl border border-emerald-200/80 dark:border-emerald-900/40 bg-emerald-50/70 dark:bg-emerald-950/20 px-3 py-3"
               >
                 <div className="flex items-center gap-2">
-                  <p className="text-sm font-bold text-gray-900 dark:text-gray-100">{group.label}</p>
+                  <p className="text-sm font-bold text-gray-900 dark:text-gray-100">
+                    {group.label}
+                  </p>
                   {group.matchType === 'similar' ? (
                     <span
                       className="shrink-0 inline-flex items-center gap-1 text-[10px] font-black uppercase tracking-wide text-amber-700 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/40 px-1.5 py-0.5 rounded-md"
@@ -126,8 +138,7 @@ export const SchoolCourseCompareView: React.FC<SchoolCourseCompareViewProps> = (
                           {school?.school.uni}
                         </span>
                         <span className="mx-1">·</span>
-                        {course.code} ·{' '}
-                        {SEMESTER_LABEL[course.semester] ?? `${course.semester}ο`}
+                        {course.code} · {SEMESTER_LABEL[course.semester] ?? `${course.semester}ο`}
                       </div>
                     );
                   })}
@@ -181,10 +192,10 @@ export const SchoolCourseCompareView: React.FC<SchoolCourseCompareViewProps> = (
       <div className="flex items-start gap-3 rounded-2xl border border-[#f07f97]/15 dark:border-white/10 bg-white/80 dark:bg-[#2d1c48]/50 px-4 py-3 text-xs text-gray-600 dark:text-gray-300">
         <GitCompare size={16} className="text-[#f07f97] shrink-0 mt-0.5" />
         <p>
-          Η σύγκριση γίνεται στον κατάλογο μαθημάτων, όχι στο ακριβές πρόγραμμα που θα
-          ακολουθήσεις (επιλογές, κατευθύνσεις, πρακτική). Τα κοινά μαθήματα ταυτοποιούνται από
-          τον τίτλο — μαθήματα με πολύ κοντινό (όχι ταυτόσημο) τίτλο εμφανίζονται επίσης ως κοινά,
-          με την ένδειξη «≈ Παρόμοιο».
+          Η σύγκριση γίνεται στον κατάλογο μαθημάτων, όχι στο ακριβές πρόγραμμα που θα ακολουθήσεις
+          (επιλογές, κατευθύνσεις, πρακτική). Τα κοινά μαθήματα ταυτοποιούνται από τον τίτλο —
+          μαθήματα με πολύ κοντινό (όχι ταυτόσημο) τίτλο εμφανίζονται επίσης ως κοινά, με την
+          ένδειξη «≈ Παρόμοιο».
         </p>
       </div>
     </div>

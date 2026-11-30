@@ -18,13 +18,16 @@ const LeaderboardPage: React.FC = () => {
       try {
         for (const base of getBackendUrlCandidates()) {
           try {
-            const data = await apiFetch<{ leaderboard?: LeaderboardEntry[] }>(`${base}/api/leaderboard`, {
-              dedupeKey: `leaderboard:${base}`,
-              cacheKey: `leaderboard:${base}`,
-              cacheTtlMs: 30_000,
-              timeoutMs: 20_000,
-              retries: 1,
-            });
+            const data = await apiFetch<{ leaderboard?: LeaderboardEntry[] }>(
+              `${base}/api/leaderboard`,
+              {
+                dedupeKey: `leaderboard:${base}`,
+                cacheKey: `leaderboard:${base}`,
+                cacheTtlMs: 30_000,
+                timeoutMs: 20_000,
+                retries: 1,
+              }
+            );
             setLeaderboard(Array.isArray(data?.leaderboard) ? data.leaderboard : []);
             return;
           } catch (error) {

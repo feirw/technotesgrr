@@ -2,8 +2,8 @@
 import type { SchoolCurriculum } from './schoolCurricula';
 
 export const EKPA_PRIMARY_EDUCATION_CURRICULUM: SchoolCurriculum = {
-  title: "Παιδαγωγικό Δημοτικής Εκπαίδευσης",
-  subtitle: "Εθνικό και Καποδιστριακό Πανεπιστήμιο Αθηνών · Αθήνα",
-  externalCoursesUrl: "http://www.primedu.uoa.gr/",
+  title: 'Παιδαγωγικό Δημοτικής Εκπαίδευσης',
+  subtitle: 'Εθνικό και Καποδιστριακό Πανεπιστήμιο Αθηνών · Αθήνα',
+  externalCoursesUrl: 'http://www.primedu.uoa.gr/',
   semesters: [],
 };

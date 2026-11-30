@@ -446,7 +446,9 @@ const Flashcards: React.FC = () => {
 
                     <div className="space-y-2 mb-4">
                       <div className="flex items-center justify-between text-sm">
-                        <span className="text-gray-500 dark:text-gray-400">{set.questions.length} κάρτες</span>
+                        <span className="text-gray-500 dark:text-gray-400">
+                          {set.questions.length} κάρτες
+                        </span>
                         {setStats.progress > 0 && (
                           <span className="font-bold text-coral-accent">{setStats.progress}%</span>
                         )}
@@ -542,30 +544,46 @@ const Flashcards: React.FC = () => {
                   <div className="bg-white/80 dark:bg-[#3a2658]/90 backdrop-blur-sm rounded-xl p-3 shadow-lg border border-transparent dark:border-white/10">
                     <div className="flex items-center gap-2 mb-1">
                       <Target className="w-4 h-4 text-coral-accent" />
-                      <span className="text-xs font-medium text-gray-600 dark:text-gray-300">Πρόοδος</span>
+                      <span className="text-xs font-medium text-gray-600 dark:text-gray-300">
+                        Πρόοδος
+                      </span>
                     </div>
-                    <div className="text-xl font-black text-gray-800 dark:text-gray-100">{stats.progress}%</div>
+                    <div className="text-xl font-black text-gray-800 dark:text-gray-100">
+                      {stats.progress}%
+                    </div>
                   </div>
                   <div className="bg-white/80 dark:bg-[#3a2658]/90 backdrop-blur-sm rounded-xl p-3 shadow-lg border border-transparent dark:border-white/10">
                     <div className="flex items-center gap-2 mb-1">
                       <CheckCircle className="w-4 h-4 text-green-600" />
-                      <span className="text-xs font-medium text-gray-600 dark:text-gray-300">Ξέρω</span>
+                      <span className="text-xs font-medium text-gray-600 dark:text-gray-300">
+                        Ξέρω
+                      </span>
                     </div>
-                    <div className="text-xl font-black text-gray-800 dark:text-gray-100">{stats.known}</div>
+                    <div className="text-xl font-black text-gray-800 dark:text-gray-100">
+                      {stats.known}
+                    </div>
                   </div>
                   <div className="bg-white/80 dark:bg-[#3a2658]/90 backdrop-blur-sm rounded-xl p-3 shadow-lg border border-transparent dark:border-white/10">
                     <div className="flex items-center gap-2 mb-1">
                       <AlertCircle className="w-4 h-4 text-red-600" />
-                      <span className="text-xs font-medium text-gray-600 dark:text-gray-300">Δύσκολες</span>
+                      <span className="text-xs font-medium text-gray-600 dark:text-gray-300">
+                        Δύσκολες
+                      </span>
                     </div>
-                    <div className="text-xl font-black text-gray-800 dark:text-gray-100">{stats.difficult}</div>
+                    <div className="text-xl font-black text-gray-800 dark:text-gray-100">
+                      {stats.difficult}
+                    </div>
                   </div>
                   <div className="bg-white/80 dark:bg-[#3a2658]/90 backdrop-blur-sm rounded-xl p-3 shadow-lg border border-transparent dark:border-white/10">
                     <div className="flex items-center gap-2 mb-1">
                       <BarChart3 className="w-4 h-4 text-blue-600" />
-                      <span className="text-xs font-medium text-gray-600 dark:text-gray-300">Ακρίβεια</span>
+                      <span className="text-xs font-medium text-gray-600 dark:text-gray-300">
+                        Ακρίβεια
+                      </span>
                     </div>
-                    <div className="text-xl font-black text-gray-800 dark:text-gray-100">{stats.accuracy}%</div>
+                    <div className="text-xl font-black text-gray-800 dark:text-gray-100">
+                      {stats.accuracy}%
+                    </div>
                   </div>
                 </div>
 
@@ -627,7 +645,9 @@ const Flashcards: React.FC = () => {
                           </div>
                           <div
                             className={`${
-                              isFlipped ? 'text-gray-800 dark:text-gray-100 font-normal' : 'text-coral-strong dark:text-coral-light font-bold'
+                              isFlipped
+                                ? 'text-gray-800 dark:text-gray-100 font-normal'
+                                : 'text-coral-strong dark:text-coral-light font-bold'
                             }`}
                             style={{ transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
                           >
@@ -689,7 +709,9 @@ const Flashcards: React.FC = () => {
                 ) : (
                   <div className="bg-white dark:bg-[#3a2658] rounded-3xl p-8 shadow-2xl text-center border-2 border-coral-accent/25 dark:border-white/10 max-w-md">
                     <Filter className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                    <p className="text-gray-600 dark:text-gray-200 font-semibold mb-2">Δεν υπάρχουν κάρτες</p>
+                    <p className="text-gray-600 dark:text-gray-200 font-semibold mb-2">
+                      Δεν υπάρχουν κάρτες
+                    </p>
                     <p className="text-sm text-gray-500 dark:text-gray-400">
                       {studyMode === 'difficult'
                         ? 'Δεν έχεις σημειώσει δύσκολες κάρτες ακόμα'
@@ -706,7 +728,6 @@ const Flashcards: React.FC = () => {
                   </div>
                 )}
               </motion.div>
-
             </motion.div>
           )}
         </AnimatePresence>

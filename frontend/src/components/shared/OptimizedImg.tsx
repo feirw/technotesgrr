@@ -21,6 +21,13 @@ export const OptimizedImg: React.FC<OptimizedImgProps> = ({
 }) => (
   <picture>
     <source type="image/webp" srcSet={toWebpSrc(src)} />
-    <img src={src} alt={alt} loading={loading} decoding={decoding} className={className} {...rest} />
+    <img
+      src={src}
+      alt={alt}
+      loading={loading}
+      decoding={decoding}
+      className={className}
+      {...rest}
+    />
   </picture>
 );

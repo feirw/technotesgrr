@@ -46,7 +46,7 @@ function AnnouncementLink({ row }: { row: Announcement }) {
 const AnnouncementsTablePage: React.FC = () => {
   const rows = useMemo(
     () => [...ANNOUNCEMENTS].sort((a, b) => parseSortKey(b.date) - parseSortKey(a.date)),
-    [],
+    []
   );
 
   return (
@@ -76,7 +76,10 @@ const AnnouncementsTablePage: React.FC = () => {
               <table className="w-full text-left text-sm border-collapse">
                 <thead>
                   <tr className="border-b border-[#f07f97]/20 dark:border-white/10 bg-[#fff5f8]/80 dark:bg-[#2d1c48]/80">
-                    <th scope="col" className="px-4 py-3 font-bold text-[#f07f97] whitespace-nowrap w-36">
+                    <th
+                      scope="col"
+                      className="px-4 py-3 font-bold text-[#f07f97] whitespace-nowrap w-36"
+                    >
                       Ημερομηνία
                     </th>
                     <th scope="col" className="px-4 py-3 font-bold text-[#f07f97] min-w-[10rem]">
@@ -122,7 +125,9 @@ const AnnouncementsTablePage: React.FC = () => {
                   className="rounded-2xl border border-[#f07f97]/25 dark:border-white/15 bg-white dark:bg-[#3a2658] p-4 shadow-md"
                 >
                   <p className="text-xs font-semibold text-[#f07f97] tabular-nums">{row.date}</p>
-                  <h2 className="mt-1 text-lg font-bold text-gray-900 dark:text-white">{row.title}</h2>
+                  <h2 className="mt-1 text-lg font-bold text-gray-900 dark:text-white">
+                    {row.title}
+                  </h2>
                   <p className="mt-2 text-sm text-gray-700 dark:text-gray-200 whitespace-pre-wrap leading-relaxed">
                     {row.body}
                   </p>

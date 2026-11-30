@@ -30,8 +30,16 @@ const SIMILARITY_THRESHOLD = 0.6;
 
 /** Jaccard similarity σε λέξεις-tokens του κανονικοποιημένου ονόματος. 0–1. */
 export function courseNameSimilarity(a: string, b: string): number {
-  const tokensA = new Set(normalizeCourseName(a).split(' ').filter((t) => t.length > 2));
-  const tokensB = new Set(normalizeCourseName(b).split(' ').filter((t) => t.length > 2));
+  const tokensA = new Set(
+    normalizeCourseName(a)
+      .split(' ')
+      .filter((t) => t.length > 2)
+  );
+  const tokensB = new Set(
+    normalizeCourseName(b)
+      .split(' ')
+      .filter((t) => t.length > 2)
+  );
   if (tokensA.size === 0 || tokensB.size === 0) return 0;
   let intersection = 0;
   for (const t of tokensA) {
@@ -63,7 +71,7 @@ export function normalizeCourseName(name: string): string {
 export function flattenCurriculum(
   schoolId: string,
   curriculum: SchoolCurriculum,
-  filter: CurriculumFilter,
+  filter: CurriculumFilter
 ): FlattenedCourse[] {
   const source = filter === 'all' ? curriculum : filterCurriculum(curriculum, filter);
   return source.semesters.flatMap((sem) =>
@@ -71,7 +79,7 @@ export function flattenCurriculum(
       ...course,
       semester: sem.semester,
       schoolId,
-    })),
+    }))
   );
 }
 
@@ -82,14 +90,14 @@ function pickDisplayName(entries: { course: FlattenedCourse }[]): string {
 
 export function compareCurricula(
   schools: ComparedSchool[],
-  filter: CurriculumFilter = 'all',
+  filter: CurriculumFilter = 'all'
 ): CurriculumComparison {
   const prepared = schools.map((entry) => ({
     ...entry,
     courses: flattenCurriculum(entry.school.id, entry.curriculum, filter),
     totalEcts: flattenCurriculum(entry.school.id, entry.curriculum, filter).reduce(
       (sum, course) => sum + course.ects,
-      0,
+      0
     ),
   }));
 
@@ -138,10 +146,10 @@ export function compareCurricula(
   if (schoolIds.length === 2) {
     const [idA, idB] = schoolIds;
     const remainingA = (prepared.find((e) => e.school.id === idA)?.courses ?? []).filter(
-      (c) => !matchedKeys.has(normalizeCourseName(c.name)),
+      (c) => !matchedKeys.has(normalizeCourseName(c.name))
     );
     const remainingB = (prepared.find((e) => e.school.id === idB)?.courses ?? []).filter(
-      (c) => !matchedKeys.has(normalizeCourseName(c.name)),
+      (c) => !matchedKeys.has(normalizeCourseName(c.name))
     );
     const usedB = new Set<number>();
 
@@ -189,8 +197,7 @@ export function compareCurricula(
   // Κάθε «similar» ζεύγος συγχωνεύει δύο ξεχωριστά ονόματα σε ένα κοινό μάθημα,
   // άρα μειώνει το σύνολο των διακριτών μαθημάτων κατά ένα.
   const unionCount = unionKeys.size - similarCount;
-  const overlapPercent =
-    unionCount === 0 ? 0 : Math.round((sharedCount / unionCount) * 1000) / 10;
+  const overlapPercent = unionCount === 0 ? 0 : Math.round((sharedCount / unionCount) * 1000) / 10;
 
   return {
     schools: prepared,

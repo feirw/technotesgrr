@@ -16,11 +16,7 @@ interface DsvState {
   setKind: (kind: StructureKind) => void;
   setStructure: (structure: StructureState) => void;
   /** Εφαρμογή αλλαγής. Αν η δομή δεν άλλαξε → μήνυμα σφάλματος. */
-  commitChange: (
-    next: StructureState,
-    okMessage: string,
-    failMessage?: string
-  ) => boolean;
+  commitChange: (next: StructureState, okMessage: string, failMessage?: string) => boolean;
   setMessage: (message: string, type?: DsvMessageType) => void;
   selectNode: (id: string | null) => void;
   selectEdge: (id: string | null) => void;

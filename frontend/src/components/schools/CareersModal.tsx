@@ -119,10 +119,15 @@ export const CareersModal: React.FC<CareersModalProps> = ({
                   <MenuIconImg src={FUTURE_CAREERS_ICON} className="h-6 w-6" />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 id="careers-modal-title" className="text-base sm:text-lg font-black leading-tight">
+                  <h2
+                    id="careers-modal-title"
+                    className="text-base sm:text-lg font-black leading-tight"
+                  >
                     {title}
                   </h2>
-                  <p className="mt-0.5 text-xs text-white/90 font-medium leading-snug">{subtitle}</p>
+                  <p className="mt-0.5 text-xs text-white/90 font-medium leading-snug">
+                    {subtitle}
+                  </p>
                 </div>
               </div>
               <button

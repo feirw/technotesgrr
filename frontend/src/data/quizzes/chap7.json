@@ -416,7 +416,7 @@
     "id": "32",
     "question": "Η έκφραση (ΑΛΗΘΗΣ ΚΑΙ Χ>Ψ) είναι πάντα ΑΛΗΘΗΣ",
     "answers": [
-      { "text": "Σωστό", "correct": false     },
+      { "text": "Σωστό", "correct": false },
       { "text": "Λάθος", "correct": true }
     ]
   }

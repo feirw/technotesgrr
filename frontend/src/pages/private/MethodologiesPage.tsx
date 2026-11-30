@@ -31,7 +31,9 @@ const ExampleList: React.FC<{ examples: OsoExample[] }> = ({ examples }) => (
   <motion.div className="mt-6 flex flex-col gap-4 text-gray-800 dark:text-gray-100">
     {examples.map((example, index) => (
       <div key={`${index}-${example.sectionHeading ?? ''}-${example.title ?? ''}`} className="pb-2">
-        {example.sectionHeading && <h3 className={sectionHeadingClass}>{example.sectionHeading}</h3>}
+        {example.sectionHeading && (
+          <h3 className={sectionHeadingClass}>{example.sectionHeading}</h3>
+        )}
         {example.title && (
           <h4 className={example.sectionHeading ? blockTitleAfterSectionClass : blockTitleClass}>
             {index + 1}. {example.title}

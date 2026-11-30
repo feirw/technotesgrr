@@ -133,9 +133,7 @@ const AboutPage: React.FC = () => {
       </section>
 
       <section className="pt-4 pb-2 sm:pt-6">
-        <div
-          className="about-marquee relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]"
-        >
+        <div className="about-marquee relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
           <div className="about-marquee-track flex gap-4">
             {marqueeImages.map((image, i) => (
               <article
@@ -148,7 +146,9 @@ const AboutPage: React.FC = () => {
                     src={image.src}
                     alt={i < achievementImages.length ? `Στιγμιότυπο ${i + 1}` : ''}
                     className="h-full w-full object-cover"
-                    style={image.objectPosition ? { objectPosition: image.objectPosition } : undefined}
+                    style={
+                      image.objectPosition ? { objectPosition: image.objectPosition } : undefined
+                    }
                     loading={i < 4 ? 'eager' : 'lazy'}
                   />
                 </div>
@@ -294,7 +294,9 @@ const AboutPage: React.FC = () => {
                     <p className="text-sm font-bold text-[#f07f97] dark:text-[#ff97b2] mb-1">
                       {item.period}
                     </p>
-                    <h3 className="text-lg font-bold text-gray-900 dark:text-white">{item.title}</h3>
+                    <h3 className="text-lg font-bold text-gray-900 dark:text-white">
+                      {item.title}
+                    </h3>
                     <p className="text-gray-600 dark:text-gray-300">{item.description}</p>
                   </div>
                 ))}

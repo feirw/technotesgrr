@@ -3,14 +3,7 @@ export type AlgoId = 'bubble' | 'selection' | 'linear' | 'binary';
 export type SortOrder = 'asc' | 'desc';
 
 export type CellRole =
-  | 'default'
-  | 'compare'
-  | 'swap'
-  | 'sorted'
-  | 'key'
-  | 'discard'
-  | 'found'
-  | 'min';
+  'default' | 'compare' | 'swap' | 'sorted' | 'key' | 'discard' | 'found' | 'min';
 
 export interface Pointers {
   i?: number;

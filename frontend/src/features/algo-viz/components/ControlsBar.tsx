@@ -57,7 +57,12 @@ export const ControlsBar: React.FC<Props> = ({
 }) => (
   <div className="flex flex-col gap-3">
     <div className="flex flex-wrap items-center gap-2">
-      <button type="button" className={btn} onClick={playing ? onPause : onPlay} disabled={!canStep && !playing}>
+      <button
+        type="button"
+        className={btn}
+        onClick={playing ? onPause : onPlay}
+        disabled={!canStep && !playing}
+      >
         {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
         {playing ? 'Παύση' : 'Εκτέλεση'}
       </button>
@@ -86,14 +91,24 @@ export const ControlsBar: React.FC<Props> = ({
     <div className="flex flex-wrap items-end gap-2">
       <label className="flex min-w-[220px] flex-1 flex-col gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
         Προκαθορισμένος πίνακας (κενοί)
-        <input className={field} value={arrayText} onChange={(e) => onArrayText(e.target.value)} placeholder="π.χ. 44 12 87 23 65" />
+        <input
+          className={field}
+          value={arrayText}
+          onChange={(e) => onArrayText(e.target.value)}
+          placeholder="π.χ. 44 12 87 23 65"
+        />
       </label>
       <button type="button" className={btn} onClick={onLoadArray}>
         Εισαγωγή
       </button>
       <label className="flex w-24 flex-col gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
         Πλήθος Ν
-        <input className={field} value={nText} onChange={(e) => onNText(e.target.value)} inputMode="numeric" />
+        <input
+          className={field}
+          value={nText}
+          onChange={(e) => onNText(e.target.value)}
+          inputMode="numeric"
+        />
       </label>
       <button type="button" className={btnGhost} onClick={onRandom}>
         Παραγωγή
@@ -128,7 +143,12 @@ export const ControlsBar: React.FC<Props> = ({
       {showKey ? (
         <label className="flex w-28 flex-col gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
           Κλειδί
-          <input className={field} value={keyText} onChange={(e) => onKeyText?.(e.target.value)} inputMode="numeric" />
+          <input
+            className={field}
+            value={keyText}
+            onChange={(e) => onKeyText?.(e.target.value)}
+            inputMode="numeric"
+          />
         </label>
       ) : null}
     </div>

@@ -110,7 +110,12 @@ export const HAROKOPIO_SUSTAINABLE_ECONOMY_CURRICULUM: SchoolCurriculum = {
           name: 'Βιώσιμη Οικονομική και Περιφερειακή Ανάπτυξη - Αστική Ανασυγκρότηση στην Ε.Ε.',
           kind: y,
         },
-        { code: 'ΓΕ4601', ects: 5, name: 'Εκπαιδευτική Αξιολόγηση και Σχολικά Προγράμματα', kind: y },
+        {
+          code: 'ΓΕ4601',
+          ects: 5,
+          name: 'Εκπαιδευτική Αξιολόγηση και Σχολικά Προγράμματα',
+          kind: y,
+        },
         { code: 'ΟΚ2301', ects: 5, name: 'Συμπεριφορά Καταναλωτή-Μάρκετινγκ', kind: y },
         { code: 'ΟΚ5100', ects: 5, name: 'Βιώσιμη Οικονομική Συμπεριφορά', kind: ep },
         { code: 'ΟΚ3002', ects: 5, name: 'Λογιστική ΙΙ', kind: ep },
@@ -185,7 +190,12 @@ export const HAROKOPIO_SUSTAINABLE_ECONOMY_CURRICULUM: SchoolCurriculum = {
     {
       semester: 8,
       courses: [
-        { code: 'ΟΚ1001', ects: 5, name: 'Κοινωνική Οικονομία και Κοινωνική Επιχειρηματικότητα', kind: y },
+        {
+          code: 'ΟΚ1001',
+          ects: 5,
+          name: 'Κοινωνική Οικονομία και Κοινωνική Επιχειρηματικότητα',
+          kind: y,
+        },
         { code: 'ΟΚ1800', ects: 5, name: 'Οικονομικά του Περιβάλλοντος', kind: y },
         { code: 'ΠΤ1000-Η', ects: 5, name: 'Πτυχιακή Μελέτη', kind: y },
         { code: 'ΓΕ1007', ects: 5, name: 'Πρακτική Άσκηση', kind: y },

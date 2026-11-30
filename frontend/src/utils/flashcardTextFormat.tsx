@@ -32,8 +32,7 @@ const SECTION_LABELS =
 
 const NUMBERED_SPLIT_RE = /\s+(?=\d+\.\s+\p{L})/u;
 
-const TERM_DEFINITION_RE =
-  /(?:^|\s)([\p{L}][\p{L}\s]*(?:\([^)]+\))?):(?=\s)/gu;
+const TERM_DEFINITION_RE = /(?:^|\s)([\p{L}][\p{L}\s]*(?:\([^)]+\))?):(?=\s)/gu;
 
 function preprocessText(text: string): string {
   return text.replace(/\*\*/g, '');
@@ -144,7 +143,10 @@ function tryParseNumberedList(text: string): FlashcardBlock[] | null {
   return blocks;
 }
 
-function tryParseBulletList(text: string, marker: (typeof BULLET_MARKERS)[number]): FlashcardBlock[] | null {
+function tryParseBulletList(
+  text: string,
+  marker: (typeof BULLET_MARKERS)[number]
+): FlashcardBlock[] | null {
   if (!text.includes(marker)) return null;
 
   const parts = text
@@ -187,14 +189,17 @@ function tryParseAnyBulletList(text: string): FlashcardBlock[] | null {
 function tryParseSectionedBullets(text: string): FlashcardBlock[] | null {
   if (!text.includes(' • ')) return null;
 
-  const parts = text.split(/\s•\s/).map((part) => part.trim()).filter(Boolean);
+  const parts = text
+    .split(/\s•\s/)
+    .map((part) => part.trim())
+    .filter(Boolean);
   if (parts.length < 2) return null;
 
   const hasSectionHeaders = parts.some(
-    (part) => /^[^•]{0,60}:$/.test(part) || /^[^•]{0,60}:\s*$/.test(part),
+    (part) => /^[^•]{0,60}:$/.test(part) || /^[^•]{0,60}:\s*$/.test(part)
   );
   const hasNestedLabels = parts.some(
-    (part, index) => index > 0 && /^[^:]+:\s+\S/.test(part) && !part.startsWith('- '),
+    (part, index) => index > 0 && /^[^:]+:\s+\S/.test(part) && !part.startsWith('- ')
   );
 
   if (!hasSectionHeaders && !hasNestedLabels) return null;
@@ -248,7 +253,10 @@ function tryParseColonAndList(text: string): FlashcardBlock[] | null {
 
   if (!listPart.includes(' και ') || /\d+\.\s/.test(listPart)) return null;
 
-  const items = listPart.split(/\s+και\s+/).map((s) => s.trim()).filter(Boolean);
+  const items = listPart
+    .split(/\s+και\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
   if (items.length < 2 || items.length > 6) return null;
   if (items.some((i) => i.length > 90)) return null;
   if (!/(Δυο|Τρεις|Τρία|στοιχεία|λόγοι|τρόποι|κριτήρια|σκοποί|παράγοντες)/iu.test(intro)) {
@@ -274,7 +282,9 @@ function tryParseInlineNumberedSuffix(text: string): FlashcardBlock[] | null {
 }
 
 function tryParseTrailingLabel(text: string): FlashcardBlock[] | null {
-  const match = text.match(/^(.+?[.!?])\s+(Χαρακτηριστικό|Σημαντικό|Προσέγγιση|Παράδειγμα):\s+(.+)$/s);
+  const match = text.match(
+    /^(.+?[.!?])\s+(Χαρακτηριστικό|Σημαντικό|Προσέγγιση|Παράδειγμα):\s+(.+)$/s
+  );
   if (!match) return null;
 
   return [
@@ -319,7 +329,11 @@ function classifyLine(raw: string): ClassifiedLine {
 
   const labeled = trimmed.match(/^(?:\*\*)?([^:*]{1,42}):(?:\*\*)?\s*(.*)$/);
   if (labeled && isShortLabel(labeled[1])) {
-    return { kind: 'labeled', label: labeled[1].replace(/\*\*/g, '').trim(), content: labeled[2].trim() };
+    return {
+      kind: 'labeled',
+      label: labeled[1].replace(/\*\*/g, '').trim(),
+      content: labeled[2].trim(),
+    };
   }
 
   return { kind: 'text', content: line };
@@ -363,10 +377,7 @@ function parseMultiline(text: string): FlashcardBlock[] {
         const current = lines[i];
         if (current.kind === 'empty') {
           const next = lines[i + 1];
-          if (
-            next &&
-            (next.kind === 'sub' || (next.kind === 'bullet' && next.marker === marker))
-          ) {
+          if (next && (next.kind === 'sub' || (next.kind === 'bullet' && next.marker === marker))) {
             i += 1;
             continue;
           }
@@ -395,10 +406,7 @@ function parseMultiline(text: string): FlashcardBlock[] {
         const current = lines[i];
         if (current.kind === 'empty') {
           const next = lines[i + 1];
-          if (
-            next &&
-            (next.kind === 'numbered' || next.kind === 'bullet' || next.kind === 'sub')
-          ) {
+          if (next && (next.kind === 'numbered' || next.kind === 'bullet' || next.kind === 'sub')) {
             i += 1;
             continue;
           }
@@ -580,9 +588,7 @@ export const FlashcardText: React.FC<{ text: string; className?: string }> = ({
             <ol key={index} className="list-none space-y-2">
               {block.items.map((entry, itemIndex) => (
                 <li key={itemIndex} className="flex gap-2 leading-relaxed">
-                  <span className="w-7 shrink-0 font-bold text-coral-accent">
-                    {entry.n}.
-                  </span>
+                  <span className="w-7 shrink-0 font-bold text-coral-accent">{entry.n}.</span>
                   <span className="min-w-0">{renderListItem(entry.item)}</span>
                 </li>
               ))}

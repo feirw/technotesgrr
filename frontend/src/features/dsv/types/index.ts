@@ -1,10 +1,5 @@
 export type StructureKind =
-  | 'general-tree'
-  | 'binary-tree'
-  | 'bst'
-  | 'linked-list'
-  | 'directed-graph'
-  | 'undirected-graph';
+  'general-tree' | 'binary-tree' | 'bst' | 'linked-list' | 'directed-graph' | 'undirected-graph';
 
 export type CodeLanguage = 'c' | 'cpp' | 'java' | 'python' | 'javascript' | 'pseudocode';
 

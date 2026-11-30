@@ -1,14 +1,7 @@
 /** Career orientation quiz — scoring engine (50 questions × 8 categories). */
 
 export type CategoryKey =
-  | 'INFO'
-  | 'FIN'
-  | 'DIOIK'
-  | 'OIK'
-  | 'SERV'
-  | 'PEDAGOGIKA'
-  | 'SOMATA'
-  | 'TEXNES';
+  'INFO' | 'FIN' | 'DIOIK' | 'OIK' | 'SERV' | 'PEDAGOGIKA' | 'SOMATA' | 'TEXNES';
 
 export const CATEGORY_KEYS: CategoryKey[] = [
   'INFO',
@@ -153,8 +146,7 @@ export function normalizeAnswersMap(raw: Record<string, unknown>): Record<number
 }
 
 function readAnswer(answers: Record<number, number>, qId: number): number {
-  const cell =
-    answers[qId] ?? (answers as unknown as Record<string, unknown>)[String(qId)];
+  const cell = answers[qId] ?? (answers as unknown as Record<string, unknown>)[String(qId)];
   return coerceLikert1to5(cell) ?? 3;
 }
 
@@ -204,8 +196,7 @@ export function computeCareerOrientationResults(
     rawScore: raw[cat],
     deviation: deviation[cat],
     normalizedDeviation: normalizedDeviation[cat],
-    displayPct:
-      span > 0 ? Math.round(((normalizedDeviation[cat] - minDev) / span) * 100) : 0,
+    displayPct: span > 0 ? Math.round(((normalizedDeviation[cat] - minDev) / span) * 100) : 0,
   })).sort((a, b) => {
     if (b.normalizedDeviation !== a.normalizedDeviation)
       return b.normalizedDeviation - a.normalizedDeviation;
@@ -213,9 +204,7 @@ export function computeCareerOrientationResults(
   });
 
   const topDeviation = sorted[0].normalizedDeviation;
-  const tied = sorted
-    .filter((x) => x.normalizedDeviation === topDeviation)
-    .map((x) => x.category);
+  const tied = sorted.filter((x) => x.normalizedDeviation === topDeviation).map((x) => x.category);
 
   return {
     finalScores: raw,

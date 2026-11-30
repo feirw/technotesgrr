@@ -25,7 +25,6 @@ const SchoolCard: React.FC<{ school: SchoolCoefficientsEntry; index: number }> =
         <h2 className="text-base sm:text-lg font-black text-gray-900 dark:text-white leading-snug">
           {school.name}
         </h2>
-        
       </div>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
@@ -75,7 +74,7 @@ const SchoolCoefficientsPage: React.FC = () => {
 
   const filtered = useMemo(
     () => SCHOOL_COEFFICIENTS_2026.filter((s) => matchesSchool(s, searchQuery)),
-    [searchQuery],
+    [searchQuery]
   );
 
   return (
@@ -97,18 +96,18 @@ const SchoolCoefficientsPage: React.FC = () => {
             {FIELD_4_TITLE} — Πανελλήνιες {COEFFICIENTS_YEAR}
           </p>
           <p className="text-xs text-gray-500 dark:text-gray-400 text-center pt-4 leading-relaxed">
-          Πηγή δεδομένων:{' '}
-          <a
-            href="https://aeitei.gr/sintelestes-barititas.php"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-[#f07f97] dark:text-[#ff97b2] hover:underline font-semibold"
-          >
-            AeiTei.gr
-            <ExternalLink className="w-3 h-3" aria-hidden />
-          </a>
-          . Οι συντελεστές αφορούν το 4ο επιστημονικό πεδίο ({COEFFICIENTS_YEAR}).
-        </p>
+            Πηγή δεδομένων:{' '}
+            <a
+              href="https://aeitei.gr/sintelestes-barititas.php"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[#f07f97] dark:text-[#ff97b2] hover:underline font-semibold"
+            >
+              AeiTei.gr
+              <ExternalLink className="w-3 h-3" aria-hidden />
+            </a>
+            . Οι συντελεστές αφορούν το 4ο επιστημονικό πεδίο ({COEFFICIENTS_YEAR}).
+          </p>
         </div>
       </header>
 
@@ -125,7 +124,10 @@ const SchoolCoefficientsPage: React.FC = () => {
               className="w-full px-4 py-3 pl-11 pr-10 rounded-xl border-2 border-[#f07f97]/25 dark:border-white/15 focus:border-[#f07f97] focus:ring-2 focus:ring-[#f07f97]/25 outline-none bg-white dark:bg-[#2d1c48] text-gray-900 dark:text-white"
               aria-label="Αναζήτηση σχολής"
             />
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" aria-hidden />
+            <Search
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400"
+              aria-hidden
+            />
             {searchQuery ? (
               <button
                 type="button"
@@ -157,8 +159,6 @@ const SchoolCoefficientsPage: React.FC = () => {
             <SchoolCard key={school.id} school={school} index={index} />
           ))
         )}
-
-        
       </main>
     </motion.div>
   );

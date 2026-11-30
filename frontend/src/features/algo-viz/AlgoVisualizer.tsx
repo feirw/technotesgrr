@@ -37,7 +37,10 @@ export const AlgoVisualizer: React.FC = () => {
   const codeLines = useMemo(() => algo.code(order), [algo, order]);
 
   const steps = useMemo(() => {
-    const k = keyText.trim() === '' || !Number.isFinite(keyValue) ? array[Math.floor(array.length / 2)] : keyValue;
+    const k =
+      keyText.trim() === '' || !Number.isFinite(keyValue)
+        ? array[Math.floor(array.length / 2)]
+        : keyValue;
     return buildSteps(algoId, array, { key: k, order });
   }, [algoId, array, keyValue, keyText, order]);
 

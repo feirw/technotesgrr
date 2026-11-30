@@ -157,9 +157,10 @@ export function insertAtPosition(
   return { list: next, steps };
 }
 
-export function deleteBeginning(
-  list: LinkedListState
-): { list: LinkedListState; steps: AnimationStep[] } {
+export function deleteBeginning(list: LinkedListState): {
+  list: LinkedListState;
+  steps: AnimationStep[];
+} {
   const next = deepClone(list);
   const steps: AnimationStep[] = [];
   if (!next.headId) {
@@ -192,9 +193,10 @@ export function deleteBeginning(
   return { list: next, steps };
 }
 
-export function deleteEnd(
-  list: LinkedListState
-): { list: LinkedListState; steps: AnimationStep[] } {
+export function deleteEnd(list: LinkedListState): {
+  list: LinkedListState;
+  steps: AnimationStep[];
+} {
   const next = deepClone(list);
   const steps: AnimationStep[] = [];
   const ids = toArray(next);
@@ -300,9 +302,7 @@ export function searchList(list: LinkedListState, value: number): AnimationStep[
       id: stepId(),
       explanation: 'Μετάβαση στον επόμενο κόμβο.',
       nodeHighlights: { ...visited },
-      edgeHighlights: list.nodes[cur].next
-        ? { [`${cur}->${list.nodes[cur].next}`]: 'active' }
-        : {},
+      edgeHighlights: list.nodes[cur].next ? { [`${cur}->${list.nodes[cur].next}`]: 'active' } : {},
       pointerHighlights: { head: list.headId, curr: list.nodes[cur].next },
     });
     cur = list.nodes[cur].next;
@@ -317,9 +317,10 @@ export function searchList(list: LinkedListState, value: number): AnimationStep[
   return steps;
 }
 
-export function reverseList(
-  list: LinkedListState
-): { list: LinkedListState; steps: AnimationStep[] } {
+export function reverseList(list: LinkedListState): {
+  list: LinkedListState;
+  steps: AnimationStep[];
+} {
   const next = deepClone(list);
   const steps: AnimationStep[] = [];
   let prev: string | null = null;

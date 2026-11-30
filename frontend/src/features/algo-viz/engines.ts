@@ -38,7 +38,11 @@ function fillRoles(n: number, patch: Record<number, CellRole> = {}): CellRole[] 
   return roles;
 }
 
-function sortedRoles(n: number, sortedIdx: Iterable<number>, extra: Record<number, CellRole> = {}): CellRole[] {
+function sortedRoles(
+  n: number,
+  sortedIdx: Iterable<number>,
+  extra: Record<number, CellRole> = {}
+): CellRole[] {
   const patch: Record<number, CellRole> = {};
   for (const i of sortedIdx) patch[i] = 'sorted';
   return fillRoles(n, { ...patch, ...extra });
@@ -73,11 +77,22 @@ function bubble(a0: number[], order: SortOrder): AlgoStep[] {
   const n = a.length;
   const asc = order === 'asc';
   const steps: AlgoStep[] = [
-    step(a, 1, asc ? 'Αύξουσα ταξινόμηση: τα μικρότερα «φουσκώνουν» αριστερά.' : 'Φθίνουσα ταξινόμηση: τα μεγαλύτερα «φουσκώνουν» αριστερά.'),
+    step(
+      a,
+      1,
+      asc
+        ? 'Αύξουσα ταξινόμηση: τα μικρότερα «φουσκώνουν» αριστερά.'
+        : 'Φθίνουσα ταξινόμηση: τα μεγαλύτερα «φουσκώνουν» αριστερά.'
+    ),
   ];
   const sorted = new Set<number>();
   for (let i = 1; i < n; i++) {
-    steps.push(step(a, 2, `Εξωτερικός βρόχος: i = ${i + 1}.`, { roles: sortedRoles(n, sorted), pointers: { i } }));
+    steps.push(
+      step(a, 2, `Εξωτερικός βρόχος: i = ${i + 1}.`, {
+        roles: sortedRoles(n, sorted),
+        pointers: { i },
+      })
+    );
     for (let j = n - 1; j >= i; j--) {
       steps.push(
         step(a, 4, `Σύγκριση Α[${j + 1}]=${a[j]} με Α[${j}]=${a[j - 1]}.`, {
@@ -89,15 +104,24 @@ function bubble(a0: number[], order: SortOrder): AlgoStep[] {
       if (shouldSwap) {
         swap(a, j, j - 1);
         steps.push(
-          step(a, 5, asc ? 'Ανταλλαγή: το μικρότερο πάει αριστερά.' : 'Ανταλλαγή: το μεγαλύτερο πάει αριστερά.', {
-            roles: sortedRoles(n, sorted, { [j]: 'swap', [j - 1]: 'swap' }),
-            pointers: { i, j },
-          })
+          step(
+            a,
+            5,
+            asc
+              ? 'Ανταλλαγή: το μικρότερο πάει αριστερά.'
+              : 'Ανταλλαγή: το μεγαλύτερο πάει αριστερά.',
+            {
+              roles: sortedRoles(n, sorted, { [j]: 'swap', [j - 1]: 'swap' }),
+              pointers: { i, j },
+            }
+          )
         );
       }
     }
     sorted.add(i - 1);
-    steps.push(step(a, 7, `Η θέση ${i} πήρε την οριστική της τιμή.`, { roles: sortedRoles(n, sorted) }));
+    steps.push(
+      step(a, 7, `Η θέση ${i} πήρε την οριστική της τιμή.`, { roles: sortedRoles(n, sorted) })
+    );
   }
   sorted.add(n - 1);
   steps.push(step(a, 9, 'Ο πίνακας ταξινομήθηκε.', { roles: sortedRoles(n, sorted), done: true }));
@@ -109,7 +133,9 @@ function selection(a0: number[], order: SortOrder): AlgoStep[] {
   const n = a.length;
   const asc = order === 'asc';
   const pickName = asc ? 'ελάχιστο' : 'μέγιστο';
-  const steps: AlgoStep[] = [step(a, 1, `Σε κάθε πέρασμα βρίσκουμε το ${pickName} του υπόλοιπου πίνακα.`)];
+  const steps: AlgoStep[] = [
+    step(a, 1, `Σε κάθε πέρασμα βρίσκουμε το ${pickName} του υπόλοιπου πίνακα.`),
+  ];
   const sorted = new Set<number>();
   for (let i = 0; i < n - 1; i++) {
     let pick = i;
@@ -177,10 +203,21 @@ function linear(a0: number[], key: number): AlgoStep[] {
     );
     if (a[i] === key) {
       found = true;
-      steps.push(step(a, 6, `Βρέθηκε στη θέση ${i + 1}.`, { roles: fillRoles(n, { [i]: 'found' }), pointers: { i }, done: true }));
+      steps.push(
+        step(a, 6, `Βρέθηκε στη θέση ${i + 1}.`, {
+          roles: fillRoles(n, { [i]: 'found' }),
+          pointers: { i },
+          done: true,
+        })
+      );
     } else {
       i += 1;
-      steps.push(step(a, 8, `Όχι. i ← ${Math.min(i + 1, n)}.`, { pointers: { i: Math.min(i, n - 1) }, roles: fillRoles(n) }));
+      steps.push(
+        step(a, 8, `Όχι. i ← ${Math.min(i + 1, n)}.`, {
+          pointers: { i: Math.min(i, n - 1) },
+          roles: fillRoles(n),
+        })
+      );
     }
   }
   if (!found) {
@@ -225,10 +262,20 @@ function binary(a0: number[], key: number): AlgoStep[] {
       );
     } else if (a[mid] < key) {
       low = mid + 1;
-      steps.push(step(a, 10, `${a[mid]} < ${key} → αρχή ← ${low + 1}.`, { roles: fillRoles(n, discard), pointers: { low, high, mid } }));
+      steps.push(
+        step(a, 10, `${a[mid]} < ${key} → αρχή ← ${low + 1}.`, {
+          roles: fillRoles(n, discard),
+          pointers: { low, high, mid },
+        })
+      );
     } else {
       high = mid - 1;
-      steps.push(step(a, 12, `${a[mid]} > ${key} → τέλος ← ${high + 1}.`, { roles: fillRoles(n, discard), pointers: { low, high, mid } }));
+      steps.push(
+        step(a, 12, `${a[mid]} > ${key} → τέλος ← ${high + 1}.`, {
+          roles: fillRoles(n, discard),
+          pointers: { low, high, mid },
+        })
+      );
     }
   }
   if (!found) {

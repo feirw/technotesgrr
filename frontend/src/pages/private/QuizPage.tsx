@@ -415,14 +415,24 @@ const QuizPage: React.FC = () => {
         <div className="sticky top-0 z-30 border-b border-[#f07f97]/30 dark:border-white/10 bg-white/90 dark:bg-[#3a2658]/90 backdrop-blur-xl text-gray-900 dark:text-gray-100 p-6 shadow-sm">
           <div className="max-w-7xl mx-auto">
             <div className="flex items-center justify-between gap-4 mb-4">
-              <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="flex items-center gap-3">
-                <MenuIconImg src={MENU_ICONS.quiz} className="w-10 h-10 sm:w-12 sm:h-12 shrink-0" alt="Εικονίδιο quiz Πληροφορικής" />
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="flex items-center gap-3"
+              >
+                <MenuIconImg
+                  src={MENU_ICONS.quiz}
+                  className="w-10 h-10 sm:w-12 sm:h-12 shrink-0"
+                  alt="Εικονίδιο quiz Πληροφορικής"
+                />
                 <div>
-                <h1 className="text-2xl md:text-3xl font-black mb-1 text-gray-900 dark:text-[#faf5ef] tracking-tight">Επιλογή Κεφαλαίου</h1>
-                <p className="text-gray-600 dark:text-gray-300 text-sm">
-                  {quizzes.length} διαθέσιμα κεφάλαια • {stats.answeredQuestions} συνολικές
-                  απαντήσεις
-                </p>
+                  <h1 className="text-2xl md:text-3xl font-black mb-1 text-gray-900 dark:text-[#faf5ef] tracking-tight">
+                    Επιλογή Κεφαλαίου
+                  </h1>
+                  <p className="text-gray-600 dark:text-gray-300 text-sm">
+                    {quizzes.length} διαθέσιμα κεφάλαια • {stats.answeredQuestions} συνολικές
+                    απαντήσεις
+                  </p>
                 </div>
               </motion.div>
 
@@ -467,7 +477,9 @@ const QuizPage: React.FC = () => {
                         <Icon className="w-4 h-4" />
                         <span className="text-xs font-medium">{item.label}</span>
                       </div>
-                      <div className="text-xl font-black text-gray-900 dark:text-white">{item.value}</div>
+                      <div className="text-xl font-black text-gray-900 dark:text-white">
+                        {item.value}
+                      </div>
                     </div>
                   );
                 })}
@@ -621,9 +633,9 @@ const QuizPage: React.FC = () => {
             <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#f07f97]" />
             <p>
               <span className="font-bold text-gray-900 dark:text-white">Note:</span> Οι ερωτήσεις
-              ΣΩΣΤΟ/ΛΑΘΟΣ προέρχονται από τις Πανελλήνιες 2000-2026, Κανονικές και
-              Επαναληπτικές, των Ημερήσιων Γενικών Λυκείων, καθώς και από τον καθηγητή Θάνο
-              Κιούση από τη γνωστή σελίδα{' '}
+              ΣΩΣΤΟ/ΛΑΘΟΣ προέρχονται από τις Πανελλήνιες 2000-2026, Κανονικές και Επαναληπτικές,
+              των Ημερήσιων Γενικών Λυκείων, καθώς και από τον καθηγητή Θάνο Κιούση από τη γνωστή
+              σελίδα{' '}
               <a
                 href="https://kathigitis-aepp.gr/"
                 target="_blank"
@@ -662,7 +674,9 @@ const QuizPage: React.FC = () => {
                 animate={{ rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
               />
-              <p className="mt-4 text-gray-500 dark:text-gray-400 font-semibold">Φόρτωση κεφαλαίων...</p>
+              <p className="mt-4 text-gray-500 dark:text-gray-400 font-semibold">
+                Φόρτωση κεφαλαίων...
+              </p>
             </div>
           )}
 

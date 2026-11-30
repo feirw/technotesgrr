@@ -94,7 +94,10 @@ export const SchoolCurriculumModal: React.FC<SchoolCurriculumModalProps> = ({
                   <BookOpen size={20} />
                 </div>
                 <div className="min-w-0 flex-1">
-                  <h2 id="curriculum-modal-title" className="text-lg sm:text-2xl font-black leading-tight truncate">
+                  <h2
+                    id="curriculum-modal-title"
+                    className="text-lg sm:text-2xl font-black leading-tight truncate"
+                  >
                     {curriculum.title}
                   </h2>
                 </div>
@@ -118,7 +121,7 @@ export const SchoolCurriculumModal: React.FC<SchoolCurriculumModalProps> = ({
                       {curriculum.hoursNote}
                     </p>
                   ) : null}
-                      {curriculum.externalCoursesUrl ? (
+                  {curriculum.externalCoursesUrl ? (
                     <a
                       href={curriculum.externalCoursesUrl}
                       target="_blank"

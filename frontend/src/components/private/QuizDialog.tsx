@@ -112,10 +112,7 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
     const firstUnanswered = quiz.questions.findIndex(
       (_, idx) => selectedAnswers?.[idx] === undefined
     );
-    const fallback = Math.min(
-      Math.max(0, initialQuestionIndex),
-      quiz.questions.length - 1
-    );
+    const fallback = Math.min(Math.max(0, initialQuestionIndex), quiz.questions.length - 1);
     setCurrent(firstUnanswered === -1 ? fallback : firstUnanswered);
     setShowConfetti(false);
     setError(null);
@@ -335,7 +332,10 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
             </div>
           </div>
 
-          <div className="overflow-y-auto p-4 sm:p-6 md:p-8" style={{ maxHeight: 'calc(82dvh - 12px)' }}>
+          <div
+            className="overflow-y-auto p-4 sm:p-6 md:p-8"
+            style={{ maxHeight: 'calc(82dvh - 12px)' }}
+          >
             {/* Header */}
             <div className="flex items-center justify-between mb-3 sm:mb-6">
               <div className="flex-1">
@@ -361,7 +361,9 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
                     </motion.div>
                   )}
                   {unansweredCount > 0 && (
-                    <span className="text-sm text-gray-500 dark:text-gray-400">{unansweredCount} αναπάντητες</span>
+                    <span className="text-sm text-gray-500 dark:text-gray-400">
+                      {unansweredCount} αναπάντητες
+                    </span>
                   )}
                 </div>
               </div>
@@ -412,7 +414,12 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
                     Τελικό σκορ: {score.correct}/{score.total} ({scorePercentage}%)
                   </p>
                   <ShareResultButton
-                    data={{ kind: 'quiz', quizTitle: quiz.title, correct: score.correct, total: score.total }}
+                    data={{
+                      kind: 'quiz',
+                      quizTitle: quiz.title,
+                      correct: score.correct,
+                      total: score.total,
+                    }}
                   />
                 </motion.div>
               )}

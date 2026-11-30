@@ -2,8 +2,8 @@
 import type { SchoolCurriculum } from './schoolCurricula';
 
 export const ARMY_NCO_CORPS_CURRICULUM: SchoolCurriculum = {
-  title: "ΣΜΥ - Σώματα",
-  subtitle: "Στρατός Ξηράς · ΣΜΥ",
-  externalCoursesUrl: "https://smy.army.gr",
+  title: 'ΣΜΥ - Σώματα',
+  subtitle: 'Στρατός Ξηράς · ΣΜΥ',
+  externalCoursesUrl: 'https://smy.army.gr',
   semesters: [],
 };

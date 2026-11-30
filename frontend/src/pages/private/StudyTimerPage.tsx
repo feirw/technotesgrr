@@ -232,11 +232,15 @@ const StudyTimerPage: React.FC = () => {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
             <div className="bg-coral-wash dark:bg-[#2d1c48] border border-coral-accent/25 dark:border-white/15 rounded-xl p-4">
               <div className="text-sm text-gray-600 dark:text-gray-300 mb-1">Sessions σήμερα</div>
-              <div className="text-2xl font-black text-coral-accent dark:text-coral-light">{timer.sessionsToday}</div>
+              <div className="text-2xl font-black text-coral-accent dark:text-coral-light">
+                {timer.sessionsToday}
+              </div>
             </div>
             <div className="bg-coral-wash dark:bg-[#2d1c48] border border-coral-accent/25 dark:border-white/15 rounded-xl p-4">
               <div className="text-sm text-gray-600 dark:text-gray-300 mb-1">Λεπτά μελέτης</div>
-              <div className="text-2xl font-black text-coral-accent dark:text-coral-light">{studiedMin}</div>
+              <div className="text-2xl font-black text-coral-accent dark:text-coral-light">
+                {studiedMin}
+              </div>
             </div>
             <div className="bg-coral-wash dark:bg-[#2d1c48] border border-coral-accent/25 dark:border-white/15 rounded-xl p-4">
               <div className="text-sm text-gray-600 dark:text-gray-300 mb-1">Ημερήσιος στόχος</div>
@@ -284,7 +288,11 @@ const StudyTimerPage: React.FC = () => {
                 Μπράβο! Ο σημερινός στόχος μελέτης ολοκληρώθηκε.
               </p>
               <ShareResultButton
-                data={{ kind: 'streak', days: Math.max(timer.streakDays, 1), minutesToday: studiedMin }}
+                data={{
+                  kind: 'streak',
+                  days: Math.max(timer.streakDays, 1),
+                  minutesToday: studiedMin,
+                }}
               />
             </motion.div>
           )}

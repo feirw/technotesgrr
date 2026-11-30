@@ -311,12 +311,7 @@ export type CurriculumSlots = Partial<
 >;
 
 export type CourseCategory =
-  | 'mandatory'
-  | 'mandatory-choice'
-  | 'elective'
-  | 'general'
-  | 'lab'
-  | 'project';
+  'mandatory' | 'mandatory-choice' | 'elective' | 'general' | 'lab' | 'project';
 
 export type CourseHours = {
   lecture: number;
@@ -392,7 +387,11 @@ export function getCourseCategory(kind: string): CourseCategory {
   if (kind.includes('Υποχρεωτικό (ΥΜ)') || kind.includes('Υποχρεωτικό κορμού')) return 'mandatory';
   if (kind.includes('υποβάθρου')) return 'mandatory';
   if (kind.includes('Υποχρεωτικό')) return 'mandatory';
-  if (kind.includes('ΕΥΜ') || kind.includes("Κατ' Επιλογή") || kind.includes('Επιλογής Υποχρεωτικό')) {
+  if (
+    kind.includes('ΕΥΜ') ||
+    kind.includes("Κατ' Επιλογή") ||
+    kind.includes('Επιλογής Υποχρεωτικό')
+  ) {
     return 'mandatory-choice';
   }
   if (kind.includes('ΓΟΕΥ') || kind.includes('Γενικής Ομάδας')) return 'mandatory-choice';
@@ -400,7 +399,15 @@ export function getCourseCategory(kind: string): CourseCategory {
   if (kind.toLowerCase() === 'project') return 'project';
   if (kind.includes('Διπλωματική') || kind.includes('Πτυχιακή')) return 'project';
   if (kind.includes('Πρακτική') || kind.includes('Δεξιοτήτων')) return 'project';
-  if (kind.includes('ΓΠ') || kind.includes('Γενικής') || kind.includes('Γνώσεων') || kind.includes('Ελεύθερης') || kind.includes('Παιδαγωγικής') || kind.includes('Επάρκειας') || kind.includes('Προαιρετικό')) {
+  if (
+    kind.includes('ΓΠ') ||
+    kind.includes('Γενικής') ||
+    kind.includes('Γνώσεων') ||
+    kind.includes('Ελεύθερης') ||
+    kind.includes('Παιδαγωγικής') ||
+    kind.includes('Επάρκειας') ||
+    kind.includes('Προαιρετικό')
+  ) {
     return 'general';
   }
   if (kind.includes('ΕΡ')) return 'lab';
@@ -426,7 +433,10 @@ export function isElectiveCourse(kind: string): boolean {
   return cat === 'elective' || cat === 'lab' || cat === 'project';
 }
 
-export function matchesCurriculumFilter(course: CurriculumCourse, filter: CurriculumFilter): boolean {
+export function matchesCurriculumFilter(
+  course: CurriculumCourse,
+  filter: CurriculumFilter
+): boolean {
   if (filter === 'all') return true;
   if (filter === 'mandatory') {
     const cat = getCourseCategory(course.kind);
@@ -437,7 +447,7 @@ export function matchesCurriculumFilter(course: CurriculumCourse, filter: Curric
 
 export function filterCurriculum(
   curriculum: SchoolCurriculum,
-  filter: CurriculumFilter,
+  filter: CurriculumFilter
 ): SchoolCurriculum {
   return {
     ...curriculum,
@@ -452,12 +462,9 @@ export function filterCurriculum(
 
 export function countCurriculumCourses(
   curriculum: SchoolCurriculum,
-  predicate: (course: CurriculumCourse) => boolean,
+  predicate: (course: CurriculumCourse) => boolean
 ): number {
-  return curriculum.semesters.reduce(
-    (n, sem) => n + sem.courses.filter(predicate).length,
-    0,
-  );
+  return curriculum.semesters.reduce((n, sem) => n + sem.courses.filter(predicate).length, 0);
 }
 
 /** Αντιστοίχιση school.id → πρόγραμμα σπουδών */
@@ -544,8 +551,7 @@ export const AUTH_INFORMATICS_CURRICULUM: SchoolCurriculum = {
 };
 
 /** ΑΠΘ Οικονομικών Επιστημών — μαθήματα στο επίσημο site του τμήματος */
-const AUTH_ECON_COURSES_URL =
-  'https://www.econ-auth.gr/studies/undergraduate/course-description/';
+const AUTH_ECON_COURSES_URL = 'https://www.econ-auth.gr/studies/undergraduate/course-description/';
 
 export const AUTH_ECONOMIC_SCIENCE_CURRICULUM: SchoolCurriculum = {
   title: 'Οικονομικών Επιστημών',
@@ -575,8 +581,7 @@ export const OPA_ECONOMIC_SCIENCE_CURRICULUM: SchoolCurriculum = {
 };
 
 /** Πάντειο Οικονομικής & Περιφερειακής Ανάπτυξης — μαθήματα στο επίσημο site του τμήματος */
-const PANTEION_REGIONAL_DEVELOPMENT_COURSES_URL =
-  'https://topa.panteion.gr/proptychiakes-spoydes/';
+const PANTEION_REGIONAL_DEVELOPMENT_COURSES_URL = 'https://topa.panteion.gr/proptychiakes-spoydes/';
 
 export const OPA_REGIONAL_DEVELOPMENT_CURRICULUM: SchoolCurriculum = {
   title: 'Οικονομικής & Περιφερειακής Ανάπτυξης',
@@ -597,8 +602,7 @@ export const PAMAK_ECONOMIC_SCIENCE_CURRICULUM: SchoolCurriculum = {
 };
 
 /** Πάτρα Οικονομικών Επιστημών — μαθήματα στο επίσημο site του τμήματος */
-const UOP_PATRAS_ECON_COURSES_URL =
-  'https://www.econ.upatras.gr/undergraduate/courses/';
+const UOP_PATRAS_ECON_COURSES_URL = 'https://www.econ.upatras.gr/undergraduate/courses/';
 
 export const UOP_PATRAS_ECONOMIC_SCIENCE_CURRICULUM: SchoolCurriculum = {
   title: 'Οικονομικών Επιστημών',
@@ -803,8 +807,7 @@ export const UTH_ENERGY_SYSTEMS_CURRICULUM: SchoolCurriculum = {
 };
 
 /** Πανεπιστήμιο Θεσσαλίας Οικονομικών Επιστημών (Βόλος) — μαθήματα στο επίσημο site του τμήματος */
-const UTH_VOLOS_ECON_COURSES_URL =
-  'https://econ.uth.gr/σπουδές/προπτυχιακό/περιγραφή-μαθημάτων';
+const UTH_VOLOS_ECON_COURSES_URL = 'https://econ.uth.gr/σπουδές/προπτυχιακό/περιγραφή-μαθημάτων';
 
 export const UTH_VOLOS_ECONOMIC_SCIENCE_CURRICULUM: SchoolCurriculum = {
   title: 'Οικονομικών Επιστημών',
@@ -865,8 +868,7 @@ export const IONIO_CORFU_INFORMATION_SCIENCE_CURRICULUM: SchoolCurriculum = {
 };
 
 /** Πανεπιστήμιο Δυτικής Μακεδονίας Πληροφορικής — μαθήματα στο επίσημο site */
-const UOWM_KASTORIA_CS_COURSES_URL =
-  'https://cs.uowm.gr/archiki-selida/programma-spoudwn/';
+const UOWM_KASTORIA_CS_COURSES_URL = 'https://cs.uowm.gr/archiki-selida/programma-spoudwn/';
 
 export const UOWM_KASTORIA_INFORMATICS_CURRICULUM: SchoolCurriculum = {
   title: 'Πληροφορικής',
@@ -876,8 +878,7 @@ export const UOWM_KASTORIA_INFORMATICS_CURRICULUM: SchoolCurriculum = {
 };
 
 /** Δυτ. Μακεδονίας Μηχανικών Σχεδίασης Προϊόντων (Κοζάνη) — μαθήματα στο επίσημο site */
-const UOWM_KOZANI_IDE_COURSES_URL =
-  'https://ide.uowm.gr/programma-spoydon-2025-2026/';
+const UOWM_KOZANI_IDE_COURSES_URL = 'https://ide.uowm.gr/programma-spoydon-2025-2026/';
 
 export const UOWM_KOZANI_PRODUCT_DESIGN_CURRICULUM: SchoolCurriculum = {
   title: 'Μηχανικών Σχεδίασης Προϊόντων και Συστημάτων',
@@ -920,7 +921,7 @@ export const AEGEAN_SYROS_PRODUCT_DESIGN_CURRICULUM: SchoolCurriculum = {
 
 export function curriculumHasLab(curriculum: SchoolCurriculum): boolean {
   return curriculum.semesters.some((sem) =>
-    sem.courses.some((c) => c.hours?.lab != null && c.hours.lab > 0),
+    sem.courses.some((c) => c.hours?.lab != null && c.hours.lab > 0)
   );
 }
 
@@ -1147,7 +1148,7 @@ export const SCHOOL_CURRICULA: Record<string, SchoolCurriculum> = Object.fromEnt
   Object.entries(RAW_SCHOOL_CURRICULA).map(([id, curriculum]) => [
     id,
     curriculumWithoutCourses(curriculum),
-  ]),
+  ])
 );
 
 export function hasSchoolCurriculum(schoolId: string): boolean {

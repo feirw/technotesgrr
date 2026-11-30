@@ -237,16 +237,13 @@ export async function resendCode(input: {
   kind: 'verify' | 'otp' | 'reset';
 }): Promise<void> {
   // TODO: (fully) connect real API
-  if (input.kind == "verify") {
-    await apiFetch<{ message: string }>(
-      `${getBackendUrl()}/api/auth/verify-email`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: input.email.trim() }),
-        retries: 0,
-      }
-    );
+  if (input.kind == 'verify') {
+    await apiFetch<{ message: string }>(`${getBackendUrl()}/api/auth/verify-email`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: input.email.trim() }),
+      retries: 0,
+    });
     return;
   }
 

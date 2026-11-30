@@ -143,13 +143,7 @@ export const MenuIconImg: React.FC<{
   alt?: string;
   loading?: 'lazy' | 'eager';
   fetchPriority?: 'high' | 'low' | 'auto';
-}> = ({
-  src,
-  className = MENU_ICON_SIZE,
-  alt,
-  loading = 'lazy',
-  fetchPriority = 'low',
-}) => {
+}> = ({ src, className = MENU_ICON_SIZE, alt, loading = 'lazy', fetchPriority = 'low' }) => {
   const webpSrc = menuIconWebpSrc(src);
 
   return (

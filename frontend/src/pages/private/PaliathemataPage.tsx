@@ -63,10 +63,10 @@ const EPANALIPTIKES_YEARS: number[] = [
 
 const OEFE_YEARS2: number[] = [
   2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021,
-  2022, 2023, 2024, 2025,2026
+  2022, 2023, 2024, 2025, 2026,
 ];
 
-const OEFE_YEARS1: number[] = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025,2026];
+const OEFE_YEARS1: number[] = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
 
 const EIMASTE_MESA_MONTHS: Record<string, string> = {
   oct: 'Οκτώβριος',
@@ -99,7 +99,7 @@ const KANONIKES_EXTRA_BY_YEAR: Record<string, ExamItem[]> = {
 };
 
 const KANONIKES_ITEMS: ExamItem[] = yearsToItems(KANONIKES_YEARS).flatMap((item) =>
-  KANONIKES_EXTRA_BY_YEAR[item.id] ? [item, ...KANONIKES_EXTRA_BY_YEAR[item.id]] : [item],
+  KANONIKES_EXTRA_BY_YEAR[item.id] ? [item, ...KANONIKES_EXTRA_BY_YEAR[item.id]] : [item]
 );
 
 const EPANALIPTIKES_EXTRA_BY_YEAR: Record<string, ExamItem[]> = {
@@ -120,7 +120,7 @@ const EPANALIPTIKES_EXTRA_BY_YEAR: Record<string, ExamItem[]> = {
 };
 
 const EPANALIPTIKES_ITEMS: ExamItem[] = yearsToItems(EPANALIPTIKES_YEARS).flatMap((item) =>
-  EPANALIPTIKES_EXTRA_BY_YEAR[item.id] ? [item, ...EPANALIPTIKES_EXTRA_BY_YEAR[item.id]] : [item],
+  EPANALIPTIKES_EXTRA_BY_YEAR[item.id] ? [item, ...EPANALIPTIKES_EXTRA_BY_YEAR[item.id]] : [item]
 );
 
 const parseEimasteMesaId = (id: string): ExamItem => {
@@ -157,7 +157,12 @@ const MODE_ITEMS: Record<ExamMode, ExamItem[]> = {
 };
 
 const MODE_TABS: ModeTabConfig[] = [
-  { mode: 'kanonikes', label: 'Κανονικές', mobileLabel: 'Κανονικές', count: KANONIKES_ITEMS.length },
+  {
+    mode: 'kanonikes',
+    label: 'Κανονικές',
+    mobileLabel: 'Κανονικές',
+    count: KANONIKES_ITEMS.length,
+  },
   {
     mode: 'epanaliptikes',
     label: 'Επαναληπτικές',
@@ -286,7 +291,7 @@ const PaliathemataPage: React.FC = () => {
     if (!searchQuery.trim()) return allItems;
     const query = searchQuery.trim().toLowerCase();
     return allItems.filter(
-      (item) => item.label.toLowerCase().includes(query) || item.id.toLowerCase().includes(query),
+      (item) => item.label.toLowerCase().includes(query) || item.id.toLowerCase().includes(query)
     );
   }, [allItems, searchQuery]);
 
@@ -532,7 +537,9 @@ const PaliathemataPage: React.FC = () => {
             <div className="bg-white dark:bg-[#2d1c48] rounded-b-3xl shadow-2xl overflow-hidden">
               <Palia
                 pdfPath={selectedItem?.path ?? `/pdfs/${mode}/${selectedId}.pdf`}
-                fileName={selectedItem?.path ? `${selectedItem.label}.pdf` : `${mode}-${selectedId}.pdf`}
+                fileName={
+                  selectedItem?.path ? `${selectedItem.label}.pdf` : `${mode}-${selectedId}.pdf`
+                }
               />
             </div>
           </motion.div>

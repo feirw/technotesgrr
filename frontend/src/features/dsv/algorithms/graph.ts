@@ -36,8 +36,7 @@ export function addVertex(
 ): { graph: GraphState; steps: AnimationStep[] } {
   const next = deepClone(graph);
   const id = createId('v');
-  const pos =
-    x !== undefined && y !== undefined ? { x, y } : nextVertexPosition(graph);
+  const pos = x !== undefined && y !== undefined ? { x, y } : nextVertexPosition(graph);
   next.vertices[id] = { id, label, x: pos.x, y: pos.y };
   return {
     graph: next,
@@ -151,17 +150,12 @@ function neighbors(graph: GraphState, id: string, undirected: boolean): string[]
 function edgeKey(graph: GraphState, a: string, b: string, undirected: boolean): string | null {
   const e = graph.edges.find(
     (ed) =>
-      (ed.source === a && ed.target === b) ||
-      (undirected && ed.source === b && ed.target === a)
+      (ed.source === a && ed.target === b) || (undirected && ed.source === b && ed.target === a)
   );
   return e?.id ?? null;
 }
 
-export function dfs(
-  graph: GraphState,
-  startId: string,
-  undirected: boolean
-): AnimationStep[] {
+export function dfs(graph: GraphState, startId: string, undirected: boolean): AnimationStep[] {
   const steps: AnimationStep[] = [];
   const visited = new Set<string>();
   const order: string[] = [];
@@ -203,11 +197,7 @@ export function dfs(
   return steps;
 }
 
-export function bfs(
-  graph: GraphState,
-  startId: string,
-  undirected: boolean
-): AnimationStep[] {
+export function bfs(graph: GraphState, startId: string, undirected: boolean): AnimationStep[] {
   const steps: AnimationStep[] = [];
   const visited = new Set<string>([startId]);
   const q = [startId];

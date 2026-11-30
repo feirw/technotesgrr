@@ -5,7 +5,8 @@ export const DEFAULT_SITE_ORIGIN = 'https://www.technotes.gr';
 
 export const SITE_NAME = 'Technotes';
 export const SITE_NAME_FULL = 'technotesgr';
-export const SITE_TAGLINE = 'Quiz, flashcards, αλγόριθμοι και παλιά θέματα για Πανελλήνιες Πληροφορικής';
+export const SITE_TAGLINE =
+  'Quiz, flashcards, αλγόριθμοι και παλιά θέματα για Πανελλήνιες Πληροφορικής';
 
 export const DEFAULT_OG_IMAGE_PATH = '/og/default.png';
 
@@ -23,7 +24,10 @@ export const SOCIAL_LINKS = [
 ] as const;
 
 export function resolveSiteOrigin(): string {
-  return getConfiguredSiteOrigin() || (import.meta.env.PROD ? DEFAULT_SITE_ORIGIN : getSiteOrigin() || DEFAULT_SITE_ORIGIN);
+  return (
+    getConfiguredSiteOrigin() ||
+    (import.meta.env.PROD ? DEFAULT_SITE_ORIGIN : getSiteOrigin() || DEFAULT_SITE_ORIGIN)
+  );
 }
 
 export function absoluteUrl(path: string): string {

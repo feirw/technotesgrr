@@ -30,9 +30,9 @@ export function parseExamGrade(raw: string): number | null {
 }
 
 function gradeForGenericSpecialSubject(grades: GradeInputs): number | null {
-  const entered = LANGUAGE_SPECIAL_SUBJECT_KEYS.map((key) => parseExamGrade(grades[key] ?? '')).filter(
-    (g): g is number => g !== null,
-  );
+  const entered = LANGUAGE_SPECIAL_SUBJECT_KEYS.map((key) =>
+    parseExamGrade(grades[key] ?? '')
+  ).filter((g): g is number => g !== null);
   if (entered.length === 0) return null;
   return Math.max(...entered);
 }
@@ -50,7 +50,7 @@ function gradeForCoefficient(coefSubject: string, grades: GradeInputs): number |
  */
 export function calculateSchoolMoria(
   school: SchoolCoefficientsEntry,
-  grades: GradeInputs,
+  grades: GradeInputs
 ): SchoolMoriaResult | null {
   const breakdown: SubjectMoriaBreakdown[] = [];
   let weightedSum = 0;
@@ -86,5 +86,7 @@ export function schoolUsesOnlyCoreExams(school: SchoolCoefficientsEntry): boolea
 }
 
 export function coreGradesComplete(grades: GradeInputs): boolean {
-  return [...CORE_EXAM_SUBJECT_SET].every((subject) => parseExamGrade(grades[subject] ?? '') !== null);
+  return [...CORE_EXAM_SUBJECT_SET].every(
+    (subject) => parseExamGrade(grades[subject] ?? '') !== null
+  );
 }

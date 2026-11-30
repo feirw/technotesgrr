@@ -3,19 +3,46 @@ import type { Career } from '.';
 export const BUSINESS_ADMINISTRATION_CAREERS: Career[] = [
   { title: 'Business Manager', description: 'Διοικεί τη λειτουργία μιας επιχείρησης ή τμήματος.' },
   { title: 'Project Manager', description: 'Οργανώνει και συντονίζει έργα.' },
-  { title: 'Product Manager', description: 'Διαχειρίζεται την ανάπτυξη και πορεία ενός προϊόντος.' },
-  { title: 'Operations Manager', description: 'Επιβλέπει τις καθημερινές λειτουργίες μιας εταιρείας.' },
+  {
+    title: 'Product Manager',
+    description: 'Διαχειρίζεται την ανάπτυξη και πορεία ενός προϊόντος.',
+  },
+  {
+    title: 'Operations Manager',
+    description: 'Επιβλέπει τις καθημερινές λειτουργίες μιας εταιρείας.',
+  },
   { title: 'General Manager', description: 'Έχει τη συνολική ευθύνη μιας επιχείρησης ή μονάδας.' },
-  { title: 'Chief Executive Officer (CEO)', description: 'Καθορίζει τη στρατηγική και διοικεί την εταιρεία.' },
-  { title: 'Chief Operating Officer (COO)', description: 'Επιβλέπει τη λειτουργία της επιχείρησης.' },
-  { title: 'Chief Financial Officer (CFO)', description: 'Διαχειρίζεται τα οικονομικά της εταιρείας.' },
+  {
+    title: 'Chief Executive Officer (CEO)',
+    description: 'Καθορίζει τη στρατηγική και διοικεί την εταιρεία.',
+  },
+  {
+    title: 'Chief Operating Officer (COO)',
+    description: 'Επιβλέπει τη λειτουργία της επιχείρησης.',
+  },
+  {
+    title: 'Chief Financial Officer (CFO)',
+    description: 'Διαχειρίζεται τα οικονομικά της εταιρείας.',
+  },
   { title: 'Chief Marketing Officer (CMO)', description: 'Καθορίζει τη στρατηγική marketing.' },
-  { title: 'Business Development Manager', description: 'Αναπτύσσει νέες επιχειρηματικές ευκαιρίες.' },
-  { title: 'Strategy Consultant', description: 'Συμβουλεύει επιχειρήσεις σε στρατηγικές αποφάσεις.' },
-  { title: 'Management Consultant', description: 'Βελτιώνει την οργάνωση και την απόδοση επιχειρήσεων.' },
+  {
+    title: 'Business Development Manager',
+    description: 'Αναπτύσσει νέες επιχειρηματικές ευκαιρίες.',
+  },
+  {
+    title: 'Strategy Consultant',
+    description: 'Συμβουλεύει επιχειρήσεις σε στρατηγικές αποφάσεις.',
+  },
+  {
+    title: 'Management Consultant',
+    description: 'Βελτιώνει την οργάνωση και την απόδοση επιχειρήσεων.',
+  },
   { title: 'Business Consultant', description: 'Παρέχει επιχειρηματικές συμβουλές.' },
   { title: 'Business Analyst', description: 'Αναλύει διαδικασίες και προτείνει βελτιώσεις.' },
-  { title: 'Operations Analyst', description: 'Αναλύει και βελτιστοποιεί τις λειτουργίες μιας εταιρείας.' },
+  {
+    title: 'Operations Analyst',
+    description: 'Αναλύει και βελτιστοποιεί τις λειτουργίες μιας εταιρείας.',
+  },
   { title: 'Financial Analyst', description: 'Αναλύει οικονομικά στοιχεία επιχειρήσεων.' },
   { title: 'Marketing Manager', description: 'Σχεδιάζει και υλοποιεί στρατηγικές marketing.' },
   { title: 'Digital Marketing Manager', description: 'Αναπτύσσει ψηφιακές καμπάνιες marketing.' },
@@ -25,7 +52,10 @@ export const BUSINESS_ADMINISTRATION_CAREERS: Career[] = [
   { title: 'Sales Manager', description: 'Διοικεί την ομάδα πωλήσεων.' },
   { title: 'Key Account Manager', description: 'Διαχειρίζεται σημαντικούς πελάτες.' },
   { title: 'Account Manager', description: 'Διατηρεί σχέσεις με πελάτες και συνεργάτες.' },
-  { title: 'Customer Success Manager', description: 'Φροντίζει για την επιτυχία και ικανοποίηση των πελατών.' },
+  {
+    title: 'Customer Success Manager',
+    description: 'Φροντίζει για την επιτυχία και ικανοποίηση των πελατών.',
+  },
   { title: 'Customer Experience Manager', description: 'Βελτιώνει τη συνολική εμπειρία πελάτη.' },
   { title: 'Human Resources Manager', description: 'Διαχειρίζεται το ανθρώπινο δυναμικό.' },
   { title: 'HR Specialist', description: 'Υποστηρίζει προσλήψεις και ανάπτυξη προσωπικού.' },
@@ -51,7 +81,10 @@ export const BUSINESS_ADMINISTRATION_CAREERS: Career[] = [
   { title: 'Risk Manager', description: 'Διαχειρίζεται επιχειρηματικούς κινδύνους.' },
   { title: 'Compliance Officer', description: 'Εξασφαλίζει τη συμμόρφωση με κανονισμούς.' },
   { title: 'Quality Manager', description: 'Βελτιώνει την ποιότητα προϊόντων και υπηρεσιών.' },
-  { title: 'Process Improvement Manager', description: 'Βελτιστοποιεί επιχειρησιακές διαδικασίες.' },
+  {
+    title: 'Process Improvement Manager',
+    description: 'Βελτιστοποιεί επιχειρησιακές διαδικασίες.',
+  },
   { title: 'Sustainability Manager', description: 'Σχεδιάζει στρατηγικές βιωσιμότητας.' },
   { title: 'ESG Consultant', description: 'Συμβουλεύει εταιρείες σε θέματα ESG.' },
   { title: 'Data Analyst', description: 'Αναλύει επιχειρηματικά δεδομένα.' },
@@ -63,9 +96,18 @@ export const BUSINESS_ADMINISTRATION_CAREERS: Career[] = [
   { title: 'E-commerce Manager', description: 'Διαχειρίζεται ηλεκτρονικά καταστήματα.' },
   { title: 'Export Manager', description: 'Αναπτύσσει εξαγωγικές δραστηριότητες.' },
   { title: 'Import Manager', description: 'Διαχειρίζεται εισαγωγές προϊόντων.' },
-  { title: 'International Business Manager', description: 'Διαχειρίζεται διεθνείς επιχειρηματικές δραστηριότητες.' },
-  { title: 'Public Relations Manager', description: 'Διαχειρίζεται τη δημόσια εικόνα μιας εταιρείας.' },
-  { title: 'Corporate Communications Manager', description: 'Συντονίζει την εταιρική επικοινωνία.' },
+  {
+    title: 'International Business Manager',
+    description: 'Διαχειρίζεται διεθνείς επιχειρηματικές δραστηριότητες.',
+  },
+  {
+    title: 'Public Relations Manager',
+    description: 'Διαχειρίζεται τη δημόσια εικόνα μιας εταιρείας.',
+  },
+  {
+    title: 'Corporate Communications Manager',
+    description: 'Συντονίζει την εταιρική επικοινωνία.',
+  },
   { title: 'University Professor', description: 'Διδάσκει και ερευνά στη διοίκηση επιχειρήσεων.' },
   { title: 'Lecturer', description: 'Διδάσκει στην τριτοβάθμια εκπαίδευση.' },
 ];

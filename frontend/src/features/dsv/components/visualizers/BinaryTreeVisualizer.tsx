@@ -41,56 +41,56 @@ export const BinaryTreeVisualizer: React.FC<Props> = React.memo(
         <div className="mx-auto w-max min-w-full px-4">
           <svg width={width} height={height} className="mx-auto block">
             {edges.map((e) => (
-            <motion.line
-              key={e.key}
-              x1={e.x1}
-              y1={e.y1 + TOP_PAD}
-              x2={e.x2}
-              y2={e.y2 + TOP_PAD}
-              stroke={edgeStroke(edgeHighlights[e.key] as 'active' | 'visited' | 'default')}
-              strokeWidth={edgeHighlights[e.key] === 'active' ? 3.5 : 2}
-              initial={false}
-              animate={{ pathLength: 1 }}
-            />
+              <motion.line
+                key={e.key}
+                x1={e.x1}
+                y1={e.y1 + TOP_PAD}
+                x2={e.x2}
+                y2={e.y2 + TOP_PAD}
+                stroke={edgeStroke(edgeHighlights[e.key] as 'active' | 'visited' | 'default')}
+                strokeWidth={edgeHighlights[e.key] === 'active' ? 3.5 : 2}
+                initial={false}
+                animate={{ pathLength: 1 }}
+              />
             ))}
             {layout.map((p) => {
-            const node = tree.nodes[p.id];
-            const hl = highlights[p.id] as NodeHighlight | undefined;
-            const fill = nodeFill(hl);
-            return (
-              <motion.g
-                key={p.id}
-                initial={{ scale: 0, opacity: 0 }}
-                animate={{
-                  scale: hl === 'deleting' ? 0.6 : 1,
-                  opacity: hl === 'deleting' ? 0.35 : 1,
-                  x: p.x,
-                  y: p.y + TOP_PAD,
-                }}
-                transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-                style={{ cursor: 'pointer' }}
-                onClick={() => onSelect(p.id)}
-              >
-                <circle
-                  cx={28}
-                  cy={28}
-                  r={26}
-                  fill={fill}
-                  stroke={selectedId === p.id ? '#0f172a' : 'white'}
-                  strokeWidth={selectedId === p.id ? 3 : 2}
-                />
-                <title>{String(node.value)}</title>
-                <text
-                  x={28}
-                  y={33}
-                  textAnchor="middle"
-                  className="fill-white text-[13px] font-bold"
-                  style={{ pointerEvents: 'none' }}
+              const node = tree.nodes[p.id];
+              const hl = highlights[p.id] as NodeHighlight | undefined;
+              const fill = nodeFill(hl);
+              return (
+                <motion.g
+                  key={p.id}
+                  initial={{ scale: 0, opacity: 0 }}
+                  animate={{
+                    scale: hl === 'deleting' ? 0.6 : 1,
+                    opacity: hl === 'deleting' ? 0.35 : 1,
+                    x: p.x,
+                    y: p.y + TOP_PAD,
+                  }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => onSelect(p.id)}
                 >
-                  {formatNodeLabel(node.value, 5)}
-                </text>
-              </motion.g>
-            );
+                  <circle
+                    cx={28}
+                    cy={28}
+                    r={26}
+                    fill={fill}
+                    stroke={selectedId === p.id ? '#0f172a' : 'white'}
+                    strokeWidth={selectedId === p.id ? 3 : 2}
+                  />
+                  <title>{String(node.value)}</title>
+                  <text
+                    x={28}
+                    y={33}
+                    textAnchor="middle"
+                    className="fill-white text-[13px] font-bold"
+                    style={{ pointerEvents: 'none' }}
+                  >
+                    {formatNodeLabel(node.value, 5)}
+                  </text>
+                </motion.g>
+              );
             })}
           </svg>
         </div>

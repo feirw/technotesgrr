@@ -17,9 +17,15 @@ const PATHS: { title: string; text: string }[] = [
   { title: 'DevOps / Cloud Engineer', text: 'Κρατάς το σύστημα όρθιο και το deploy βαρετό.' },
   { title: 'Cybersecurity Engineer', text: 'Σκέφτεσαι σαν επιτιθέμενος για να αμυνθείς σωστά.' },
   { title: 'QA / Test Automation Engineer', text: 'Βρίσκεις τι σπάει πριν το βρει ο χρήστης.' },
-  { title: 'Embedded / Systems Engineer', text: 'Γράφεις κώδικα που κουνάει πράγματα στον φυσικό κόσμο.' },
+  {
+    title: 'Embedded / Systems Engineer',
+    text: 'Γράφεις κώδικα που κουνάει πράγματα στον φυσικό κόσμο.',
+  },
   { title: 'Product Manager (tech)', text: 'Αποφασίζεις τι αξίζει να φτιαχτεί και γιατί.' },
-  { title: 'Έρευνα / Ακαδημαϊκή καριέρα', text: 'Δουλεύεις σε προβλήματα που δεν έχουν ακόμα λύση.' },
+  {
+    title: 'Έρευνα / Ακαδημαϊκή καριέρα',
+    text: 'Δουλεύεις σε προβλήματα που δεν έχουν ακόμα λύση.',
+  },
 ];
 
 const CsCareerPathPage: React.FC = () => {
@@ -36,8 +42,8 @@ const CsCareerPathPage: React.FC = () => {
             Προσανατολισμός Πληροφορικής
           </h1>
           <p className="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-xl mx-auto leading-relaxed">
-            Τεστ καριέρας για φοιτητές και μαθητές πληροφορικής — δες ποιες από τις 12 κατευθύνσεις σου
-            ταιριάζουν.
+            Τεστ καριέρας για φοιτητές και μαθητές πληροφορικής — δες ποιες από τις 12 κατευθύνσεις
+            σου ταιριάζουν.
           </p>
         </div>
       </header>
@@ -45,9 +51,10 @@ const CsCareerPathPage: React.FC = () => {
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
         <section className={`${cardClass} px-5 sm:px-6 py-5 sm:py-6`}>
           <p className="text-sm sm:text-base text-gray-700 dark:text-gray-200 leading-relaxed">
-            Το <strong>CS Career Path</strong> είναι ένα ανώνυμο τεστ (χωρίς εγγραφή) που σε βοηθά να
-            ανακαλύψεις ποια tech καριέρα σου ταιριάζει. Απαντάς για το πώς σκέφτεσαι και δουλεύεις, και
-            βλέπεις προφίλ με roadmap για να ξεκινήσεις. Δεν είναι πρόβλεψη — είναι αφετηρία.
+            Το <strong>CS Career Path</strong> είναι ένα ανώνυμο τεστ (χωρίς εγγραφή) που σε βοηθά
+            να ανακαλύψεις ποια tech καριέρα σου ταιριάζει. Απαντάς για το πώς σκέφτεσαι και
+            δουλεύεις, και βλέπεις προφίλ με roadmap για να ξεκινήσεις. Δεν είναι πρόβλεψη — είναι
+            αφετηρία.
           </p>
         </section>
 
@@ -95,11 +102,12 @@ const CsCareerPathPage: React.FC = () => {
             rel="noopener noreferrer"
             className="font-semibold text-[#000000] hover:underline"
           >
-      Κωνσταντίνος Γουρίδης
-    </a> από το Τμήμα Εφαρμοσμένης Πληροφορικής στο ΠΑΜΑΚ.
-  </p>
-</main>
-</div>
-);
+            Κωνσταντίνος Γουρίδης
+          </a>{' '}
+          από το Τμήμα Εφαρμοσμένης Πληροφορικής στο ΠΑΜΑΚ.
+        </p>
+      </main>
+    </div>
+  );
 };
 export default CsCareerPathPage;

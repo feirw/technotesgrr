@@ -48,7 +48,9 @@ const ArrayCell: React.FC<{
           {value ?? '·'}
         </div>
       )}
-      <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">{index + 1}</span>
+      <span className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+        {index + 1}
+      </span>
       <div className="flex min-h-[14px] flex-wrap justify-center gap-0.5">
         {tags.map((t) => (
           <span

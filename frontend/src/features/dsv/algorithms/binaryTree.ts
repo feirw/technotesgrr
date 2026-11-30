@@ -153,10 +153,7 @@ export function insertBinaryTree(
   return { tree: next, steps };
 }
 
-export function searchBinaryTree(
-  tree: BinaryTreeState,
-  value: number
-): AnimationStep[] {
+export function searchBinaryTree(tree: BinaryTreeState, value: number): AnimationStep[] {
   const steps: AnimationStep[] = [];
   const visited: Record<string, 'visited'> = {};
   let curId = tree.rootId;
@@ -298,10 +295,7 @@ export function deleteBinaryTree(
   return { tree: next, steps };
 }
 
-export function traverseBinaryTree(
-  tree: BinaryTreeState,
-  order: TravOrder
-): AnimationStep[] {
+export function traverseBinaryTree(tree: BinaryTreeState, order: TravOrder): AnimationStep[] {
   const steps: AnimationStep[] = [];
   const visited: Record<string, 'visited'> = {};
   const sequence: number[] = [];
@@ -453,9 +447,7 @@ export function highlightRelation(
         explanation: p
           ? `Ο γονέας του ${value} είναι ο ${tree.nodes[p].value}.`
           : `Ο ${value} είναι η ρίζα (χωρίς γονέα).`,
-        nodeHighlights: p
-          ? { [node.id]: 'child', [p]: 'parent' }
-          : { [node.id]: 'found' },
+        nodeHighlights: p ? { [node.id]: 'child', [p]: 'parent' } : { [node.id]: 'found' },
         edgeHighlights: {},
       },
     ];

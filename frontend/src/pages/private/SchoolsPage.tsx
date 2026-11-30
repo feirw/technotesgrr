@@ -51,39 +51,87 @@ export { ALL_SCHOOLS };
 
 // --- Configuration ---
 const CATEGORIES: Record<string, { iconSrc: string; color: string }> = {
-  Πληροφορική: { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Πληροφορική'], color: 'bg-blue-100 text-blue-600' },
-  'Ενέργεια & Μηχανική': { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Ενέργεια & Μηχανική'], color: 'bg-amber-100 text-amber-700' },
-  'Βιομηχανία & Προϊόν': { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Βιομηχανία & Προϊόν'], color: 'bg-blue-100 text-blue-600' },
-  Βιομηχανία: { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Βιομηχανία'], color: 'bg-blue-100 text-blue-600' },
-  Οικονομικά: { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Οικονομικά'], color: 'bg-emerald-100 text-emerald-600' },
+  Πληροφορική: {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Πληροφορική'],
+    color: 'bg-blue-100 text-blue-600',
+  },
+  'Ενέργεια & Μηχανική': {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Ενέργεια & Μηχανική'],
+    color: 'bg-amber-100 text-amber-700',
+  },
+  'Βιομηχανία & Προϊόν': {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Βιομηχανία & Προϊόν'],
+    color: 'bg-blue-100 text-blue-600',
+  },
+  Βιομηχανία: {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Βιομηχανία'],
+    color: 'bg-blue-100 text-blue-600',
+  },
+  Οικονομικά: {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Οικονομικά'],
+    color: 'bg-emerald-100 text-emerald-600',
+  },
   'Λογιστική & Χρηματοοικονομικά': {
     iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Λογιστική & Χρηματοοικονομικά'],
     color: 'bg-teal-100 text-teal-600',
   },
-  'Διοίκηση Επιχειρήσεων': { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Διοίκηση Επιχειρήσεων'], color: 'bg-indigo-100 text-indigo-600' },
-  'Marketing & Επικοινωνία': { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Marketing & Επικοινωνία'], color: 'bg-coral-wash text-coral-accent' },
+  'Διοίκηση Επιχειρήσεων': {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Διοίκηση Επιχειρήσεων'],
+    color: 'bg-indigo-100 text-indigo-600',
+  },
+  'Marketing & Επικοινωνία': {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Marketing & Επικοινωνία'],
+    color: 'bg-coral-wash text-coral-accent',
+  },
   'Διοικητικής Επιστήμης': {
     iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Διοικητικής Επιστήμης'],
     color: 'bg-orange-100 text-orange-600',
   },
-  'Διεθνών & Ευρωπαϊκών': { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Διεθνών & Ευρωπαϊκών'], color: 'bg-sky-100 text-sky-600' },
-  Στατιστική: { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Στατιστική'], color: 'bg-gray-100 text-gray-600' },
+  'Διεθνών & Ευρωπαϊκών': {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Διεθνών & Ευρωπαϊκών'],
+    color: 'bg-sky-100 text-sky-600',
+  },
+  Στατιστική: {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Στατιστική'],
+    color: 'bg-gray-100 text-gray-600',
+  },
   'Σώματα Ασφαλείας & Στρατιωτικές': {
     iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Σώματα Ασφαλείας & Στρατιωτικές'],
     color: 'bg-slate-100 text-slate-600',
   },
-  'Ναυτιλιακά & Τουρισμός': { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Ναυτιλιακά & Τουρισμός'], color: 'bg-cyan-100 text-cyan-600' },
-  Παιδαγωγικά: { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Παιδαγωγικά'], color: 'bg-orange-100 text-orange-600' },
-  'Ανθρωπιστικά & Κοινωνικά': { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Ανθρωπιστικά & Κοινωνικά'], color: 'bg-coral-light/30 text-coral-strong' },
-  'Μουσική & Πολιτισμός': { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Μουσική & Πολιτισμός'], color: 'bg-purple-100 text-purple-600' },
+  'Ναυτιλιακά & Τουρισμός': {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Ναυτιλιακά & Τουρισμός'],
+    color: 'bg-cyan-100 text-cyan-600',
+  },
+  Παιδαγωγικά: {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Παιδαγωγικά'],
+    color: 'bg-orange-100 text-orange-600',
+  },
+  'Ανθρωπιστικά & Κοινωνικά': {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Ανθρωπιστικά & Κοινωνικά'],
+    color: 'bg-coral-light/30 text-coral-strong',
+  },
+  'Μουσική & Πολιτισμός': {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Μουσική & Πολιτισμός'],
+    color: 'bg-purple-100 text-purple-600',
+  },
   Τέχνες: { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Τέχνες'], color: 'bg-gray-100 text-gray-600' },
-  Αθλητισμός: { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Αθλητισμός'], color: 'bg-amber-100 text-amber-600' },
+  Αθλητισμός: {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Αθλητισμός'],
+    color: 'bg-amber-100 text-amber-600',
+  },
   'Άλλα (Γεωγραφία, Περιβάλλον κ.α.)': {
     iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Άλλα (Γεωγραφία, Περιβάλλον κ.α.)'],
     color: 'bg-gray-100 text-gray-600',
   },
-  'Σχέδιο Μόδας': { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Σχέδιο Μόδας'], color: 'bg-gray-100 text-gray-600' },
-  Logistics: { iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Logistics'], color: 'bg-teal-100 text-teal-600' },
+  'Σχέδιο Μόδας': {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Σχέδιο Μόδας'],
+    color: 'bg-gray-100 text-gray-600',
+  },
+  Logistics: {
+    iconSrc: SCHOOL_CATEGORY_ICON_BY_NAME['Logistics'],
+    color: 'bg-teal-100 text-teal-600',
+  },
 };
 
 type CareersCategory =
@@ -202,9 +250,7 @@ const SchoolsPage: React.FC = () => {
     setSearchParams(next, { replace: true });
   };
 
-  const activeCurriculum = curriculumSchoolId
-    ? SCHOOL_CURRICULA[curriculumSchoolId]
-    : null;
+  const activeCurriculum = curriculumSchoolId ? SCHOOL_CURRICULA[curriculumSchoolId] : null;
 
   const cities = useMemo(
     () => ['Όλες', ...Array.from(new Set(ALL_SCHOOLS.map((s) => s.city))).sort()],
@@ -233,8 +279,10 @@ const SchoolsPage: React.FC = () => {
             Σχολές
           </h1>
           <p className="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-xl mx-auto leading-relaxed">
-            <span className="text-[#f07f97] dark:text-[#ff97b2] font-semibold">4ο Επιστημονικό Πεδίο</span> —
-            αναζήτησε σχολές, δες μόρια/ΕΒΕ και σύγκρινε μαθήματα
+            <span className="text-[#f07f97] dark:text-[#ff97b2] font-semibold">
+              4ο Επιστημονικό Πεδίο
+            </span>{' '}
+            — αναζήτησε σχολές, δες μόρια/ΕΒΕ και σύγκρινε μαθήματα
           </p>
         </div>
       </header>
@@ -256,7 +304,9 @@ const SchoolsPage: React.FC = () => {
               {isCompareView ? 'Πίσω στις σχολές' : 'Σύγκριση μαθημάτων'}
             </button>
 
-            <div className={`flex w-full max-w-3xl gap-3 flex-wrap md:flex-nowrap ${isCompareView ? 'hidden' : ''}`}>
+            <div
+              className={`flex w-full max-w-3xl gap-3 flex-wrap md:flex-nowrap ${isCompareView ? 'hidden' : ''}`}
+            >
               <div className="relative flex-1 group">
                 <Search
                   className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 group-focus-within:text-[#f07f97] transition-colors"
@@ -313,77 +363,75 @@ const SchoolsPage: React.FC = () => {
           />
         ) : (
           <>
-        
-        
+            {Object.entries(CATEGORIES).map(([catName, config]) => {
+              const schools = filteredSchools.filter((s) => s.category === catName);
+              if (schools.length === 0) return null;
 
-        {Object.entries(CATEGORIES).map(([catName, config]) => {
-          const schools = filteredSchools.filter((s) => s.category === catName);
-          if (schools.length === 0) return null;
-
-          return (
-            <motion.section
-              key={catName}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mb-16"
-            >
-              {catName in CATEGORY_CAREERS && (
-                <button
-                  type="button"
-                  onClick={() => setActiveCareersCategory(catName as CareersCategory)}
-                  className="mb-6 w-full flex items-center gap-4 rounded-[2rem] border border-[#f07f97]/30 dark:border-white/15 bg-white/95 dark:bg-[#3a2658] px-5 py-4 sm:px-6 sm:py-5 text-left shadow-md hover:border-[#f07f97]/60 hover:shadow-lg transition-all group"
+              return (
+                <motion.section
+                  key={catName}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  className="mb-16"
                 >
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fff5f8] dark:bg-[#2d1c48] shadow-sm border border-[#f07f97]/25">
-                    <MenuIconImg src={FUTURE_CAREERS_ICON} className="h-10 w-10" />
+                  {catName in CATEGORY_CAREERS && (
+                    <button
+                      type="button"
+                      onClick={() => setActiveCareersCategory(catName as CareersCategory)}
+                      className="mb-6 w-full flex items-center gap-4 rounded-[2rem] border border-[#f07f97]/30 dark:border-white/15 bg-white/95 dark:bg-[#3a2658] px-5 py-4 sm:px-6 sm:py-5 text-left shadow-md hover:border-[#f07f97]/60 hover:shadow-lg transition-all group"
+                    >
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#fff5f8] dark:bg-[#2d1c48] shadow-sm border border-[#f07f97]/25">
+                        <MenuIconImg src={FUTURE_CAREERS_ICON} className="h-10 w-10" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-lg sm:text-xl font-black text-gray-900 dark:text-white group-hover:text-[#f07f97] dark:group-hover:text-[#ff97b2] transition-colors">
+                          Μελλοντική καριέρα
+                        </p>
+                        <p className="mt-0.5 text-sm text-gray-600 dark:text-gray-300">
+                          Δες {CATEGORY_CAREERS[catName as CareersCategory].careers.length}{' '}
+                          {CATEGORY_CAREERS[catName as CareersCategory].blurb} και τι κάνει το
+                          καθένα
+                        </p>
+                      </div>
+                      <span className="shrink-0 rounded-xl bg-[#fff5f8] dark:bg-[#2d1c48] px-3 py-1.5 text-xs font-black text-[#f07f97] dark:text-[#ff97b2] uppercase tracking-wide">
+                        Άνοιγμα
+                      </span>
+                    </button>
+                  )}
+                  <div className="flex items-center gap-4 mb-8">
+                    <div
+                      className={`flex items-center justify-center w-12 h-12 rounded-2xl ${config.color} shadow-sm border border-white/20 shrink-0`}
+                    >
+                      <MenuIconImg src={config.iconSrc} className="w-10 h-10 sm:w-11 sm:h-11" />
+                    </div>
+                    <div>
+                      <h2 className="text-xl font-black text-gray-800 dark:text-white tracking-tight">
+                        {catName}
+                      </h2>
+                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest leading-none mt-1">
+                        {schools.length} Σχολές
+                      </p>
+                    </div>
+                    <div className="flex-1 h-px bg-gradient-to-r from-[#f07f97]/40 to-transparent dark:from-white/20 ml-4"></div>
                   </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-lg sm:text-xl font-black text-gray-900 dark:text-white group-hover:text-[#f07f97] dark:group-hover:text-[#ff97b2] transition-colors">
-                      Μελλοντική καριέρα
-                    </p>
-                    <p className="mt-0.5 text-sm text-gray-600 dark:text-gray-300">
-                      Δες {CATEGORY_CAREERS[catName as CareersCategory].careers.length}{' '}
-                      {CATEGORY_CAREERS[catName as CareersCategory].blurb} και τι κάνει το καθένα
-                    </p>
-                  </div>
-                  <span className="shrink-0 rounded-xl bg-[#fff5f8] dark:bg-[#2d1c48] px-3 py-1.5 text-xs font-black text-[#f07f97] dark:text-[#ff97b2] uppercase tracking-wide">
-                    Άνοιγμα
-                  </span>
-                </button>
-              )}
-              <div className="flex items-center gap-4 mb-8">
-                <div
-                  className={`flex items-center justify-center w-12 h-12 rounded-2xl ${config.color} shadow-sm border border-white/20 shrink-0`}
-                >
-                  <MenuIconImg src={config.iconSrc} className="w-10 h-10 sm:w-11 sm:h-11" />
-                </div>
-                <div>
-                  <h2 className="text-xl font-black text-gray-800 dark:text-white tracking-tight">
-                    {catName}
-                  </h2>
-                  <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest leading-none mt-1">
-                    {schools.length} Σχολές
-                  </p>
-                </div>
-                <div className="flex-1 h-px bg-gradient-to-r from-[#f07f97]/40 to-transparent dark:from-white/20 ml-4"></div>
-              </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {schools.map((school) => (
-                  <SchoolCard
-                    key={school.id}
-                    school={school}
-                    onOpenCurriculum={
-                      canOpenSchoolCurriculum(school.id)
-                        ? () => setCurriculumSchoolId(school.id)
-                        : undefined
-                    }
-                  />
-                ))}
-              </div>
-            </motion.section>
-          );
-        })}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {schools.map((school) => (
+                      <SchoolCard
+                        key={school.id}
+                        school={school}
+                        onOpenCurriculum={
+                          canOpenSchoolCurriculum(school.id)
+                            ? () => setCurriculumSchoolId(school.id)
+                            : undefined
+                        }
+                      />
+                    ))}
+                  </div>
+                </motion.section>
+              );
+            })}
           </>
         )}
       </main>
@@ -435,105 +483,109 @@ const SchoolCard: React.FC<{
   };
 
   return (
-  <motion.div
-    role={onOpenCurriculum ? 'button' : undefined}
-    tabIndex={onOpenCurriculum ? 0 : undefined}
-    onClick={onOpenCurriculum}
-    onKeyDown={
-      onOpenCurriculum
-        ? (e) => {
-            if (e.key === 'Enter' || e.key === ' ') {
-              e.preventDefault();
-              onOpenCurriculum();
+    <motion.div
+      role={onOpenCurriculum ? 'button' : undefined}
+      tabIndex={onOpenCurriculum ? 0 : undefined}
+      onClick={onOpenCurriculum}
+      onKeyDown={
+        onOpenCurriculum
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onOpenCurriculum();
+              }
             }
-          }
-        : undefined
-    }
-    className={`group bg-white dark:bg-[#3a2658] p-6 rounded-[2.5rem] border border-[#f07f97]/20 dark:border-white/15 shadow-sm overflow-hidden relative transition-all duration-200 ${
-      disableHover
-        ? ''
-        : 'hover:bg-[#fff5f8] dark:hover:bg-[#452d6a] hover:border-[#f07f97]/50 hover:shadow-md'
-    } ${
-      onOpenCurriculum
-        ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f07f97]'
-        : ''
-    }`}
-  >
-    {/* Background Pattern */}
-    <div className="absolute -top-10 -right-10 w-24 h-24 bg-coral-accent/5 rounded-full blur-2xl" />
+          : undefined
+      }
+      className={`group bg-white dark:bg-[#3a2658] p-6 rounded-[2.5rem] border border-[#f07f97]/20 dark:border-white/15 shadow-sm overflow-hidden relative transition-all duration-200 ${
+        disableHover
+          ? ''
+          : 'hover:bg-[#fff5f8] dark:hover:bg-[#452d6a] hover:border-[#f07f97]/50 hover:shadow-md'
+      } ${
+        onOpenCurriculum
+          ? 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f07f97]'
+          : ''
+      }`}
+    >
+      {/* Background Pattern */}
+      <div className="absolute -top-10 -right-10 w-24 h-24 bg-coral-accent/5 rounded-full blur-2xl" />
 
-    <div className="flex justify-between items-start mb-4">
-      <div className="space-y-1 pr-10">
-        <span className="text-[10px] font-black text-[#f07f97] bg-[#fff5f8] dark:bg-[#f07f97]/15 px-2 py-0.5 rounded-lg uppercase tracking-wider">
-          {school.uni}
-        </span>
-        <div className="flex items-start gap-1.5 min-w-0">
-          <h3
-            className={`text-lg font-bold text-gray-900 dark:text-white leading-tight transition-colors min-w-0 ${
-              disableHover ? '' : 'group-hover:text-[#f07f97] dark:group-hover:text-[#ff97b2]'
-            }`}
-          >
-            {school.name}
-          </h3>
-          <button
-            type="button"
-            onClick={copySchoolName}
-            className={`shrink-0 mt-0.5 p-1 rounded-lg border transition-colors ${
-              copied
-                ? 'border-emerald-300 bg-emerald-50 text-emerald-600 dark:border-emerald-500/40 dark:bg-emerald-950/30 dark:text-emerald-400'
-                : 'border-[#f07f97]/25 bg-[#fff5f8] text-[#f07f97] hover:bg-[#f07f97]/10 dark:border-white/15 dark:bg-[#2d1c48] dark:text-[#ff97b2] dark:hover:bg-white/5'
-            }`}
-            aria-label={copied ? 'Αντιγράφηκε' : 'Αντιγραφή ονόματος σχολής'}
-            title={copied ? 'Αντιγράφηκε!' : 'Αντιγραφή'}
-          >
-            {copied ? <Check size={13} strokeWidth={2.5} /> : <Copy size={13} strokeWidth={2.5} />}
-          </button>
+      <div className="flex justify-between items-start mb-4">
+        <div className="space-y-1 pr-10">
+          <span className="text-[10px] font-black text-[#f07f97] bg-[#fff5f8] dark:bg-[#f07f97]/15 px-2 py-0.5 rounded-lg uppercase tracking-wider">
+            {school.uni}
+          </span>
+          <div className="flex items-start gap-1.5 min-w-0">
+            <h3
+              className={`text-lg font-bold text-gray-900 dark:text-white leading-tight transition-colors min-w-0 ${
+                disableHover ? '' : 'group-hover:text-[#f07f97] dark:group-hover:text-[#ff97b2]'
+              }`}
+            >
+              {school.name}
+            </h3>
+            <button
+              type="button"
+              onClick={copySchoolName}
+              className={`shrink-0 mt-0.5 p-1 rounded-lg border transition-colors ${
+                copied
+                  ? 'border-emerald-300 bg-emerald-50 text-emerald-600 dark:border-emerald-500/40 dark:bg-emerald-950/30 dark:text-emerald-400'
+                  : 'border-[#f07f97]/25 bg-[#fff5f8] text-[#f07f97] hover:bg-[#f07f97]/10 dark:border-white/15 dark:bg-[#2d1c48] dark:text-[#ff97b2] dark:hover:bg-white/5'
+              }`}
+              aria-label={copied ? 'Αντιγράφηκε' : 'Αντιγραφή ονόματος σχολής'}
+              title={copied ? 'Αντιγράφηκε!' : 'Αντιγραφή'}
+            >
+              {copied ? (
+                <Check size={13} strokeWidth={2.5} />
+              ) : (
+                <Copy size={13} strokeWidth={2.5} />
+              )}
+            </button>
+          </div>
         </div>
-      </div>
-      <div className="shrink-0 bg-[#fff5f8] dark:bg-[#2d1c48] p-2 rounded-2xl">
-        <TrendingUp className="text-gray-400" size={18} />
-      </div>
-    </div>
-
-    {school.requirements && (
-      <div className="flex items-center gap-1.5 mb-4">
-        <Info size={12} className="text-amber-500 shrink-0" />
-        <span className="text-[10px] font-black text-amber-600 uppercase tracking-tighter italic">
-          {school.requirements}
-        </span>
-      </div>
-    )}
-
-    {onOpenCurriculum && (
-      <div className="flex items-center gap-1.5 mb-4 px-2.5 py-1.5 rounded-xl bg-[#fff5f8] dark:bg-[#f07f97]/10 border border-[#f07f97]/25 w-fit">
-        <BookOpen size={13} className="text-[#f07f97] shrink-0" />
-        <span className="text-[10px] font-black text-[#f07f97] uppercase tracking-wide">
-          Πρόγραμμα σπουδών
-        </span>
-      </div>
-    )}
-
-    <div className="flex items-end justify-between mt-8 pt-5 border-t border-[#f07f97]/15 dark:border-white/10">
-      <div className="space-y-1.5">
-        <div className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
-          <MapPin size={14} className="text-[#f07f97]" />
-          <span className="text-xs font-bold">{school.city}</span>
-        </div>
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#fff5f8] dark:bg-[#2d1c48] rounded-full text-gray-500 dark:text-gray-400">
-          <span className="text-[10px] font-black">EBE: {formatEbeDisplay(school.ebe)}</span>
+        <div className="shrink-0 bg-[#fff5f8] dark:bg-[#2d1c48] p-2 rounded-2xl">
+          <TrendingUp className="text-gray-400" size={18} />
         </div>
       </div>
 
-      <div className="text-right">
-        <span className="block text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">
-          Βάση 2026
-        </span>
-        <span className="text-2xl font-black text-gray-900 dark:text-white tracking-tighter tabular-nums leading-none">
-          {formatMoriaDisplay(school.points)}
-        </span>
+      {school.requirements && (
+        <div className="flex items-center gap-1.5 mb-4">
+          <Info size={12} className="text-amber-500 shrink-0" />
+          <span className="text-[10px] font-black text-amber-600 uppercase tracking-tighter italic">
+            {school.requirements}
+          </span>
+        </div>
+      )}
+
+      {onOpenCurriculum && (
+        <div className="flex items-center gap-1.5 mb-4 px-2.5 py-1.5 rounded-xl bg-[#fff5f8] dark:bg-[#f07f97]/10 border border-[#f07f97]/25 w-fit">
+          <BookOpen size={13} className="text-[#f07f97] shrink-0" />
+          <span className="text-[10px] font-black text-[#f07f97] uppercase tracking-wide">
+            Πρόγραμμα σπουδών
+          </span>
+        </div>
+      )}
+
+      <div className="flex items-end justify-between mt-8 pt-5 border-t border-[#f07f97]/15 dark:border-white/10">
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-1.5 text-gray-500 dark:text-gray-400">
+            <MapPin size={14} className="text-[#f07f97]" />
+            <span className="text-xs font-bold">{school.city}</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#fff5f8] dark:bg-[#2d1c48] rounded-full text-gray-500 dark:text-gray-400">
+            <span className="text-[10px] font-black">EBE: {formatEbeDisplay(school.ebe)}</span>
+          </div>
+        </div>
+
+        <div className="text-right">
+          <span className="block text-[9px] font-black text-gray-400 uppercase tracking-widest mb-1">
+            Βάση 2026
+          </span>
+          <span className="text-2xl font-black text-gray-900 dark:text-white tracking-tighter tabular-nums leading-none">
+            {formatMoriaDisplay(school.points)}
+          </span>
+        </div>
       </div>
-    </div>
-  </motion.div>
+    </motion.div>
   );
 };
 

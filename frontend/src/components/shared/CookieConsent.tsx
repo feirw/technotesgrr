@@ -72,9 +72,8 @@ const CookieConsent: React.FC = () => {
                   className="mt-1.5 text-sm text-gray-600 dark:text-gray-300 leading-relaxed"
                 >
                   Χρησιμοποιούμε τοπική αποθήκευση (π.χ. localStorage) για προτιμήσεις, πρόοδο
-                  μελέτης και τη λειτουργία της πλατφόρμας. Με «Αποδοχή» ενεργοποιείται και
-                  ανώνυμη στατιστική (Google Analytics). Δεν χρησιμοποιούμε διαφημιστικά
-                  cookies.{' '}
+                  μελέτης και τη λειτουργία της πλατφόρμας. Με «Αποδοχή» ενεργοποιείται και ανώνυμη
+                  στατιστική (Google Analytics). Δεν χρησιμοποιούμε διαφημιστικά cookies.{' '}
                   <Link
                     to="/privacy-policy"
                     className="font-semibold text-[#ff6b7a] dark:text-[#ffb0a4] underline underline-offset-2 hover:opacity-90"

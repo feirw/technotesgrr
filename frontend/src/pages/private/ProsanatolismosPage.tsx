@@ -219,8 +219,7 @@ const BAR_MAP: Record<CategoryKey, string> = {
 };
 
 const CATEGORY_ACCENT = 'text-[#f07f97] dark:text-[#ff97b2]';
-const CATEGORY_GRADIENT =
-  'from-[#fff5f8] to-white dark:from-[#2d1c48]/70 dark:to-[#3a2658]';
+const CATEGORY_GRADIENT = 'from-[#fff5f8] to-white dark:from-[#2d1c48]/70 dark:to-[#3a2658]';
 
 const RESULTS: Record<CategoryKey, CategoryData> = {
   INFO: {
@@ -759,8 +758,9 @@ const Prosanatolismospage: React.FC = () => {
                   )}
                 </div>
                 <p className="mt-1 text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
-                  Το % δείχνει τη σχετική προτίμησή σου ανάμεσα στις 8 κατηγορίες (η 1η κλίση = 100%).
-                  Η κατάταξη βασίζεται στο πόσο ξεχωρίζει κάθε κατηγορία από το ουδέτερο προφίλ σου.
+                  Το % δείχνει τη σχετική προτίμησή σου ανάμεσα στις 8 κατηγορίες (η 1η κλίση =
+                  100%). Η κατάταξη βασίζεται στο πόσο ξεχωρίζει κάθε κατηγορία από το ουδέτερο
+                  προφίλ σου.
                 </p>
               </div>
 
@@ -967,7 +967,9 @@ const ResultCard: React.FC<{ category: CategoryKey; displayPct: number; rank: nu
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fff5f8] dark:bg-[#2d1c48] border border-[#f07f97]/15">
           <Icon className={`w-4 h-4 ${data.color}`} />
         </div>
-        <h3 className="text-sm font-black text-gray-900 dark:text-white leading-snug">{data.title}</h3>
+        <h3 className="text-sm font-black text-gray-900 dark:text-white leading-snug">
+          {data.title}
+        </h3>
       </div>
       <div className="mb-4">
         <div className="flex justify-between text-xs mb-1.5">
@@ -983,7 +985,9 @@ const ResultCard: React.FC<{ category: CategoryKey; displayPct: number; rank: nu
           />
         </div>
       </div>
-      <p className="text-xs text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">{data.description}</p>
+      <p className="text-xs text-gray-600 dark:text-gray-300 mb-4 leading-relaxed">
+        {data.description}
+      </p>
       <div className="border-t border-[#f07f97]/15 dark:border-white/10 pt-3">
         <p className="text-[11px] font-black uppercase tracking-[0.12em] text-gray-500 dark:text-gray-400 mb-2">
           Προτεινόμενες σχολές

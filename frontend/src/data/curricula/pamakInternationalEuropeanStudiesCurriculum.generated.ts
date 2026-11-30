@@ -2,8 +2,8 @@
 import type { SchoolCurriculum } from './schoolCurricula';
 
 export const PAMAK_INTERNATIONAL_EUROPEAN_STUDIES_CURRICULUM: SchoolCurriculum = {
-  title: "Διεθνών και Ευρωπαϊκών Σπουδών",
-  subtitle: "Πανεπιστήμιο Μακεδονίας · Θεσσαλονίκη",
-  externalCoursesUrl: "https://www.uom.gr/ies/programma-spoydon",
+  title: 'Διεθνών και Ευρωπαϊκών Σπουδών',
+  subtitle: 'Πανεπιστήμιο Μακεδονίας · Θεσσαλονίκη',
+  externalCoursesUrl: 'https://www.uom.gr/ies/programma-spoydon',
   semesters: [],
 };

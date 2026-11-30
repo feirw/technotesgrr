@@ -2,8 +2,8 @@
 import type { SchoolCurriculum } from './schoolCurricula';
 
 export const ASTE_CRETE_CURRICULUM: SchoolCurriculum = {
-  title: "Διοίκηση Τουριστικών και Ξενοδοχειακών Επιχειρήσεων",
-  subtitle: "Ανώτατη Σχολή Τουριστικής Εκπαίδευσης · Αγ. Νικόλαος",
-  externalCoursesUrl: "https://astecrete.edu.gr/curriculum/",
+  title: 'Διοίκηση Τουριστικών και Ξενοδοχειακών Επιχειρήσεων',
+  subtitle: 'Ανώτατη Σχολή Τουριστικής Εκπαίδευσης · Αγ. Νικόλαος',
+  externalCoursesUrl: 'https://astecrete.edu.gr/curriculum/',
   semesters: [],
 };

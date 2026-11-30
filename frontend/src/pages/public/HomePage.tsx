@@ -120,14 +120,30 @@ const featureCategoriesData: FeatureCategory[] = [
     desc: 'Οδηγός για σχολές, μόρια και τα επόμενα βήματα μετά τις εξετάσεις.',
     items: [
       { label: 'Σχολές', path: '/sxoles', iconSrc: MENU_ICONS.schools },
-      { label: 'Βάσεις Σχολών', path: '/ypologismos-morion', iconSrc: MENU_ICONS.ypologismosMorion },
+      {
+        label: 'Βάσεις Σχολών',
+        path: '/ypologismos-morion',
+        iconSrc: MENU_ICONS.ypologismosMorion,
+      },
       { label: 'Συντελεστές', path: '/syntelestes-sxolon', iconSrc: MENU_ICONS.syntelestesSxolon },
-      { label: 'Αντιστοιχίες Σχολών', path: '/antistoixies-sxolon', iconSrc: MENU_ICONS.antistixia },
+      {
+        label: 'Αντιστοιχίες Σχολών',
+        path: '/antistoixies-sxolon',
+        iconSrc: MENU_ICONS.antistixia,
+      },
       { label: 'Μετεγγραφές', path: '/meteggrafes', iconSrc: MENU_ICONS.meteggrafes },
-      { label: 'Μελλοντικές Καριέρες & Προσανατολισμός', path: '/prosanatolismos', iconSrc: MENU_ICONS.prosanatolismos },
-      { label: 'Προσανατολισμός Πληροφορικής', path: '/prosanatolismos-pliroforikis', iconSrc: MENU_ICONS.prosanatolismosPliroforikis },
+      {
+        label: 'Μελλοντικές Καριέρες & Προσανατολισμός',
+        path: '/prosanatolismos',
+        iconSrc: MENU_ICONS.prosanatolismos,
+      },
+      {
+        label: 'Προσανατολισμός Πληροφορικής',
+        path: '/prosanatolismos-pliroforikis',
+        iconSrc: MENU_ICONS.prosanatolismosPliroforikis,
+      },
       { label: 'ΣΑΕΚ', path: '/saek', iconSrc: MENU_ICONS.saek },
-      {label : 'Πρόβα Μηχανογραφικού', path: '/mixanografiko', iconSrc: MENU_ICONS.mixanografiko},
+      { label: 'Πρόβα Μηχανογραφικού', path: '/mixanografiko', iconSrc: MENU_ICONS.mixanografiko },
     ],
   },
 ];
@@ -198,13 +214,7 @@ interface SectionProps {
   children: React.ReactNode;
 }
 
-const Section: React.FC<SectionProps> = ({
-  id,
-  title,
-  subtitle,
-  className = '',
-  children,
-}) => (
+const Section: React.FC<SectionProps> = ({ id, title, subtitle, className = '', children }) => (
   <section
     id={id}
     className={`py-20 relative overflow-hidden ${className}`}
@@ -217,11 +227,7 @@ const Section: React.FC<SectionProps> = ({
             {title}
           </h2>
 
-          {subtitle && (
-            <p className="text-lg text-[#fffdfb] max-w-2xl mx-auto">
-              {subtitle}
-            </p>
-          )}
+          {subtitle && <p className="text-lg text-[#fffdfb] max-w-2xl mx-auto">{subtitle}</p>}
         </header>
       )}
       {children}
@@ -260,7 +266,12 @@ const CategoryCard: React.FC<CategoryCardProps> = ({ title, desc, items, onNavig
             onClick={() => onNavigate(item.path)}
             className="flex flex-col items-center gap-2 rounded-2xl border border-[#f07f97]/25 dark:border-white/10 bg-coral-wash/60 dark:bg-white/5 hover:bg-[#f07f97]/15 dark:hover:bg-[#f07f97]/15 hover:border-[#f07f97] px-3 py-4 text-center transition-colors"
           >
-            <MenuIconImg src={item.iconSrc} className="w-10 h-10 sm:w-12 sm:h-12" loading="lazy" fetchPriority="low" />
+            <MenuIconImg
+              src={item.iconSrc}
+              className="w-10 h-10 sm:w-12 sm:h-12"
+              loading="lazy"
+              fetchPriority="low"
+            />
             <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-100 leading-tight">
               {item.label}
             </span>
@@ -599,19 +610,13 @@ const HomePage: React.FC = () => {
         <section className="relative w-full min-h-[80vh] sm:min-h-screen flex items-center justify-center overflow-hidden">
           <HeroBackground />
           <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center py-16 sm:py-20">
-            <h1
-              className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black mb-4 sm:mb-6 text-[#f07f97] drop-shadow-lg leading-tight tracking-tight"
-            >
+            <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black mb-4 sm:mb-6 text-[#f07f97] drop-shadow-lg leading-tight tracking-tight">
               Technotes
             </h1>
-
-            <p
-              className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-700 dark:text-gray-200 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed"
-            >
+            <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-700 dark:text-gray-200 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed">
               Η <span className="font-bold text-[#f07f97]">ιδανική πλατφόρμα</span> προετοιμασίας
               για τις πανελλήνιες,εντελώς <span className="font-bold text-[#00000]"> ΔΩΡΕΑΝ!</span>
             </p>
-
             <div className="flex items-center justify-center">
               <motion.button
                 className="relative inline-flex items-center gap-3 px-10 py-5 text-lg sm:text-xl bg-[#f07f97] hover:bg-[#e06d88] text-white font-extrabold rounded-full shadow-xl transition-colors transition-transform hover:-translate-y-1"
@@ -624,7 +629,8 @@ const HomePage: React.FC = () => {
                   aria-hidden="true"
                 />
               </motion.button>
-            </div>          </div>
+            </div>{' '}
+          </div>
         </section>
 
         {/* Take a breath relocated to navbar (MainLayout) */}
@@ -639,11 +645,7 @@ const HomePage: React.FC = () => {
         </Section>
 
         {/* Features Section */}
-        <Section
-          id="features"
-          title="Τι προσφέρουμε:"
-          
-        >
+        <Section id="features" title="Τι προσφέρουμε:">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
             {featureCategoriesData.map((category) => (
               <CategoryCard
@@ -701,7 +703,10 @@ const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex justify-center items-center gap-4 mt-10" aria-label="Πλοήγηση κριτικών">
+            <div
+              className="flex justify-center items-center gap-4 mt-10"
+              aria-label="Πλοήγηση κριτικών"
+            >
               <button
                 type="button"
                 onClick={goPrevReview}

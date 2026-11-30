@@ -2,8 +2,8 @@
 import type { SchoolCurriculum } from './schoolCurricula';
 
 export const PAMAK_ACCOUNTING_FINANCE_CURRICULUM: SchoolCurriculum = {
-  title: "Λογιστικής & Χρηματοοικονομικής",
-  subtitle: "ΠΑΜΑΚ · Θεσσαλονίκη",
-  externalCoursesUrl: "https://www.uom.gr/fin/proptyxiakes-spoydes",
+  title: 'Λογιστικής & Χρηματοοικονομικής',
+  subtitle: 'ΠΑΜΑΚ · Θεσσαλονίκη',
+  externalCoursesUrl: 'https://www.uom.gr/fin/proptyxiakes-spoydes',
   semesters: [],
 };

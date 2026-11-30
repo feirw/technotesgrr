@@ -12,7 +12,10 @@ import {
 } from 'lucide-react';
 import { MENU_ICONS, MenuIconImg } from '@/data/menuIcons';
 import { ALL_SCHOOLS, type School } from '@/data/schools';
-import { SCHOOL_COEFFICIENTS_2026, type SchoolCoefficientsEntry } from '@/data/schoolCoefficients2026';
+import {
+  SCHOOL_COEFFICIENTS_2026,
+  type SchoolCoefficientsEntry,
+} from '@/data/schoolCoefficients2026';
 import {
   LANGUAGE_SPECIAL_SUBJECT_KEYS,
   SPECIAL_EXAM_SUBJECTS,
@@ -27,7 +30,7 @@ const STORAGE_KEY = 'technotesgr_mixanografiko_v3';
 const MINEDU_URL = 'https://www.minedu.gov.gr/mixanografiko';
 
 const EMPTY_SPECIAL_GRADES: GradeInputs = Object.fromEntries(
-  SPECIAL_EXAM_SUBJECTS.map(({ key }) => [key, '']),
+  SPECIAL_EXAM_SUBJECTS.map(({ key }) => [key, ''])
 );
 
 type StoredState = {
@@ -59,8 +62,13 @@ function loadState(): StoredState {
 function schoolMatchesQuery(school: School, query: string): boolean {
   const q = normalizeSearch(query);
   if (!q) return true;
-  const haystack = normalizeSearch(`${school.name} ${school.uni} ${school.city} ${school.category}`);
-  return q.split(' ').filter(Boolean).every((token) => haystack.includes(token));
+  const haystack = normalizeSearch(
+    `${school.name} ${school.uni} ${school.city} ${school.category}`
+  );
+  return q
+    .split(' ')
+    .filter(Boolean)
+    .every((token) => haystack.includes(token));
 }
 
 type SpecialRequirement = {
@@ -81,7 +89,7 @@ function mapSpecialLabel(label: string): SpecialExamSubjectKey | 'anyLanguage' |
 
 function addSpecialRequirement(
   target: SpecialRequirement,
-  req: SpecialExamSubjectKey[] | 'anyLanguage' | null,
+  req: SpecialExamSubjectKey[] | 'anyLanguage' | null
 ) {
   if (req === null) return;
   if (req === 'anyLanguage') {
@@ -93,14 +101,18 @@ function addSpecialRequirement(
   }
 }
 
-function specialsFromCoefficients(entry: SchoolCoefficientsEntry): SpecialExamSubjectKey[] | 'anyLanguage' | null {
+function specialsFromCoefficients(
+  entry: SchoolCoefficientsEntry
+): SpecialExamSubjectKey[] | 'anyLanguage' | null {
   const specialCoefs = entry.coefficients.filter((c) => isSpecialCoefficientSubject(c.subject));
   if (specialCoefs.length === 0) return null;
   if (specialCoefs.some((c) => c.subject === 'Ειδικό Μάθημα')) return 'anyLanguage';
   return specialCoefs.map((c) => c.subject as SpecialExamSubjectKey);
 }
 
-function specialsFromRequirements(requirements: string | undefined): SpecialExamSubjectKey[] | 'anyLanguage' | null {
+function specialsFromRequirements(
+  requirements: string | undefined
+): SpecialExamSubjectKey[] | 'anyLanguage' | null {
   if (!requirements) return null;
   const n = normalizeSearch(requirements);
   if (n.includes('ακολουθει το προγραμμα')) return null;
@@ -120,7 +132,10 @@ function specialsFromEbeLabels(ebe: string): SpecialExamSubjectKey[] | 'anyLangu
   const result: SpecialRequirement = { anyLanguage: false, keys: [] };
   for (const { label } of specials) {
     const mapped = mapSpecialLabel(label);
-    addSpecialRequirement(result, mapped === 'anyLanguage' ? 'anyLanguage' : mapped ? [mapped] : null);
+    addSpecialRequirement(
+      result,
+      mapped === 'anyLanguage' ? 'anyLanguage' : mapped ? [mapped] : null
+    );
   }
   if (result.anyLanguage && result.keys.length === 0) return 'anyLanguage';
   if (result.anyLanguage) return 'anyLanguage';
@@ -129,7 +144,7 @@ function specialsFromEbeLabels(ebe: string): SpecialExamSubjectKey[] | 'anyLangu
 
 function getSpecialRequirement(
   school: School,
-  entry: SchoolCoefficientsEntry | undefined,
+  entry: SchoolCoefficientsEntry | undefined
 ): SpecialRequirement {
   const result: SpecialRequirement = { anyLanguage: false, keys: [] };
   const fromCoeff = entry ? specialsFromCoefficients(entry) : null;
@@ -141,7 +156,7 @@ function getSpecialRequirement(
 
 function enteredLanguageGrades(specialGrades: GradeInputs): number[] {
   return LANGUAGE_SPECIAL_SUBJECT_KEYS.map((k) => parseExamGrade(specialGrades[k] ?? '')).filter(
-    (g): g is number => g !== null,
+    (g): g is number => g !== null
   );
 }
 
@@ -149,7 +164,7 @@ function evaluateSchool(
   school: School,
   entry: SchoolCoefficientsEntry | undefined,
   coreMean: number | null,
-  specialGrades: GradeInputs,
+  specialGrades: GradeInputs
 ): boolean {
   const required = getSpecialRequirement(school, entry);
   const needsSpecials = required.anyLanguage || required.keys.length > 0;
@@ -180,7 +195,7 @@ function evaluateSchool(
 
 function requiredSubjectsLabel(
   school: School,
-  entry: SchoolCoefficientsEntry | undefined,
+  entry: SchoolCoefficientsEntry | undefined
 ): string | null {
   const required = getSpecialRequirement(school, entry);
   const parts: string[] = [];
@@ -238,13 +253,14 @@ const MixanografikoPage: React.FC = () => {
 
   const rankedSchools = useMemo(
     () => rankedIds.map((id) => schoolsById.get(id)).filter((s): s is School => Boolean(s)),
-    [rankedIds, schoolsById],
+    [rankedIds, schoolsById]
   );
 
   const numericMean = meanGrade.trim() ? Number(meanGrade.trim().replace(',', '.')) : null;
-  const validMean = numericMean !== null && Number.isFinite(numericMean) && numericMean >= 0 && numericMean <= 20;
+  const validMean =
+    numericMean !== null && Number.isFinite(numericMean) && numericMean >= 0 && numericMean <= 20;
   const anySpecialGradeEntered = SPECIAL_EXAM_SUBJECTS.some(
-    ({ key }) => parseExamGrade(specialGrades[key] ?? '') !== null,
+    ({ key }) => parseExamGrade(specialGrades[key] ?? '') !== null
   );
   const canSearch = validMean || anySpecialGradeEntered;
 
@@ -259,7 +275,7 @@ const MixanografikoPage: React.FC = () => {
   const appliedCoreMean = appliedValidMean ? (appliedNumericMean as number) : null;
   const appliedSpecialGrades = appliedGrades?.specialGrades ?? EMPTY_SPECIAL_GRADES;
   const appliedAnySpecial = SPECIAL_EXAM_SUBJECTS.some(
-    ({ key }) => parseExamGrade(appliedSpecialGrades[key] ?? '') !== null,
+    ({ key }) => parseExamGrade(appliedSpecialGrades[key] ?? '') !== null
   );
   const hasAppliedSearch = appliedGrades !== null && (appliedValidMean || appliedAnySpecial);
 
@@ -267,7 +283,7 @@ const MixanografikoPage: React.FC = () => {
     !appliedGrades ||
     appliedGrades.meanGrade !== meanGrade ||
     SPECIAL_EXAM_SUBJECTS.some(
-      ({ key }) => (appliedGrades.specialGrades[key] ?? '') !== (specialGrades[key] ?? ''),
+      ({ key }) => (appliedGrades.specialGrades[key] ?? '') !== (specialGrades[key] ?? '')
     );
 
   const runSearch = () => {
@@ -284,8 +300,13 @@ const MixanografikoPage: React.FC = () => {
 
   const isEligible = useCallback(
     (school: School) =>
-      evaluateSchool(school, coeffEntryBySchoolId.get(school.id), appliedCoreMean, appliedSpecialGrades),
-    [coeffEntryBySchoolId, appliedCoreMean, appliedSpecialGrades],
+      evaluateSchool(
+        school,
+        coeffEntryBySchoolId.get(school.id),
+        appliedCoreMean,
+        appliedSpecialGrades
+      ),
+    [coeffEntryBySchoolId, appliedCoreMean, appliedSpecialGrades]
   );
 
   useEffect(() => {
@@ -356,11 +377,15 @@ const MixanografikoPage: React.FC = () => {
           <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#ff97b2]/15 dark:bg-white/10 mb-3">
             <MenuIconImg src={MENU_ICONS.mixanografiko} className="w-9 h-9" />
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-[#faf5ef] tracking-tight">Μηχανογραφικό</h1>
+          <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-[#faf5ef] tracking-tight">
+            Μηχανογραφικό
+          </h1>
           <p className="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-xl mx-auto leading-relaxed">
             Πρόβα μηχανογραφικού — κατάταξε με σειρά προτίμησης τις σχολές που πληροίς την ΕΒΕ τους
           </p>
-          <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 font-semibold">💡 Η ιδέα είναι της Βαλεντίνας</p>
+          <p className="text-sm text-gray-500 dark:text-gray-400 mt-2 font-semibold">
+            💡 Η ιδέα είναι της Βαλεντίνας
+          </p>
         </div>
       </header>
 
@@ -381,21 +406,28 @@ const MixanografikoPage: React.FC = () => {
               className="w-full px-3 py-2.5 rounded-xl border border-[#f07f97]/25 dark:border-white/15 bg-white dark:bg-[#2d1c48] outline-none focus:border-[#f07f97] tabular-nums"
             />
             {!validMean && meanGrade.trim() ? (
-              <span className="text-xs text-red-600 dark:text-red-400 mt-1 block">Πρέπει να είναι 0–20.</span>
+              <span className="text-xs text-red-600 dark:text-red-400 mt-1 block">
+                Πρέπει να είναι 0–20.
+              </span>
             ) : (
               <span className="text-xs text-gray-500 dark:text-gray-400 mt-1 block">
-                Για όλες τις σχολές: αν ο μέσος όρος σου είναι κάτω από την ΕΒΕ τους, δεν εμφανίζονται.
+                Για όλες τις σχολές: αν ο μέσος όρος σου είναι κάτω από την ΕΒΕ τους, δεν
+                εμφανίζονται.
               </span>
             )}
           </label>
 
           <h3 className="text-sm font-black text-gray-900 dark:text-white mb-2">Ειδικά μαθήματα</h3>
           <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
-            Συμπλήρωσε μόνο όσα έχεις δώσει. Σχολές που απαιτούν ειδικό μάθημα χωρίς συμπληρωμένο βαθμό δεν εμφανίζονται.
+            Συμπλήρωσε μόνο όσα έχεις δώσει. Σχολές που απαιτούν ειδικό μάθημα χωρίς συμπληρωμένο
+            βαθμό δεν εμφανίζονται.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1">
             {SPECIAL_EXAM_SUBJECTS.map(({ key, label }) => (
-              <div key={key} className="flex items-center justify-between gap-3 py-1.5 border-t border-[#f07f97]/10 dark:border-white/10">
+              <div
+                key={key}
+                className="flex items-center justify-between gap-3 py-1.5 border-t border-[#f07f97]/10 dark:border-white/10"
+              >
                 <span className="text-sm text-gray-700 dark:text-gray-200">{label}</span>
                 <input
                   type="text"
@@ -452,8 +484,8 @@ const MixanografikoPage: React.FC = () => {
 
           {rankedSchools.length === 0 ? (
             <p className="text-sm text-gray-500 dark:text-gray-400 py-6 text-center">
-              Δεν έχεις δηλώσει σχολές ακόμα. Ψάξε παρακάτω και πρόσθεσέ τες με τη σειρά που τις προτιμάς — μπορείς
-              να τις σύρεις για να αλλάξεις τη σειρά.
+              Δεν έχεις δηλώσει σχολές ακόμα. Ψάξε παρακάτω και πρόσθεσέ τες με τη σειρά που τις
+              προτιμάς — μπορείς να τις σύρεις για να αλλάξεις τη σειρά.
             </p>
           ) : (
             <ul className="space-y-2">
@@ -474,7 +506,10 @@ const MixanografikoPage: React.FC = () => {
                       draggedIndex === index ? 'opacity-40' : ''
                     }`}
                   >
-                    <GripVertical className="w-4 h-4 text-gray-400 shrink-0 hidden sm:block" aria-hidden />
+                    <GripVertical
+                      className="w-4 h-4 text-gray-400 shrink-0 hidden sm:block"
+                      aria-hidden
+                    />
                     <span className="shrink-0 w-7 h-7 rounded-full bg-[#f07f97] text-white text-sm font-black flex items-center justify-center">
                       {index + 1}
                     </span>
@@ -529,19 +564,22 @@ const MixanografikoPage: React.FC = () => {
           {!hasAppliedSearch ? (
             <p className="text-sm text-gray-500 dark:text-gray-400 py-6 text-center">
               Συμπλήρωσε τον μέσο όρο σου ή/και κάποιο ειδικό μάθημα και πάτα{' '}
-              <span className="font-bold text-[#f07f97]">Αναζήτηση</span> για να δεις ποιες σχολές μπορείς να
-              δηλώσεις.
+              <span className="font-bold text-[#f07f97]">Αναζήτηση</span> για να δεις ποιες σχολές
+              μπορείς να δηλώσεις.
             </p>
           ) : (
             <>
               {gradesChangedSinceSearch ? (
                 <p className="mb-4 rounded-xl border border-[#f07f97]/30 bg-[#fff5f8] px-4 py-3 text-sm font-semibold text-[#f07f97] dark:border-[#ffc4d6]/30 dark:bg-[#2d1c48] dark:text-[#ffc4d6]">
-                  Άλλαξες βαθμούς — πάτα ξανά <span className="font-black">Αναζήτηση</span> πάνω για να ανανεωθεί η
-                  λίστα.
+                  Άλλαξες βαθμούς — πάτα ξανά <span className="font-black">Αναζήτηση</span> πάνω για
+                  να ανανεωθεί η λίστα.
                 </p>
               ) : null}
               <div className="relative mb-4">
-                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" aria-hidden />
+                <Search
+                  className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400"
+                  aria-hidden
+                />
                 <input
                   type="text"
                   value={searchQuery}
@@ -562,7 +600,8 @@ const MixanografikoPage: React.FC = () => {
               </div>
 
               <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
-                {availableSchools.length} σχολές πληρούν τις προϋποθέσεις τους με τους βαθμούς που έδωσες
+                {availableSchools.length} σχολές πληρούν τις προϋποθέσεις τους με τους βαθμούς που
+                έδωσες
               </p>
 
               <div className="max-h-[28rem] overflow-y-auto space-y-2 pr-1">
@@ -611,7 +650,8 @@ const MixanografikoPage: React.FC = () => {
           <a href="/sxoles" className="text-[#f07f97] font-semibold hover:underline">
             Σχολές
           </a>
-          . Πρόβα εξάσκησης — για την πραγματική υποβολή χρησιμοποίησε το επίσημο σύστημα του Υπουργείου Παιδείας:{' '}
+          . Πρόβα εξάσκησης — για την πραγματική υποβολή χρησιμοποίησε το επίσημο σύστημα του
+          Υπουργείου Παιδείας:{' '}
           <a
             href={MINEDU_URL}
             target="_blank"

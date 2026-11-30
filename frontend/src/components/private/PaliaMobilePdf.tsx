@@ -14,7 +14,9 @@ type Props = {
 
 type PdfProxy = {
   numPages: number;
-  getPage: (n: number) => Promise<{ getViewport: (opts: { scale: number }) => { width: number; height: number } }>;
+  getPage: (
+    n: number
+  ) => Promise<{ getViewport: (opts: { scale: number }) => { width: number; height: number } }>;
 };
 
 const INITIAL_VISIBLE_PAGES = 2;
@@ -118,10 +120,7 @@ const PaliaMobilePdf: React.FC<Props> = ({ fileUrl, onReady, onFatal, className 
 
   const placeholderHeight = Math.round(width * pageAspect);
 
-  const pdfOptions = useMemo(
-    () => ({ disableStream: false, disableAutoFetch: false }),
-    []
-  );
+  const pdfOptions = useMemo(() => ({ disableStream: false, disableAutoFetch: false }), []);
 
   return (
     <div ref={wrapRef} className={className}>

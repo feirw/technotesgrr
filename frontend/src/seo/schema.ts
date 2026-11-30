@@ -51,7 +51,7 @@ export function buildCourseSchema(pageUrl: string) {
     '@type': 'Course',
     name: 'Προετοιμασία Πανελληνίων Πληροφορικής',
     description:
-      'Δωρεάν online προετοιμασία Πληροφορικής Γ\' Λυκείου: quiz, flashcards, δομές δεδομένων, αλγόριθμοι, παλιά θέματα και ασκήσεις.',
+      "Δωρεάν online προετοιμασία Πληροφορικής Γ' Λυκείου: quiz, flashcards, δομές δεδομένων, αλγόριθμοι, παλιά θέματα και ασκήσεις.",
     provider: {
       '@type': 'EducationalOrganization',
       name: SITE_NAME,

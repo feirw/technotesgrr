@@ -43,7 +43,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     slug: 'home',
     title: 'Quiz, Flashcards, Αλγόριθμοι | Πληροφορική Πανελλήνιες',
     description:
-      'Δωρεάν προετοιμασία Πανελληνίων Πληροφορικής: quiz, flashcards, δομές δεδομένων, αλγόριθμοι, παλιά θέματα, ασκήσεις και οπτικοποιήσεις για Γ\' Λυκείου.',
+      "Δωρεάν προετοιμασία Πανελληνίων Πληροφορικής: quiz, flashcards, δομές δεδομένων, αλγόριθμοι, παλιά θέματα, ασκήσεις και οπτικοποιήσεις για Γ' Λυκείου.",
     ogImage: og('home'),
     includeCourseSchema: true,
   },
@@ -185,7 +185,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     slug: 'paliathemata',
     title: 'Παλιά Θέματα Πληροφορικής | Πανελλήνιες',
     description:
-      'Παλιά θέματα Πανελληνίων Πληροφορικής με λύσεις: θεωρία, αλγόριθμοι, δομές δεδομένων και ασκήσεις για Γ\' Λυκείου.',
+      "Παλιά θέματα Πανελληνίων Πληροφορικής με λύσεις: θεωρία, αλγόριθμοι, δομές δεδομένων και ασκήσεις για Γ' Λυκείου.",
     ogImage: og('paliathemata'),
     breadcrumbs: [
       { name: 'Αρχική', path: '/' },
@@ -293,7 +293,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     slug: 'vivlia',
     title: 'Σχολικά Βιβλία Πληροφορικής | Technotes',
     description:
-      'Σχολικά βιβλία ΑΕΠΠ και Πληροφορικής Γ\' Λυκείου σε online προβολή — βιβλίο μαθητή και συμπληρωματικό εκπαιδευτικό υλικό.',
+      "Σχολικά βιβλία ΑΕΠΠ και Πληροφορικής Γ' Λυκείου σε online προβολή — βιβλίο μαθητή και συμπληρωματικό εκπαιδευτικό υλικό.",
     ogImage: og('vivlia'),
     breadcrumbs: [
       { name: 'Αρχική', path: '/' },
@@ -352,7 +352,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     path: '/sygkrisi-mathimaton',
     slug: 'sygkrisi-mathimaton',
     title: 'Σύγκριση Μαθημάτων Σχολών | Technotes',
-    description: 'Σύγκριση εξεταζόμενων μαθημάτων και προγραμμάτων σπουδών σχολών 4ου επιστημονικού πεδίου.',
+    description:
+      'Σύγκριση εξεταζόμενων μαθημάτων και προγραμμάτων σπουδών σχολών 4ου επιστημονικού πεδίου.',
     ogImage: og('sygkrisi-mathimaton'),
     noindex: true,
   },
@@ -391,7 +392,4 @@ export const SITEMAP_PATHS = Object.values(PAGE_SEO)
   .filter((page) => !page.noindex)
   .map((page) => page.path);
 
-export const ALL_OG_PAGES = [
-  ...Object.values(PAGE_SEO),
-  NOT_FOUND_SEO,
-];
+export const ALL_OG_PAGES = [...Object.values(PAGE_SEO), NOT_FOUND_SEO];

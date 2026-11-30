@@ -77,18 +77,12 @@ const ShareResultButton: React.FC<ShareResultButtonProps> = ({
       // Πρέπει να έχουμε έτοιμο blob πριν το share — στο iOS το gesture
       // «σπάει» αν γίνει βαριά canvas εργασία μέσα στο ίδιο click.
       const blob =
-        preparedBlobRef.current ??
-        (await (prepareShareImage() ?? generateShareImageBlob(data)));
+        preparedBlobRef.current ?? (await (prepareShareImage() ?? generateShareImageBlob(data)));
       preparedBlobRef.current = blob;
 
       const filename =
         data.kind === 'quiz' ? 'technotesgr-quiz-score.jpg' : 'technotesgr-streak.jpg';
-      const outcome = await shareToInstagramStory(
-        data,
-        filename,
-        buildShareCaption(data),
-        blob
-      );
+      const outcome = await shareToInstagramStory(data, filename, buildShareCaption(data), blob);
       if (outcome === 'cancelled') {
         setStatus('idle');
         return;

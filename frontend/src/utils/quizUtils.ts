@@ -70,20 +70,27 @@ export const getQuizChapterSortIndex = (quiz: Pick<QuizData, 'number' | 'id'>): 
 };
 
 export const sortQuizzesByChapterOrder = <T extends Pick<QuizData, 'number' | 'id'>>(
-  quizzes: T[],
+  quizzes: T[]
 ): T[] => [...quizzes].sort((a, b) => getQuizChapterSortIndex(a) - getQuizChapterSortIndex(b));
 
 // Το backend απλώς φορτώνει αυτά τα ίδια JSON σε DB και τα σερβίρει· τα quiz είναι ουσιαστικά
 // στατικό περιεχόμενο, οπότε τα δένουμε στο bundle στο build time (Vite import.meta.glob) αντί
 // να χτυπάμε το backend σε κάθε φόρτωση — μηδενικό network round trip, καμία εξάρτηση από
 // cold-start του Render backend.
-const quizFileModules = import.meta.glob<Array<Omit<Question, 'chapter'>>>('../data/quizzes/*.json', {
-  eager: true,
-  import: 'default',
-});
+const quizFileModules = import.meta.glob<Array<Omit<Question, 'chapter'>>>(
+  '../data/quizzes/*.json',
+  {
+    eager: true,
+    import: 'default',
+  }
+);
 
 const extractChapterFromFilename = (path: string): string => {
-  const filename = path.split('/').pop()?.replace(/\.json$/, '') ?? path;
+  const filename =
+    path
+      .split('/')
+      .pop()
+      ?.replace(/\.json$/, '') ?? path;
   const match = /^chap(\d+)$/i.exec(filename);
   return match ? match[1] : filename;
 };

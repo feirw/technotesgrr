@@ -1,7 +1,11 @@
 import type { Career } from '.';
 
 export const ACCOUNTING_FINANCE_CAREERS: Career[] = [
-  { section: 'Λογιστική', title: 'Accountant', description: 'Τηρεί λογιστικά βιβλία και οικονομικές καταστάσεις.' },
+  {
+    section: 'Λογιστική',
+    title: 'Accountant',
+    description: 'Τηρεί λογιστικά βιβλία και οικονομικές καταστάσεις.',
+  },
   {
     section: 'Λογιστική',
     title: 'Chartered Accountant',
@@ -22,7 +26,11 @@ export const ACCOUNTING_FINANCE_CAREERS: Career[] = [
     title: 'Cost Accountant',
     description: 'Υπολογίζει και ελέγχει το κόστος παραγωγής.',
   },
-  { section: 'Λογιστική', title: 'Tax Consultant', description: 'Συμβουλεύει σε φορολογικά θέματα.' },
+  {
+    section: 'Λογιστική',
+    title: 'Tax Consultant',
+    description: 'Συμβουλεύει σε φορολογικά θέματα.',
+  },
   {
     section: 'Λογιστική',
     title: 'Tax Advisor',

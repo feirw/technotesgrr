@@ -34,7 +34,7 @@ import {
 } from '@/utils/schoolCoefficientsUtils';
 
 const EMPTY_GRADES: GradeInputs = Object.fromEntries(
-  [...CORE_EXAM_SUBJECTS, ...SPECIAL_EXAM_SUBJECTS.map(({ key }) => key)].map((key) => [key, '']),
+  [...CORE_EXAM_SUBJECTS, ...SPECIAL_EXAM_SUBJECTS.map(({ key }) => key)].map((key) => [key, ''])
 );
 
 type SchoolRow = {
@@ -68,7 +68,7 @@ function extractUniLabel(name: string): string {
 function isSecuritySchoolRow(row: SchoolRow): boolean {
   if (row.basis?.category === 'Σώματα Ασφαλείας & Στρατιωτικές') return true;
   return /\(ΑΣΤΥΝ ΣΧΟΛ\)|\(ΣΠΑ\)|\(ΣΣΑΣ\)|\(ΣΣΕ\)|\(ΣΙ\)|\(ΣΜΥΑ\)|\(ΣΜΥ\)|\(ΣΜΥΝ\)|\(ΛΣ-ΕΛΑΚΤ\)/.test(
-    row.school.name,
+    row.school.name
   );
 }
 
@@ -98,16 +98,18 @@ const DiffValue: React.FC<{ value: number | null; invert?: boolean }> = ({ value
 
 const StatCell: React.FC<{ label: string; children: React.ReactNode }> = ({ label, children }) => (
   <div className="text-center px-2 py-2">
-    <div className="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">{label}</div>
+    <div className="text-[10px] uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-1">
+      {label}
+    </div>
     <div className="text-lg sm:text-xl font-black tabular-nums">{children}</div>
   </div>
 );
 
-const SchoolResultCard: React.FC<{ row: SchoolRow; averageGrade: number | null; index: number }> = ({
-  row,
-  averageGrade,
-  index,
-}) => {
+const SchoolResultCard: React.FC<{
+  row: SchoolRow;
+  averageGrade: number | null;
+  index: number;
+}> = ({ row, averageGrade, index }) => {
   const { school, basis, result } = row;
   const moriaDiff = result && basis ? result.total - basis.points : null;
   const ebe = basis ? parseEbeGrade(basis.ebe) : null;
@@ -115,7 +117,9 @@ const SchoolResultCard: React.FC<{ row: SchoolRow; averageGrade: number | null; 
   const uniLabel = extractUniLabel(school.name);
   const city = getSchoolDisplayCity(school, basis);
   const locationLabel = [uniLabel, city].filter(Boolean).join(' · ');
-  const departmentName = school.name.replace(/\s*\([^)]+\)\s*$/, '').replace(/\s*\([^)]+\)\s*$/, '');
+  const departmentName = school.name
+    .replace(/\s*\([^)]+\)\s*$/, '')
+    .replace(/\s*\([^)]+\)\s*$/, '');
 
   return (
     <motion.article
@@ -206,7 +210,7 @@ const MoriaCalculatorPage: React.FC = () => {
   const invalidGradeLabels = useMemo(
     () =>
       GRADE_FIELDS.filter(({ key }) => gradeAboveMax(grades[key] ?? '')).map(({ label }) => label),
-    [grades],
+    [grades]
   );
   const hasInvalidGrades = invalidGradeLabels.length > 0;
 
@@ -214,16 +218,15 @@ const MoriaCalculatorPage: React.FC = () => {
     () =>
       hasInvalidGrades
         ? []
-        :
-      CORE_EXAM_SUBJECTS.map((s) => parseExamGrade(grades[s] ?? '')).filter(
-        (g): g is number => g !== null,
-      ),
-    [grades, hasInvalidGrades],
+        : CORE_EXAM_SUBJECTS.map((s) => parseExamGrade(grades[s] ?? '')).filter(
+            (g): g is number => g !== null
+          ),
+    [grades, hasInvalidGrades]
   );
 
   const averageGrade = useMemo(
     () => (hasInvalidGrades ? null : averageCoreGrade(parsedCoreGrades)),
-    [hasInvalidGrades, parsedCoreGrades],
+    [hasInvalidGrades, parsedCoreGrades]
   );
   const coreComplete = !hasInvalidGrades && coreGradesComplete(grades);
 
@@ -234,7 +237,7 @@ const MoriaCalculatorPage: React.FC = () => {
         basis: matchSchoolBasis(school),
         result: hasInvalidGrades ? null : calculateSchoolMoria(school, grades),
       })),
-    [grades, hasInvalidGrades],
+    [grades, hasInvalidGrades]
   );
 
   const filteredRows = useMemo(() => {
@@ -329,7 +332,9 @@ const MoriaCalculatorPage: React.FC = () => {
                 </tbody>
               </table>
               <div className="mt-4 pt-4 border-t border-[#f07f97]/10 dark:border-white/10">
-                <h3 className="text-sm font-black text-gray-900 dark:text-white mb-3">Ειδικά Μαθήματα</h3>
+                <h3 className="text-sm font-black text-gray-900 dark:text-white mb-3">
+                  Ειδικά Μαθήματα
+                </h3>
                 <table className="w-full text-sm">
                   <tbody>
                     {SPECIAL_EXAM_SUBJECTS.map(({ key, label }) => (
@@ -359,7 +364,9 @@ const MoriaCalculatorPage: React.FC = () => {
             </div>
 
             <div className="rounded-2xl border border-[#f07f97]/20 dark:border-white/10 bg-[#fff5f8]/70 dark:bg-[#2d1c48]/50 p-4">
-              <h2 className="font-black text-gray-900 dark:text-white mb-3">Συνοπτικά αποτελέσματα</h2>
+              <h2 className="font-black text-gray-900 dark:text-white mb-3">
+                Συνοπτικά αποτελέσματα
+              </h2>
               <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
                 Για {coreOnlyCount} σχολές χωρίς ειδικά μαθήματα
               </p>
@@ -368,7 +375,7 @@ const MoriaCalculatorPage: React.FC = () => {
                   <tr className="border-t border-[#f07f97]/10 dark:border-white/10">
                     <td className="py-2 text-gray-700 dark:text-gray-200">Μέσος όρος (Μ.Ο.)</td>
                     <td className="py-2 text-right font-black tabular-nums">
-                  {averageGrade !== null ? formatGradeDisplay(averageGrade) : '—'}
+                      {averageGrade !== null ? formatGradeDisplay(averageGrade) : '—'}
                     </td>
                   </tr>
                   <tr className="border-t border-[#f07f97]/10 dark:border-white/10">
@@ -436,7 +443,10 @@ const MoriaCalculatorPage: React.FC = () => {
             </div>
             <p className="text-xs text-gray-500 dark:text-gray-400 leading-relaxed">
               Μόρια = (Σ βαθμός × συντελεστής) × 1.000. Συντελεστές από{' '}
-              <Link to="/syntelestes-sxolon" className="text-[#f07f97] font-semibold hover:underline">
+              <Link
+                to="/syntelestes-sxolon"
+                className="text-[#f07f97] font-semibold hover:underline"
+              >
                 Συντελεστές Σχολών
               </Link>
               , βάσεις/ΕΒΕ από{' '}
@@ -458,7 +468,10 @@ const MoriaCalculatorPage: React.FC = () => {
               />
               <p className="text-sm sm:text-base font-bold text-[#e06d88] dark:text-[#ffc4d6] leading-snug">
                 Οι σχολές με ειδικά μαθήματα εμφανίζονται στο τέλος, ακολουθούμενες από τα{' '}
-                <span className="text-[#f07f97] dark:text-[#ff97b2]">Σώματα Ασφαλείας & Στρατιωτικές</span>.
+                <span className="text-[#f07f97] dark:text-[#ff97b2]">
+                  Σώματα Ασφαλείας & Στρατιωτικές
+                </span>
+                .
               </p>
             </div>
           </div>
@@ -500,7 +513,6 @@ const MoriaCalculatorPage: React.FC = () => {
             );
           })
         )}
-
       </main>
     </motion.div>
   );

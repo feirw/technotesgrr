@@ -34,8 +34,8 @@ const SaekPage: React.FC = () => {
             ΣΑΕΚ
           </h1>
           <p className="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-xl mx-auto leading-relaxed">
-            Σχολές Ανώτερης Επαγγελματικής Κατάρτισης — δωρεάν σπουδές με ειδικότητες αιχμής, σε ΣΑΕΚ
-            ΔΥΠΑ και Υπουργείου Παιδείας.
+            Σχολές Ανώτερης Επαγγελματικής Κατάρτισης — δωρεάν σπουδές με ειδικότητες αιχμής, σε
+            ΣΑΕΚ ΔΥΠΑ και Υπουργείου Παιδείας.
           </p>
         </div>
       </header>
@@ -99,7 +99,6 @@ const SaekPage: React.FC = () => {
               Σχολές ΣΑΕΚ · ΔΥΠΑ
               <ExternalLink className="w-4 h-4 shrink-0" aria-hidden />
             </a>
-            
           </div>
         </section>
       </main>

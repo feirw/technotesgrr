@@ -102,7 +102,10 @@ function wrapCenteredText(
 }
 
 export async function generateShareImageBlob(data: ShareCardData): Promise<Blob> {
-  const [, logoImg] = await Promise.all([ensureFontsReady(), loadImage(LOGO_SRC).catch(() => null)]);
+  const [, logoImg] = await Promise.all([
+    ensureFontsReady(),
+    loadImage(LOGO_SRC).catch(() => null),
+  ]);
 
   const canvas = document.createElement('canvas');
   canvas.width = WIDTH;
@@ -231,8 +234,7 @@ export async function shareOrDownloadImage(
   const filesOnly = { files: [file] };
 
   if (typeof nav.share === 'function') {
-    const canShareFiles =
-      typeof nav.canShare !== 'function' || nav.canShare(filesOnly) === true;
+    const canShareFiles = typeof nav.canShare !== 'function' || nav.canShare(filesOnly) === true;
 
     if (canShareFiles) {
       try {

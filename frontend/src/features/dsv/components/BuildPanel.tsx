@@ -194,74 +194,74 @@ export const BuildPanel: React.FC = () => {
     const data = structure.data;
     return (
       <div className="flex flex-wrap items-end gap-2">
-          <input
-            className={`${field} w-32`}
-            value={label}
-            onChange={(e) => setLabel(e.target.value)}
-            placeholder="Όνομα κόμβου"
-          />
-          <button
-            type="button"
-            className={btn}
-            onClick={() => {
-              const name = needLabel();
-              if (!name) return;
-              if (!data.rootId) {
-                const rootId = `gt_${Date.now().toString(36)}`;
-                commitChange(
-                  {
-                    kind: 'general-tree',
-                    data: {
-                      rootId,
-                      nodes: { [rootId]: { id: rootId, label: name, children: [] } },
-                    },
-                  },
-                  `Ρίζα: ${name}. Επίλεξέ την και πρόσθεσε παιδιά.`
-                );
-                setLabel('');
-                return;
-              }
-              if (!selectedNodeId) {
-                setMessage(
-                  'Πάτα πρώτα έναν κόμβο στο δέντρο για να γίνει γονέας, μετά «Προσθήκη παιδιού».',
-                  'error'
-                );
-                return;
-              }
-              const r = GT.addChild(data, selectedNodeId, name);
+        <input
+          className={`${field} w-32`}
+          value={label}
+          onChange={(e) => setLabel(e.target.value)}
+          placeholder="Όνομα κόμβου"
+        />
+        <button
+          type="button"
+          className={btn}
+          onClick={() => {
+            const name = needLabel();
+            if (!name) return;
+            if (!data.rootId) {
+              const rootId = `gt_${Date.now().toString(36)}`;
               commitChange(
-                { kind: 'general-tree', data: r.tree },
-                `Το «${name}» προστέθηκε ως παιδί του «${data.nodes[selectedNodeId]?.label}».`,
-                r.steps[r.steps.length - 1]?.explanation ?? 'Αποτυχία προσθήκης.'
+                {
+                  kind: 'general-tree',
+                  data: {
+                    rootId,
+                    nodes: { [rootId]: { id: rootId, label: name, children: [] } },
+                  },
+                },
+                `Ρίζα: ${name}. Επίλεξέ την και πρόσθεσε παιδιά.`
               );
               setLabel('');
-            }}
-          >
-            {data.rootId ? 'Προσθήκη παιδιού' : 'Ρίζα'}
-          </button>
-          <button
-            type="button"
-            className={btnGhost}
-            disabled={!selectedNodeId}
-            onClick={() => {
-              if (!selectedNodeId) {
-                setMessage('Επίλεξε κόμβο για διαγραφή.', 'error');
-                return;
-              }
-              const r = GT.deleteNode(data, selectedNodeId);
-              commitChange(
-                { kind: 'general-tree', data: r.tree },
-                'Ο κόμβος διαγράφηκε.',
-                r.steps[r.steps.length - 1]?.explanation ?? 'Αποτυχία διαγραφής.'
+              return;
+            }
+            if (!selectedNodeId) {
+              setMessage(
+                'Πάτα πρώτα έναν κόμβο στο δέντρο για να γίνει γονέας, μετά «Προσθήκη παιδιού».',
+                'error'
               );
-              useDsvStore.getState().selectNode(null);
-            }}
-          >
-            Διαγραφή
-          </button>
-          <button type="button" className={btnGhost} onClick={clearStructure}>
-            Από την αρχή
-          </button>
+              return;
+            }
+            const r = GT.addChild(data, selectedNodeId, name);
+            commitChange(
+              { kind: 'general-tree', data: r.tree },
+              `Το «${name}» προστέθηκε ως παιδί του «${data.nodes[selectedNodeId]?.label}».`,
+              r.steps[r.steps.length - 1]?.explanation ?? 'Αποτυχία προσθήκης.'
+            );
+            setLabel('');
+          }}
+        >
+          {data.rootId ? 'Προσθήκη παιδιού' : 'Ρίζα'}
+        </button>
+        <button
+          type="button"
+          className={btnGhost}
+          disabled={!selectedNodeId}
+          onClick={() => {
+            if (!selectedNodeId) {
+              setMessage('Επίλεξε κόμβο για διαγραφή.', 'error');
+              return;
+            }
+            const r = GT.deleteNode(data, selectedNodeId);
+            commitChange(
+              { kind: 'general-tree', data: r.tree },
+              'Ο κόμβος διαγράφηκε.',
+              r.steps[r.steps.length - 1]?.explanation ?? 'Αποτυχία διαγραφής.'
+            );
+            useDsvStore.getState().selectNode(null);
+          }}
+        >
+          Διαγραφή
+        </button>
+        <button type="button" className={btnGhost} onClick={clearStructure}>
+          Από την αρχή
+        </button>
       </div>
     );
   }
@@ -446,11 +446,7 @@ export const BuildPanel: React.FC = () => {
               return;
             }
             const r = GR.removeVertex(data, selectedNodeId);
-            commitChange(
-              { kind, data: r.graph },
-              'Η κορυφή διαγράφηκε.',
-              'Αποτυχία διαγραφής.'
-            );
+            commitChange({ kind, data: r.graph }, 'Η κορυφή διαγράφηκε.', 'Αποτυχία διαγραφής.');
             useDsvStore.getState().selectNode(null);
           }}
         >

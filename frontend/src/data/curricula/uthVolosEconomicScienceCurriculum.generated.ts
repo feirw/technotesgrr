@@ -11,13 +11,12 @@ const epA = 'Επιλογής κατεύθυνσης · Οικονομική Π�
 const epB = 'Επιλογής κατεύθυνσης · Τραπεζική & FinTech' as const;
 const epC = 'Επιλογής κατεύθυνσης · Οικονομική των Επιχειρήσεων' as const;
 
-const h = (lecture: number, lab = 0): CourseHours =>
-  lab ? { lecture, lab } : { lecture };
+const h = (lecture: number, lab = 0): CourseHours => (lab ? { lecture, lab } : { lecture });
 
 export const UTH_VOLOS_ECONOMIC_SCIENCE_CURRICULUM: SchoolCurriculum = {
   title: 'Οικονομικών Επιστημών',
   subtitle:
-    'Πανεπιστήμιο Θεσσαλίας · Βόλος · 3 κατευθύνσεις (Ζ\'–Η\'): Οικονομική Πολιτική & Ανάπτυξη · Τραπεζική & FinTech · Οικονομική των Επιχειρήσεων',
+    "Πανεπιστήμιο Θεσσαλίας · Βόλος · 3 κατευθύνσεις (Ζ'–Η'): Οικονομική Πολιτική & Ανάπτυξη · Τραπεζική & FinTech · Οικονομική των Επιχειρήσεων",
   semesters: [
     {
       semester: 1,
