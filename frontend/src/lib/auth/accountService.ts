@@ -219,8 +219,10 @@ export function downloadJson(data: unknown, filename: string): void {
 }
 
 /**
- * Διαγράφει οριστικά τον λογαριασμό. Με κωδικό: ξαναελέγχεται ο κωδικός. Σε λογαριασμό χωρίς
- * κωδικό η βάση ζητά σύνδεση μέσα στα τελευταία 10 λεπτά και αλλιώς απαντά `reauth_required`.
+ * Διαγράφει οριστικά τον λογαριασμό. Η βάση δέχεται τη διαγραφή μόνο από session που δημιουργήθηκε
+ * (σύνδεση, όχι ανανέωση token) μέσα στα τελευταία 10 λεπτά. Γι' αυτό, σε λογαριασμό με κωδικό,
+ * ο κωδικός επαληθεύεται με ΝΕΟ session και η κλήση γίνεται από αυτό: το παλιό ή κλεμμένο session
+ * δεν αρκεί. Σε λογαριασμό χωρίς κωδικό η βάση απαντά `reauth_required` αν η σύνδεση είναι παλιά.
  *
  * Το `onDeleted` τρέχει μόλις η βάση επιβεβαιώσει τη διαγραφή και ΠΡΙΝ την τοπική αποσύνδεση,
  * ώστε η σελίδα να προλάβει να δείξει την επιβεβαίωση πριν το guard την πάει στη σύνδεση.
@@ -231,10 +233,26 @@ export async function deleteAccount(input: {
 }): Promise<void> {
   const user = await requireUser();
   const current = toAuthUser(user);
-  if (hasPassword(current)) await verifyCurrentPassword(current.email, input.password ?? '');
 
-  const { error } = await supabase.rpc('delete_my_account');
-  if (error) throw mapDbError(error);
+  if (hasPassword(current)) {
+    if (!input.password) throw new AuthError('wrong_current_password');
+    const client = createEphemeralClient();
+    const { error: signInError } = await client.auth.signInWithPassword({
+      email: norm(current.email),
+      password: input.password,
+    });
+    if (signInError) throw mapError(signInError, { reauth: true });
+    try {
+      const { error } = await client.rpc('delete_my_account');
+      if (error) throw mapDbError(error);
+    } finally {
+      // Αν η διαγραφή απέτυχε δεν αφήνουμε το προσωρινό session ανοιχτό· αν πέτυχε, δεν υπάρχει πια.
+      await client.auth.signOut({ scope: 'local' }).catch(() => undefined);
+    }
+  } else {
+    const { error } = await supabase.rpc('delete_my_account');
+    if (error) throw mapDbError(error);
+  }
 
   // Ο λογαριασμός δεν υπάρχει πια: καθαρίζουμε και ό,τι έμεινε σε αυτό το πρόγραμμα περιήγησης.
   input.onDeleted?.();

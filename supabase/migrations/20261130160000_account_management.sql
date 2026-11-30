@@ -192,8 +192,12 @@ $$;
 
 -- Deleting the auth.users row removes everything that belongs to the account: profiles,
 -- user_progress, support_reports, identities, sessions and refresh tokens all reference it with
--- ON DELETE CASCADE. The caller must have signed in within the last 10 minutes (password or
--- provider), so an old or stolen session alone cannot delete the account.
+-- ON DELETE CASCADE.
+--
+-- Re-authentication is bound to the SESSION that makes the call, not to the user: that session must
+-- have been created (a sign-in, not a token refresh) within the last 10 minutes. An old or stolen
+-- session therefore cannot delete the account, even if the real user signs in elsewhere meanwhile.
+-- The app signs in again with the password on a fresh session and calls this function with it.
 create function public.delete_my_account()
 returns void
 language plpgsql
@@ -202,14 +206,18 @@ set search_path = ''
 as $$
 declare
   v_uid uuid := (select auth.uid());
-  v_last_sign_in timestamptz;
+  v_session_id uuid := nullif((select auth.jwt() ->> 'session_id'), '')::uuid;
+  v_session_created timestamptz;
 begin
   if v_uid is null then
     raise exception 'not_authenticated' using errcode = '28000';
   end if;
 
-  select u.last_sign_in_at into v_last_sign_in from auth.users u where u.id = v_uid;
-  if v_last_sign_in is null or v_last_sign_in < now() - interval '10 minutes' then
+  select s.created_at into v_session_created
+  from auth.sessions s
+  where s.id = v_session_id and s.user_id = v_uid;
+
+  if v_session_created is null or v_session_created < now() - interval '10 minutes' then
     raise exception 'reauth_required';
   end if;
 
