@@ -13,6 +13,7 @@
 
 import { apiFetch } from '@/utils/apiClient';
 import { getBackendUrl } from '@/utils/backendUrl';
+import { setAuthToken } from '@/utils/authToken';
 
 export type AuthErrorCode =
   | 'server_error'
@@ -57,6 +58,16 @@ export type LoginResult =
 
 type RegisterResponse = {
   user: { id: number; email: string };
+  token: string;
+};
+
+type VerifyEmailResponse = {
+  user: {
+    id: number;
+    name: string;
+    email: string;
+    email_verified: boolean;
+  };
   token: string;
 };
 
@@ -184,7 +195,7 @@ export async function checkResetToken(token: string | null): Promise<void> {
 }
 
 export async function verifyEmail(token: string): Promise<void> {
-  await apiFetch<{ message: string }>(
+  const result = await apiFetch<VerifyEmailResponse>(
     `${getBackendUrl()}/api/auth/confirm-email-link`,
     {
       method: 'POST',
@@ -193,6 +204,16 @@ export async function verifyEmail(token: string): Promise<void> {
       retries: 0,
     }
   );
+
+  const user: MockUser = {
+    id: String(result.user.id),
+    name: result.user.name,
+    email: result.user.email,
+    emailVerified: result.user.email_verified,
+  };
+
+  persist(user);
+  setAuthToken(result.token);
 }
 
 export async function verifyOtp(input: { email: string; code: string }): Promise<MockUser> {

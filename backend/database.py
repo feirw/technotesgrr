@@ -185,7 +185,12 @@ def get_user_by_id(user_id: int) -> Optional[Dict]:
     with get_db_connection() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cursor:
             cursor.execute(
-                "SELECT id, email, created_at FROM users WHERE id = %s", (user_id,)
+                """
+                SELECT id, email, name, email_verified, created_at
+                FROM users
+                WHERE id = %s
+                """,
+                (user_id,),
             )
             row = cursor.fetchone()
             return dict(row) if row else None

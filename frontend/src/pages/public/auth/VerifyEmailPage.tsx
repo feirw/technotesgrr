@@ -11,12 +11,14 @@ import { AUTH_STRINGS } from '@/data/authStrings';
 import { resendCode, toAuthError, verifyEmail } from '@/lib/auth/mockAuth';
 import { useCooldown } from '@/lib/auth/hooks';
 import { safeRedirect } from '@/lib/auth/validation';
+import { useNavigate } from 'react-router-dom';
 
 const S = AUTH_STRINGS.verifyEmail;
 
 type View = 'pending' | 'verifying' | 'verified' | 'invalid';
 
 const VerifyEmailPage: React.FC = () => {
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const token = params.get('token');
   const email = params.get('email') ?? '';
@@ -30,19 +32,32 @@ const VerifyEmailPage: React.FC = () => {
 
   useEffect(() => {
     if (!token) return;
+
     let cancelled = false;
+    let redirectTimer: number | undefined;
+
     setView('verifying');
+
     verifyEmail(token)
-      .then(() => !cancelled && setView('verified'))
+      .then(() => {
+        if (cancelled) return;
+
+        setView('verified');
+        redirectTimer = window.setTimeout(() => {
+          if (!cancelled) navigate('/', { replace: true });
+        }, 2500);
+      })
       .catch((err) => {
         if (cancelled) return;
         setLinkError(AUTH_STRINGS.errors[toAuthError(err).code]);
         setView('invalid');
       });
+
     return () => {
       cancelled = true;
+      if (redirectTimer !== undefined) window.clearTimeout(redirectTimer);
     };
-  }, [token]);
+  }, [token, navigate]);
 
   const onResend = async () => {
     setServerError(null);
@@ -77,8 +92,8 @@ const VerifyEmailPage: React.FC = () => {
       <AuthCard
         icon={BadgeCheck}
         iconTone="success"
-        title={S.verifiedTitle}
-        subtitle={S.verifiedBody}
+        title="Η επαλήθευση ήταν πετυχημένη!"
+        subtitle="Καλώς ήρθες στο Technotes! Σε μεταφέρουμε στην αρχική σελίδα…"
       >
         <ButtonLink
           to={

@@ -8,3 +8,13 @@ export function getAuthToken(): string | null {
     return null;
   }
 }
+
+export function setAuthToken(token: string, remember = true): void {
+  try {
+    localStorage.removeItem(TOKEN_KEY);
+    sessionStorage.removeItem(TOKEN_KEY);
+    (remember ? localStorage : sessionStorage).setItem(TOKEN_KEY, token);
+  } catch {
+    throw new Error('Unable to save the login session in browser storage.');
+  }
+}

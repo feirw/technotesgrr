@@ -874,10 +874,11 @@ def _try_send_verification_email(email: str, verification_link: str) -> bool:
         html_part = msg.get_payload()[-1]
         html_part.add_related(LOGO_PATH.read_bytes(), maintype="image", subtype="png", cid=f"<{logo_cid}>")
 
-    with smtplib.SMTP(smtp_host, int(smtp_port)) as server:
-        server.starttls()
-        server.login(smtp_user, smtp_pass)
-        server.send_message(msg)
+    server = smtplib.SMTP_SSL(smtp_host, int(smtp_port))
+    server.login(smtp_user, smtp_pass)
+    server.send_message(msg)
+    server.quit()
+
     return True
 
 
@@ -917,7 +918,22 @@ def confirm_email_link(data: ConfirmEmailLinkRequest):
             )
         
         mark_email_verified(verification["user_id"])
-        return {"message": "Το email σου επαληθεύτηκε επιτυχώς!"}
+
+        user = get_user_by_id(verification["user_id"])
+        if not user:
+            raise HTTPException(status_code=404, detail="Ο χρήστης δεν βρέθηκε.")
+
+        token = create_access_token(user_id=user["id"], email=user["email"])
+
+        return {
+            "user": {
+                "id": user["id"],
+                "name": user["name"],
+                "email": user["email"],
+                "email_verified": user["email_verified"],
+            },
+            "token": token,
+        }
     except HTTPException:
         raise
     except Exception:
