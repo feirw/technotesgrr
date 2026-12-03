@@ -1,7 +1,7 @@
 # Technotes production image: Vite frontend + FastAPI backend behind Nginx.
 
 # Stage 1: Build React App
-FROM node:20 AS frontend-build
+FROM node:22 AS frontend-build
 ARG FRONTEND_ENV
 ENV FRONTEND_ENV=${FRONTEND_ENV}
 WORKDIR /app
@@ -9,8 +9,7 @@ COPY frontend/ /app/
 RUN rm /app/.env
 RUN touch /app/.env
 RUN echo "${FRONTEND_ENV}" | tr ',' '\n' > /app/.env
-RUN cat /app/.env
-RUN yarn install --frozen-lockfile && yarn build
+RUN npm ci && npx vite build
 
 # Stage 2: Install Python Backend
 FROM python:3.11-slim as backend

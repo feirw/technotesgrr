@@ -4,6 +4,6 @@ import type { SchoolCurriculum } from './schoolCurricula';
 export const PAPEI_TOURISM_STUDIES_CURRICULUM: SchoolCurriculum = {
   title: "Τουριστικών Σπουδών",
   subtitle: "Πανεπιστήμιο Πειραιώς · Πειραιάς",
-  externalCoursesUrl: "http://tourism.unipi.gr/curriculum/",
+  externalCoursesUrl: "https://tourism.unipi.gr/curriculum/",
   semesters: [],
 };

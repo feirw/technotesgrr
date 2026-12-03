@@ -14,17 +14,49 @@ export function hasAnalyticsConsent(): boolean {
   return getCookieConsent()?.status === 'accepted';
 }
 
-export function grantAnalyticsConsent(): void {
+function ensureGtag(): void {
+  window.dataLayer = window.dataLayer || [];
+  if (!window.gtag) {
+    window.gtag = function gtag() {
+      // Το gtag.js διαβάζει το αντικείμενο arguments, όχι έναν κανονικό πίνακα.
+      // eslint-disable-next-line prefer-rest-params
+      window.dataLayer?.push(arguments);
+    };
+  }
+}
+
+/** Loads the Google tag only after the visitor chooses Αποδοχή. */
+export function loadGoogleAnalytics(): void {
+  if (!hasAnalyticsConsent() || typeof document === 'undefined') return;
+  ensureGtag();
+  window.gtag?.('consent', 'default', {
+    analytics_storage: 'denied',
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+  });
   window.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+  window.gtag?.('js', new Date());
+  window.gtag?.('config', GA_MEASUREMENT_ID);
+  const src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
+  if (document.querySelector(`script[src="${src}"]`)) return;
+  const script = document.createElement('script');
+  script.async = true;
+  script.src = src;
+  document.head.appendChild(script);
+}
+
+export function grantAnalyticsConsent(): void {
+  loadGoogleAnalytics();
 }
 
 export function denyAnalyticsConsent(): void {
-  window.gtag?.('consent', 'update', { analytics_storage: 'denied' });
+  if (!window.gtag) return;
+  window.gtag('consent', 'update', { analytics_storage: 'denied' });
 }
 
-/** Kept for CookieConsent — tag is already in index.html. */
 export function initGoogleAnalytics(): void {
-  grantAnalyticsConsent();
+  if (hasAnalyticsConsent()) loadGoogleAnalytics();
 }
 
 export function trackPageView(path: string): void {

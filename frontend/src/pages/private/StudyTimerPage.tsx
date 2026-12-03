@@ -63,7 +63,7 @@ const StudyTimerPage: React.FC = () => {
               className="w-9 h-9"
             />
             <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-[#faf5ef] text-center tracking-tight">
-              Study Timer
+              Χρονόμετρο μελέτης
             </h1>
           </div>
           <p className="text-center text-gray-600 dark:text-gray-300 mb-6">

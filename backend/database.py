@@ -89,35 +89,33 @@ def init_database():
                 ON flashcards (chapter, id);
                 """
             )
+            # Οι παλιοί πίνακες σύνδεσης δεν ξαναδημιουργούνται. Αν έμειναν από παλιό
+            # deploy, κλειδώνουν ώστε το Data API να μη διαβάζει hashes και tokens.
+            # Ο πίνακας user_progress με uuid, που χρησιμοποιεί η εφαρμογή, δεν πειράζεται.
             cursor.execute(
                 """
-                CREATE TABLE IF NOT EXISTS users (
-                    id SERIAL PRIMARY KEY,
-                    email TEXT UNIQUE NOT NULL,
-                    password_hash TEXT NOT NULL,
-                    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-                );
-                """
-            )
-            cursor.execute(
-                """
-                CREATE TABLE IF NOT EXISTS password_resets (
-                    token TEXT PRIMARY KEY,
-                    user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
-                    expires_at TIMESTAMPTZ NOT NULL,
-                    used_at TIMESTAMPTZ
-                );
-                """
-            )
-            cursor.execute(
-                """
-                CREATE TABLE IF NOT EXISTS user_progress (
-                    user_id INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
-                    key TEXT NOT NULL,
-                    data JSONB NOT NULL,
-                    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-                    PRIMARY KEY (user_id, key)
-                );
+                DO $$
+                BEGIN
+                  IF to_regclass('public.users') IS NOT NULL THEN
+                    EXECUTE 'ALTER TABLE public.users ENABLE ROW LEVEL SECURITY';
+                    EXECUTE 'REVOKE ALL ON TABLE public.users FROM anon, authenticated';
+                  END IF;
+                  IF to_regclass('public.password_resets') IS NOT NULL THEN
+                    EXECUTE 'ALTER TABLE public.password_resets ENABLE ROW LEVEL SECURITY';
+                    EXECUTE 'REVOKE ALL ON TABLE public.password_resets FROM anon, authenticated';
+                  END IF;
+                  IF EXISTS (
+                    SELECT 1
+                    FROM information_schema.columns
+                    WHERE table_schema = 'public'
+                      AND table_name = 'user_progress'
+                      AND column_name = 'user_id'
+                      AND data_type = 'integer'
+                  ) THEN
+                    EXECUTE 'ALTER TABLE public.user_progress ENABLE ROW LEVEL SECURITY';
+                    EXECUTE 'REVOKE ALL ON TABLE public.user_progress FROM anon, authenticated';
+                  END IF;
+                END $$;
                 """
             )
         conn.commit()

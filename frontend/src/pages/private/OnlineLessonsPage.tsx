@@ -17,11 +17,12 @@ function LockedPlayer({ lesson }: { lesson: OnlineLesson }) {
         <img
           src={COURSE_THUMB}
           alt=""
+          aria-hidden
           className="absolute inset-0 h-full w-full object-cover"
         />
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-black/55 px-2.5 py-1 text-xs font-bold text-white">
           <Lock className="h-3.5 w-3.5" aria-hidden />
-          Coming soon
+          Σύντομα
         </span>
       </div>
       <div className="bg-white px-4 py-3 dark:bg-[#3a2658]">
@@ -42,7 +43,7 @@ function LessonThumb({ selected }: { selected: boolean }) {
         selected ? 'ring-2 ring-[#f07f97]' : 'ring-1 ring-[#f07f97]/25'
       } bg-[#ffd6e3]`}
     >
-      <img src={COURSE_THUMB} alt="" className="absolute inset-0 h-full w-full object-cover" />
+      <img src={COURSE_THUMB} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover" />
       <span className="absolute bottom-1 right-1 inline-flex items-center rounded bg-black/65 p-0.5 text-white">
         <Lock className="h-3 w-3" aria-hidden />
       </span>
@@ -83,7 +84,7 @@ const OnlineLessonsPage: React.FC = () => {
             Online Μαθήματα
           </h1>
           <span className="mt-4 inline-flex items-center rounded-full bg-[#f07f97] px-6 py-2.5 text-lg font-black uppercase tracking-wide text-white sm:text-xl">
-            Coming soon
+            Σύντομα
           </span>
           <p className="mt-3 text-xs font-bold uppercase tracking-wide text-[#f07f97]">
             {ALL_ONLINE_LESSONS.length} βίντεο · {ONLINE_LESSON_CHAPTERS.length} ενότητες
@@ -97,7 +98,7 @@ const OnlineLessonsPage: React.FC = () => {
         <aside className="overflow-hidden rounded-2xl border-2 border-[#f07f97]/35 bg-white shadow-xl dark:border-white/10 dark:bg-[#3a2658] lg:sticky lg:top-24 lg:max-h-[min(78dvh,44rem)] lg:flex lg:flex-col">
           <div className="border-b border-[#f07f97]/20 px-4 py-3 dark:border-white/10">
             <p className="text-sm font-black text-gray-900 dark:text-white">Σειρά βιντεομαθημάτων</p>
-            <p className="text-xs text-gray-500 dark:text-gray-300">Coming soon</p>
+            <p className="text-xs text-gray-500 dark:text-gray-300">Σύντομα</p>
           </div>
           <div className="max-h-[min(70dvh,36rem)] overflow-y-auto overscroll-contain lg:max-h-none lg:flex-1">
             {ONLINE_LESSON_CHAPTERS.map((chapter) => {

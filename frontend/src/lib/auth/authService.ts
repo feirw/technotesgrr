@@ -468,7 +468,8 @@ export async function startPasswordRecovery(link: EmailLink): Promise<void> {
     throw linkError(link.errorCode);
   }
   if (link.code || link.tokenHash || (link.accessToken && link.refreshToken)) {
-    setRememberMe(true);
+    // Η επαναφορά μένει μόνο σε αυτό το tab, μέχρι να οριστεί ο νέος κωδικός.
+    setRememberMe(false);
     try {
       const { error } = await consumeLink(link, 'recovery');
       if (error) throw mapError(error);
@@ -487,6 +488,14 @@ export async function startPasswordRecovery(link: EmailLink): Promise<void> {
     /* storage unavailable */
   }
   if (!data.session || !ready) throw new AuthError('invalid_token');
+}
+
+export function isPasswordRecoveryPending(): boolean {
+  try {
+    return sessionStorage.getItem(RECOVERY_FLAG) === '1';
+  } catch {
+    return false;
+  }
 }
 
 export async function resetPassword(input: { password: string }): Promise<void> {
