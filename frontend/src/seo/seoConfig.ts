@@ -112,7 +112,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     breadcrumbs: [
       { name: 'Αρχική', path: '/' },
       { name: 'Προετοιμασία', path: '/proetoimasia' },
-      { name: 'Learn Glossa', path: '/learn-glossa' },
+      { name: 'Μάθε ΓΛΩΣΣΑ', path: '/learn-glossa' },
     ],
   },
   '/announcements': {
@@ -287,7 +287,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     ogImage: og('progress-tracker'),
     breadcrumbs: [
       { name: 'Αρχική', path: '/' },
-      { name: 'Progress Tracker', path: '/progress-tracker' },
+      { name: 'Παρακολούθηση ύλης', path: '/progress-tracker' },
     ],
   },
   '/online-mathimata': {
@@ -442,6 +442,42 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   ...authSeo('/verify-otp', 'verify-otp', AUTH_STRINGS.seo.otp),
   ...authSeo('/account', 'account', AUTH_STRINGS.seo.account),
 };
+
+/** Εργαλεία προετοιμασίας και σχολών: δεν μπαίνουν στο sitemap. */
+const LOGIN_ONLY_PATHS = [
+  '/gloglossa',
+  '/learn-glossa',
+  '/vivlia',
+  '/proetoimasia',
+  '/quiz',
+  '/flashcards',
+  '/leaderboard',
+  '/algorithms',
+  '/domes-dedomenon',
+  '/paliathemata',
+  '/prosanatolismos',
+  '/prosanatolismos-pliroforikis',
+  '/study-timer',
+  '/sxoles',
+  '/progress-tracker',
+  '/online-mathimata',
+  '/askiseis',
+  '/methodologies',
+  '/syntelestes-sxolon',
+  '/saek',
+  '/ypologismos-morion',
+  '/mixanografiko',
+  '/antistoixies-sxolon',
+  '/meteggrafes',
+  '/sygkrisi-mathimaton',
+];
+
+for (const path of LOGIN_ONLY_PATHS) {
+  const page = PAGE_SEO[path];
+  if (!page) continue;
+  page.noindex = true;
+  page.robots = 'noindex, nofollow';
+}
 
 export const NOT_FOUND_SEO: PageSeo = {
   path: '/404',

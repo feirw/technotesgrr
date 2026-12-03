@@ -124,7 +124,14 @@ async def lifespan(app: FastAPI):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-app = FastAPI(title="TechNotesGR API", lifespan=lifespan)
+_expose_docs = IS_DEV
+app = FastAPI(
+    title="TechNotesGR API",
+    lifespan=lifespan,
+    docs_url="/docs" if _expose_docs else None,
+    redoc_url="/redoc" if _expose_docs else None,
+    openapi_url="/openapi.json" if _expose_docs else None,
+)
 
 _extra_cors_origins = [
     origin.strip()
@@ -134,11 +141,7 @@ _extra_cors_origins = [
 
 # Regex εφεξής: αν το Render/.env έχει μόνο .gr, τα αιτήματα από technotesgr.com εξακολουθούν να επιτρέπονται.
 # re.match() από την αρχή του Origin — χρειάζεται ^ … $
-_cors_origin_regex = (
-    r"^https://([\w-]+\.)?(technotes\.gr|technotesgr\.(gr|com))$"
-    r"|^https://[\w.-]+\.netlify\.app$"
-    r"|^https://[\w.-]+\.vercel\.app$"
-)
+_cors_origin_regex = r"^https://([\w-]+\.)?(technotes\.gr|technotesgr\.(gr|com))$"
 
 app.add_middleware(
     CORSMiddleware,
@@ -365,11 +368,9 @@ def _try_send_password_reset_email(email: str, reset_link: str) -> bool:
             ]
             if not value
         ]
-        # Only way to retrieve the link when SMTP isn't configured — log it server-side
-        # rather than fail silently, in any environment.
         print(
-            f"[Auth] SMTP not configured (missing: {', '.join(missing)}) — "
-            f"reset link for {email}: {reset_link}"
+            f"[Auth] SMTP not configured (missing: {', '.join(missing)}). "
+            "Password reset email was not sent."
         )
         return False
 
@@ -478,13 +479,20 @@ def readiness_check():
 
 # ── AI Corrector ──────────────────────────────────────────────────────────────
 
+def _retired() -> None:
+    """Chat, corrector and the old FastAPI accounts are not used by the site."""
+    raise HTTPException(status_code=410, detail="Αυτό το endpoint έχει αποσυρθεί.")
+
+
 @app.get("/api/correct/knowledge")
 async def corrector_knowledge_status():
+    _retired()
     return get_knowledge_stats()
 
 
 @app.post("/api/correct")
 async def correct_student_exercise(request: Request, body: CorrectRequest):
+    _retired()
     enforce_rate_limit(request, scope="correct", max_requests=20, window_seconds=600)
     exercise = (body.exercise or "").strip()
     student_answer = (body.studentAnswer or "").strip()
@@ -530,6 +538,7 @@ async def correct_student_exercise(request: Request, body: CorrectRequest):
 
 @app.post("/api/chat")
 async def chat_with_bot(request: Request, chat_data: ChatMessage):
+    _retired()
     enforce_rate_limit(request, scope="chat", max_requests=30, window_seconds=300)
     if not chat_data.message or not chat_data.message.strip():
         raise HTTPException(status_code=422, detail="Το μήνυμα δεν μπορεί να είναι κενό.")
@@ -553,6 +562,7 @@ async def chat_with_bot(request: Request, chat_data: ChatMessage):
 
 @app.post("/api/chat/stream")
 async def chat_with_bot_stream(request: Request, chat_data: ChatMessage):
+    _retired()
     enforce_rate_limit(request, scope="chat_stream", max_requests=20, window_seconds=300)
     """SSE: data: {"delta":"..."} | {"done":true} | {"error":"..."}"""
     if not chat_data.message or not chat_data.message.strip():
@@ -616,6 +626,25 @@ async def chat_with_bot_stream(request: Request, chat_data: ChatMessage):
     )
 
 
+def _public_quiz_question(question: dict) -> dict:
+    """Quiz lists must not include which answer is correct."""
+    raw = question.get("answers")
+    if isinstance(raw, str):
+        try:
+            raw = json.loads(raw)
+        except json.JSONDecodeError:
+            return question
+    if not isinstance(raw, list):
+        return question
+    cleaned = []
+    for item in raw:
+        if isinstance(item, dict):
+            cleaned.append({key: value for key, value in item.items() if key != "correct"})
+        else:
+            cleaned.append(item)
+    return {**question, "answers": cleaned}
+
+
 # ── Quiz ──────────────────────────────────────────────────────────────────────
 
 @app.get("/api/quiz/questions")
@@ -629,7 +658,7 @@ def get_quiz_questions(
         paginated, has_more = get_quizzes_page(limit=limit, offset=offset, chapter=chapter)
         response.headers["Cache-Control"] = "public, max-age=30, stale-while-revalidate=120"
         return {
-            "questions": paginated,
+            "questions": [_public_quiz_question(row) for row in paginated],
             "total": None,
             "limit": limit,
             "offset": offset,
@@ -645,7 +674,7 @@ def get_quiz_questions_by_chapter(chapter: str, response: Response):
     try:
         questions, _ = get_quizzes_page(limit=5000, offset=0, chapter=chapter)
         response.headers["Cache-Control"] = "public, max-age=30, stale-while-revalidate=120"
-        return {"questions": questions, "chapter": chapter}
+        return {"questions": [_public_quiz_question(row) for row in questions], "chapter": chapter}
     except Exception:
         logger.exception("get_quiz_questions_by_chapter failed")
         raise HTTPException(status_code=500, detail=INTERNAL_ERROR_DETAIL)
@@ -770,6 +799,7 @@ def get_leaderboard(response: Response, month: Optional[str] = None):
 
 @app.post("/api/auth/register")
 def register(request: Request, data: RegisterRequest):
+    _retired()
     enforce_rate_limit(request, scope="auth_register", max_requests=5, window_seconds=600)
     try:
         user = create_user(email=data.email, password_hash=hash_password(data.password))
@@ -786,6 +816,7 @@ def register(request: Request, data: RegisterRequest):
 
 @app.post("/api/auth/login")
 def login(request: Request, data: LoginRequest):
+    _retired()
     enforce_rate_limit(request, scope="auth_login", max_requests=10, window_seconds=300)
     try:
         user = get_user_by_email(data.email)
@@ -802,6 +833,7 @@ def login(request: Request, data: LoginRequest):
 
 @app.post("/api/auth/logout")
 def logout():
+    _retired()
     # Stateless JWT — nothing to invalidate server-side. The frontend drops the
     # token from local/session storage; this endpoint exists for API symmetry
     # and as a place to add server-side revocation later if ever needed.
@@ -810,11 +842,13 @@ def logout():
 
 @app.get("/api/auth/me")
 def read_current_user(user: dict = Depends(get_current_user)):
+    _retired()
     return {"user": {"id": user["id"], "email": user["email"]}}
 
 
 @app.post("/api/auth/forgot-password")
 def forgot_password(request: Request, data: ForgotPasswordRequest):
+    _retired()
     enforce_rate_limit(request, scope="auth_forgot_password", max_requests=5, window_seconds=600)
     # Always return the same generic response whether or not the email exists,
     # so this endpoint can't be used to check which emails have an account.
@@ -846,6 +880,7 @@ def forgot_password(request: Request, data: ForgotPasswordRequest):
 
 @app.post("/api/auth/reset-password")
 def reset_password(request: Request, data: ResetPasswordRequest):
+    _retired()
     enforce_rate_limit(request, scope="auth_reset_password", max_requests=10, window_seconds=600)
     try:
         reset = get_valid_password_reset(data.token)
@@ -868,6 +903,7 @@ def reset_password(request: Request, data: ResetPasswordRequest):
 
 @app.get("/api/progress/{key}")
 def read_progress(key: str, user: dict = Depends(get_current_user)):
+    _retired()
     if key not in ALLOWED_PROGRESS_KEYS:
         raise HTTPException(status_code=404, detail="Άγνωστο κλειδί προόδου.")
     try:
@@ -880,6 +916,7 @@ def read_progress(key: str, user: dict = Depends(get_current_user)):
 
 @app.put("/api/progress/{key}")
 def write_progress(key: str, body: ProgressUpsertRequest, user: dict = Depends(get_current_user)):
+    _retired()
     if key not in ALLOWED_PROGRESS_KEYS:
         raise HTTPException(status_code=404, detail="Άγνωστο κλειδί προόδου.")
     if _json_size_bytes(body.data) > MAX_PROGRESS_JSON_BYTES:

@@ -214,7 +214,7 @@ const PAGE_MENU_ICON_LABELS: Record<MenuIconKey, string> = {
   vivlia: 'Βιβλία',
   prosanatolismosPliroforikis: 'Προσανατολισμός Πληροφορικής',
   onlineLessons: 'Online Μαθήματα',
-  learnGlossa: 'Learn Glossa',
+  learnGlossa: 'Μάθε ΓΛΩΣΣΑ',
   askiseis: 'Ασκήσεις',
 };
 

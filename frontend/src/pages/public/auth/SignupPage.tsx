@@ -156,11 +156,11 @@ const SignupPage: React.FC = () => {
             error={errors.terms}
           >
             {S.termsPrefix}
-            <Link to="/privacy-policy" target="_blank" className={authLinkClass}>
+            <Link to="/privacy-policy" className={authLinkClass}>
               {S.terms}
             </Link>
             {S.termsJoin}
-            <Link to="/data" target="_blank" className={authLinkClass}>
+            <Link to="/data" className={authLinkClass}>
               {S.privacy}
             </Link>
           </Checkbox>

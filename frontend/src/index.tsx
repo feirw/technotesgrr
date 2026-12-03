@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router-dom';
 import App from './App';
 import './index.css';
 import { initWebVitalsTracking } from '@/utils/webVitals';
+import { initGoogleAnalytics } from '@/utils/analytics';
 import { initTheme } from '@/utils/theme';
 import { AuthProvider } from '@/context/AuthContext';
 
@@ -27,7 +28,13 @@ createRoot(rootElement).render(
 );
 
 if (typeof window.requestIdleCallback === 'function') {
-  window.requestIdleCallback(() => initWebVitalsTracking());
+  window.requestIdleCallback(() => {
+    initWebVitalsTracking();
+    initGoogleAnalytics();
+  });
 } else {
-  window.setTimeout(() => initWebVitalsTracking(), 1200);
+  window.setTimeout(() => {
+    initWebVitalsTracking();
+    initGoogleAnalytics();
+  }, 1200);
 }

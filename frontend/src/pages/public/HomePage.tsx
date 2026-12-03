@@ -87,8 +87,8 @@ const featureCategoriesData: FeatureCategory[] = [
       { label: 'Οπτικοποίηση δομών', path: '/domes-dedomenon', iconSrc: MENU_ICONS.dataStructures },
       { label: 'Διερμηνευτής ΓΛΩΣΣΑΣ', path: '/gloglossa', iconSrc: MENU_ICONS.gloglossa },
       { label: 'Σχολικά βιβλία', path: '/vivlia', iconSrc: MENU_ICONS.vivlia },
-      { label: 'Study Timer', path: '/study-timer', iconSrc: MENU_ICONS.studyTimer },
-      { label: 'Tracker Ύλης', path: '/progress-tracker', iconSrc: MENU_ICONS.progressTracker },
+      { label: 'Χρονόμετρο μελέτης', path: '/study-timer', iconSrc: MENU_ICONS.studyTimer },
+      { label: 'Παρακολούθηση ύλης', path: '/progress-tracker', iconSrc: MENU_ICONS.progressTracker },
     ],
   },
   {

@@ -131,7 +131,7 @@ const VerifyEmailPage: React.FC = () => {
         ) : (
           // Το Supabase δεν στέλνει το email πίσω όταν ο σύνδεσμος έχει λήξει, άρα δεν υπάρχει
           // διεύθυνση για «Αποστολή ξανά»: οδηγούμε τον χρήστη σε ροή που ζητά το email.
-          <ButtonLink to="/forgot-password">{S.newResetLink}</ButtonLink>
+          <ButtonLink to="/login">{S.newResetLink}</ButtonLink>
         )}
         <AuthFooterLink linkText={AUTH_STRINGS.common.backToLogin} to="/login" />
       </AuthCard>

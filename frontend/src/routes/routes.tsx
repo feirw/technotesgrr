@@ -143,7 +143,7 @@ const routes: RouteConfig[] = [
   },
   {
     path: '/leaderboard',
-    element: <LeaderboardPage />,
+    element: protect(<LeaderboardPage />),
   },
   {
     path: '/algorithms',

@@ -76,6 +76,8 @@ export const initWebVitalsTracking = () => {
     return;
   }
 
+  const observers: PerformanceObserver[] = [];
+
   try {
     const lcpObserver = new PerformanceObserver((entryList) => {
       const entries = entryList.getEntries();
@@ -83,6 +85,7 @@ export const initWebVitalsTracking = () => {
       if (lastEntry) remember('LCP', lastEntry.startTime);
     });
     lcpObserver.observe({ type: 'largest-contentful-paint', buffered: true });
+    observers.push(lcpObserver);
   } catch {
     // Browser does not support this metric observer.
   }
@@ -100,6 +103,7 @@ export const initWebVitalsTracking = () => {
       remember('CLS', clsValue);
     });
     clsObserver.observe({ type: 'layout-shift', buffered: true });
+    observers.push(clsObserver);
   } catch {
     // Browser does not support this metric observer.
   }
@@ -118,12 +122,18 @@ export const initWebVitalsTracking = () => {
       buffered: true,
       durationThreshold: 40,
     } as EventPerformanceObserverInit);
+    observers.push(inpObserver);
   } catch {
     // Browser does not support this metric observer.
   }
 
+  const stop = () => {
+    flush();
+    observers.forEach((observer) => observer.disconnect());
+  };
+
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flush();
   });
-  window.addEventListener('pagehide', flush);
+  window.addEventListener('pagehide', stop);
 };

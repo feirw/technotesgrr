@@ -62,7 +62,7 @@ const LeaderboardPage: React.FC = () => {
     <div className="min-h-screen bg-pink-50 dark:bg-[#2d1c48] py-8">
       <div className="container mx-auto px-6 max-w-4xl">
         <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-center text-gray-900 dark:text-[#faf5ef] mb-8">
-          Leaderboard 🏆
+          Κατάταξη 🏆
         </h1>
         <div className="bg-white dark:bg-[#3a2658] rounded-xl shadow-lg p-6 sm:p-8 border border-pink-100 dark:border-white/15">
           <h2 className="text-lg sm:text-2xl font-semibold mb-6 text-center text-gray-700 dark:text-gray-200">
@@ -116,7 +116,7 @@ const LeaderboardPage: React.FC = () => {
                       </span>
                     </div>
                     <span className="text-base sm:text-lg font-black text-pink-600">
-                      {entry.total_points} pts
+                      {entry.total_points} πόντοι
                     </span>
                   </div>
                 );
