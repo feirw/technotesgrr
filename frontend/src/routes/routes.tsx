@@ -58,6 +58,7 @@ const MixanografikoPage = lazy(() => import('@/pages/private/MixanografikoPage')
 const AntistoixiesSxolonPage = lazy(() => import('@/pages/private/AntistoixiesSxolonPage'));
 const MeteggrafesPage = lazy(() => import('@/pages/private/MeteggrafesPage'));
 const OnlineLessonsPage = lazy(() => import('@/pages/private/OnlineLessonsPage'));
+const JuniorsPage = lazy(() => import('@/pages/private/JuniorsPage'));
 
 // Type Definition
 export type RouteConfig = {
@@ -221,6 +222,10 @@ const routes: RouteConfig[] = [
     path: '/online-mathimata',
     element: protect(<OnlineLessonsPage />),
   },
+  { path: '/for-juniors', element: protect(<JuniorsPage />) },
+  { path: '/for-juniors/:level', element: protect(<JuniorsPage />) },
+  { path: '/for-juniors/:level/:grade', element: protect(<JuniorsPage />) },
+  { path: '/for-juniors/:level/:grade/:chapter', element: protect(<JuniorsPage />) },
 
   { path: '/login', element: <LoginPage /> },
   { path: '/signup', element: <SignupPage /> },

@@ -111,6 +111,13 @@ const MobileMenuSectionTitle: React.FC<{ children: React.ReactNode }> = ({ child
   </p>
 );
 
+const JUNIOR_ICON = '/email/mascot.png';
+
+const JUNIOR_MENU_ITEMS: MenuLinkItem[] = [
+  { to: '/for-juniors/gymnasio', label: 'Γυμνάσιο', iconSrc: JUNIOR_ICON },
+  { to: '/for-juniors/lykeio', label: 'Λύκειο', iconSrc: JUNIOR_ICON },
+];
+
 const NavDropdown: React.FC<{ title: string; items: MenuLinkItem[]; to?: string }> = ({
   title,
   items,
@@ -118,9 +125,16 @@ const NavDropdown: React.FC<{ title: string; items: MenuLinkItem[]; to?: string 
 }) => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const sectionActive = Boolean(
+    to && (location.pathname === to || location.pathname.startsWith(`${to}/`))
+  );
 
-  const triggerClass =
-    'py-2 px-3 rounded-xl font-semibold text-sm xl:text-base text-gray-700 dark:text-gray-200 hover:text-coral-accent dark:hover:text-coral-light inline-flex items-center gap-1';
+  const triggerClass = `py-2 px-3 rounded-xl font-semibold text-sm xl:text-base inline-flex items-center gap-1 ${
+    sectionActive
+      ? 'bg-[#e06d88] text-white'
+      : 'text-gray-700 dark:text-gray-200 hover:text-coral-accent dark:hover:text-coral-light'
+  }`;
 
   const LinkItem: React.FC<MenuLinkItem> = ({ to: itemTo, label, iconSrc, onPrefetch }) => (
     <button
@@ -445,6 +459,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 <>
                   <NavDropdown title="Προετοιμασία" items={PREP_MENU_ITEMS} to="/proetoimasia" />
                   <NavDropdown title="Σχολές" items={SCHOOLS_MENU_ITEMS} />
+                  <NavDropdown title="For Juniors" items={JUNIOR_MENU_ITEMS} to="/for-juniors" />
                 </>
               )}
               <NavButton to="/community">Community</NavButton>
@@ -605,6 +620,30 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                           to={item.to}
                           iconSrc={item.iconSrc}
                           onClick={closeMenu}
+                        >
+                          {item.label}
+                        </MobileNavButton>
+                      ))}
+
+                      <MobileMenuSectionTitle>For Juniors</MobileMenuSectionTitle>
+                      <MobileNavButton
+                        to="/for-juniors"
+                        iconSrc={JUNIOR_ICON}
+                        iconLabel="For Juniors"
+                        onClick={closeMenu}
+                        isActiveOverride={location.pathname === '/for-juniors'}
+                      >
+                        Επισκόπηση
+                      </MobileNavButton>
+                      {JUNIOR_MENU_ITEMS.map((item) => (
+                        <MobileNavButton
+                          key={item.to}
+                          to={item.to}
+                          iconSrc={item.iconSrc}
+                          onClick={closeMenu}
+                          isActiveOverride={
+                            location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)
+                          }
                         >
                           {item.label}
                         </MobileNavButton>
