@@ -1,0 +1,10 @@
+Νέος κωδικός
+
+Ζήτησες νέο κωδικό. Ο σύνδεσμος ισχύει για 1 ώρα.
+
+Κωδικός: {{ .Token }}
+
+{{ .SiteURL }}/reset-password?token_hash={{ .TokenHash }}&type=recovery
+
+Αν δεν το ζήτησες εσύ, αγνόησε το μήνυμα. Ο κωδικός δεν αλλάζει αν δεν πατήσεις τον σύνδεσμο.
+technotesgr · https://www.technotes.gr

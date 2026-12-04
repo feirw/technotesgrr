@@ -152,11 +152,11 @@ export const MenuIconImg: React.FC<{
   loading = 'lazy',
   fetchPriority = 'low',
 }) => {
-  const webpSrc = menuIconWebpSrc(src);
+  const webpSrc = src.startsWith('/email/') ? null : menuIconWebpSrc(src);
 
   return (
     <picture>
-      <source type="image/webp" srcSet={webpSrc} />
+      {webpSrc ? <source type="image/webp" srcSet={webpSrc} /> : null}
       <img
         src={src}
         alt={alt ?? ''}

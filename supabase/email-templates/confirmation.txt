@@ -1,0 +1,10 @@
+Καλώς ήρθες στο technotesgr
+
+Ο λογαριασμός σου είναι σχεδόν έτοιμος. Άνοιξε τον σύνδεσμο για να επιβεβαιώσεις το email σου.
+
+Κωδικός: {{ .Token }}
+
+{{ .SiteURL }}/verify-email?token_hash={{ .TokenHash }}&type=signup
+
+Αν δεν έφτιαξες εσύ λογαριασμό, αγνόησε αυτό το μήνυμα.
+technotesgr · https://www.technotes.gr

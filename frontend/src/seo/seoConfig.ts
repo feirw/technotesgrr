@@ -1,5 +1,6 @@
 import { DEFAULT_OG_IMAGE_PATH } from '@/seo/siteMeta';
 import { AUTH_STRINGS } from '@/data/authStrings';
+import { findJuniorChapter, findJuniorGrade, findJuniorLevel } from '@/data/juniors';
 
 export type BreadcrumbItem = {
   name: string;
@@ -434,6 +435,31 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     ogImage: og('sygkrisi-mathimaton'),
     noindex: true,
   },
+  '/for-juniors': {
+    path: '/for-juniors',
+    slug: 'for-juniors',
+    title: 'For Juniors | Πληροφορική Γυμνασίου και Λυκείου',
+    description: 'Πληροφορική για γυμνάσιο και λύκειο, χωρισμένη σε τάξεις και κεφάλαια.',
+    ogImage: DEFAULT_OG_IMAGE_PATH,
+    breadcrumbs: [
+      { name: 'Αρχική', path: '/' },
+      { name: 'For Juniors', path: '/for-juniors' },
+    ],
+  },
+  '/for-juniors/gymnasio': {
+    path: '/for-juniors/gymnasio',
+    slug: 'for-juniors-gymnasio',
+    title: 'Γυμνάσιο | For Juniors | Technotes',
+    description: 'Πληροφορική Α΄, Β΄ και Γ΄ γυμνασίου.',
+    ogImage: DEFAULT_OG_IMAGE_PATH,
+  },
+  '/for-juniors/lykeio': {
+    path: '/for-juniors/lykeio',
+    slug: 'for-juniors-lykeio',
+    title: 'Λύκειο | For Juniors | Technotes',
+    description: 'Πληροφορική Α΄, Β΄ και Γ΄ λυκείου.',
+    ogImage: DEFAULT_OG_IMAGE_PATH,
+  },
   ...authSeo('/login', 'login', AUTH_STRINGS.seo.login),
   ...authSeo('/signup', 'signup', AUTH_STRINGS.seo.signup),
   ...authSeo('/forgot-password', 'forgot-password', AUTH_STRINGS.seo.forgot),
@@ -470,6 +496,9 @@ const LOGIN_ONLY_PATHS = [
   '/antistoixies-sxolon',
   '/meteggrafes',
   '/sygkrisi-mathimaton',
+  '/for-juniors',
+  '/for-juniors/gymnasio',
+  '/for-juniors/lykeio',
 ];
 
 for (const path of LOGIN_ONLY_PATHS) {
@@ -495,8 +524,37 @@ export function normalizePathname(pathname: string): string {
   return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
 }
 
+function juniorSeo(path: string): PageSeo | null {
+  const parts = path.split('/').filter(Boolean);
+  if (parts[0] !== 'for-juniors') return null;
+  const base = PAGE_SEO['/for-juniors'];
+  if (!base || parts.length <= 2) return PAGE_SEO[path] ?? base ?? null;
+  const level = findJuniorLevel(parts[1]);
+  if (!level) return { ...base, path, title: 'For Juniors | Technotes' };
+  const grade = findJuniorGrade(level, parts[2]);
+  if (!grade) return { ...base, path, title: `${level.title} | For Juniors | Technotes` };
+  const chapter = parts[3] ? findJuniorChapter(grade, parts[3]) : null;
+  const name = chapter?.title ?? grade.title;
+  return {
+    ...base,
+    path,
+    title: `${name} | For Juniors | Technotes`,
+    description: `${name}. Πληροφορική για ${level.title.toLowerCase()}.`,
+    breadcrumbs: [
+      { name: 'Αρχική', path: '/' },
+      { name: 'For Juniors', path: '/for-juniors' },
+      { name: level.title, path: `/for-juniors/${level.id}` },
+      { name: grade.title, path: `/for-juniors/${level.id}/${grade.id}` },
+      ...(chapter
+        ? [{ name: chapter.title, path: `/for-juniors/${level.id}/${grade.id}/${chapter.slug}` }]
+        : []),
+    ],
+  };
+}
+
 export function getSeoForPathname(pathname: string): PageSeo {
   const path = normalizePathname(pathname);
+  if (path.startsWith('/for-juniors')) return juniorSeo(path) ?? NOT_FOUND_SEO;
   return PAGE_SEO[path] ?? NOT_FOUND_SEO;
 }
 

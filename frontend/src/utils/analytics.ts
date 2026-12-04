@@ -67,3 +67,8 @@ export function trackPageView(path: string): void {
     page_title: document.title,
   });
 }
+
+export function trackEvent(name: string, params?: Record<string, string | number>): void {
+  if (!window.gtag || !hasAnalyticsConsent()) return;
+  window.gtag('event', name, params);
+}

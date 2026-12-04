@@ -1,0 +1,10 @@
+Αλλαγή email
+
+Ζητήθηκε αλλαγή email από {{ .Email }} σε {{ .NewEmail }}.
+
+Κωδικός: {{ .Token }}
+
+{{ .ConfirmationURL }}
+
+Αν δεν το ζήτησες εσύ, αγνόησε το μήνυμα και άλλαξε τον κωδικό σου.
+technotesgr · https://www.technotes.gr

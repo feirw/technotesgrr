@@ -1,78 +1,133 @@
 /**
- * Δημιουργεί εικόνες τύπου Instagram Story (1080x1920) για μοιρασμα score/streak,
- * και τις μοιράζεται μέσω Web Share API ή τις κατεβάζει ως fallback.
+ * Εικόνα αποτελέσματος στον browser, από το σκορ που μόλις υπολογίστηκε.
+ * Δεν υπάρχει δημόσιο attempt id, γι' αυτό δεν φτιάχνεται στον server από query params.
+ * Τα sprites ζωγραφίζονται pixel-pixel, με nearest-neighbor.
  */
+import {
+  BRICK,
+  CLOUD,
+  COIN,
+  DIGITS,
+  GROUND,
+  MASCOT,
+  PALETTE,
+  PIPE,
+  STAR,
+  type PaletteKey,
+  type Sprite,
+} from '@/pixel/sprites';
+import { absoluteUrl, resolveSiteOrigin } from '@/seo/siteMeta';
+
+export type ShareFormat = 'story' | 'square';
 
 export type ShareCardData =
   | { kind: 'quiz'; quizTitle: string; correct: number; total: number }
   | { kind: 'streak'; days: number; minutesToday: number };
 
-const WIDTH = 1080;
-const HEIGHT = 1920;
-const SITE_LABEL = 'technotes.gr';
+const SIZES: Record<ShareFormat, { width: number; height: number }> = {
+  story: { width: 1080, height: 1920 },
+  square: { width: 1080, height: 1080 },
+};
+
 const LOGO_SRC = '/images/logo-80.webp';
 
-async function ensureFontsReady(): Promise<void> {
+export function shareSiteHost(): string {
+  const origin = resolveSiteOrigin();
   try {
-    await Promise.all([
-      document.fonts.load('800 46px Manrope'),
-      document.fonts.load('900 220px Manrope'),
-      document.fonts.load('700 56px Manrope'),
-      document.fonts.load('600 44px Manrope'),
-    ]);
-    await document.fonts.ready;
+    return new URL(origin).host;
   } catch {
-    // Αν αποτύχει η φόρτωση της γραμματοσειράς, το canvas πέφτει σε system sans-serif.
+    return origin.replace(/^https?:\/\//, '');
   }
 }
 
-function loadImage(src: string): Promise<HTMLImageElement> {
-  return new Promise((resolve, reject) => {
+function rankLabel(percent: number): string {
+  if (percent >= 85) return 'Νέο επίπεδο';
+  if (percent >= 60) return 'Μπράβο';
+  return 'Συνέχισε';
+}
+
+function coinCount(percent: number): number {
+  if (percent >= 85) return 5;
+  if (percent >= 60) return 3;
+  return 1;
+}
+
+async function ensureFontsReady(): Promise<void> {
+  try {
+    if (!document.getElementById('tn-pixel-font')) {
+      const link = document.createElement('link');
+      link.id = 'tn-pixel-font';
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap';
+      document.head.appendChild(link);
+    }
+    await Promise.all([
+      document.fonts.load('24px "Press Start 2P"'),
+      document.fonts.load('800 64px Manrope'),
+      document.fonts.load('700 48px Manrope'),
+      document.fonts.load('600 36px Manrope'),
+    ]);
+    await document.fonts.ready;
+  } catch {
+    // Το Manrope είναι ήδη στο site. Αν λείπει το pixel font, μένει το Courier New.
+  }
+}
+
+function loadImage(src: string): Promise<HTMLImageElement | null> {
+  return new Promise((resolve) => {
     const img = new Image();
     img.onload = () => resolve(img);
-    img.onerror = () => reject(new Error(`Failed to load image: ${src}`));
+    img.onerror = () => resolve(null);
     img.src = src;
   });
 }
 
-function drawBackground(ctx: CanvasRenderingContext2D) {
-  const gradient = ctx.createLinearGradient(0, 0, WIDTH, HEIGHT);
-  gradient.addColorStop(0, '#2d1c48');
-  gradient.addColorStop(1, '#1a1028');
-  ctx.fillStyle = gradient;
-  ctx.fillRect(0, 0, WIDTH, HEIGHT);
-
-  const glow = (x: number, y: number, r: number, color: string) => {
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, color);
-    g.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.fill();
-  };
-  glow(140, 260, 460, 'rgba(255,151,178,0.35)');
-  glow(WIDTH - 120, HEIGHT - 340, 520, 'rgba(255,128,163,0.22)');
-}
-
-function roundRectPath(
+function drawSprite(
   ctx: CanvasRenderingContext2D,
+  sprite: Sprite,
   x: number,
   y: number,
-  w: number,
-  h: number,
-  r: number
+  scale: number
 ) {
-  ctx.beginPath();
-  ctx.moveTo(x + r, y);
-  ctx.arcTo(x + w, y, x + w, y + h, r);
-  ctx.arcTo(x + w, y + h, x, y + h, r);
-  ctx.arcTo(x, y + h, x, y, r);
-  ctx.arcTo(x, y, x + w, y, r);
-  ctx.closePath();
+  sprite.rows.forEach((row, dy) => {
+    for (let dx = 0; dx < row.length; dx += 1) {
+      const color = PALETTE[row[dx] as PaletteKey];
+      if (!color) continue;
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.round(x + dx * scale), Math.round(y + dy * scale), scale, scale);
+    }
+  });
 }
 
-/** Σπάει το κείμενο σε γραμμές ώστε να χωράει σε maxWidth, κεντραρισμένο. */
+function pixelTextWidth(text: string, scale: number): number {
+  let width = 0;
+  for (const char of text) {
+    const sprite = DIGITS[char];
+    if (!sprite) continue;
+    width += sprite.rows[0].length * scale + scale;
+  }
+  return Math.max(0, width - scale);
+}
+
+function drawPixelText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  centerX: number,
+  y: number,
+  scale: number
+): number {
+  let x = centerX - pixelTextWidth(text, scale) / 2;
+  let height = 0;
+  for (const char of text) {
+    const sprite = DIGITS[char];
+    if (!sprite) continue;
+    drawSprite(ctx, sprite, x, y, scale);
+    x += sprite.rows[0].length * scale + scale;
+    height = Math.max(height, sprite.rows.length * scale);
+  }
+  return height;
+}
+
 function wrapCenteredText(
   ctx: CanvasRenderingContext2D,
   text: string,
@@ -101,150 +156,168 @@ function wrapCenteredText(
   return y;
 }
 
-export async function generateShareImageBlob(data: ShareCardData): Promise<Blob> {
-  const [, logoImg] = await Promise.all([ensureFontsReady(), loadImage(LOGO_SRC).catch(() => null)]);
+function drawScene(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  data: ShareCardData,
+  logo: HTMLImageElement | null,
+  host: string,
+  format: ShareFormat
+) {
+  ctx.imageSmoothingEnabled = false;
+  ctx.fillStyle = '#fff5f8';
+  ctx.fillRect(0, 0, width, height);
 
+  const groundY = height - 8 * 10;
+  drawSprite(ctx, CLOUD, 70, format === 'story' ? 70 : 28, 8);
+  drawSprite(ctx, CLOUD, width - 280, format === 'story' ? 120 : 48, 7);
+  for (let x = 0; x < width; x += 16 * 8) {
+    drawSprite(ctx, x % (16 * 16) === 0 ? BRICK : GROUND, x, groundY, 8);
+  }
+  drawSprite(ctx, PIPE, width - 180, groundY - 16 * 8, 8);
+
+  const percent =
+    data.kind === 'quiz'
+      ? data.total > 0
+        ? Math.round((data.correct / data.total) * 100)
+        : 0
+      : Math.min(100, data.days * 10);
+  const scoreText = data.kind === 'quiz' ? `${data.correct}/${data.total}` : `${data.days}`;
+  const safeTop = format === 'story' ? 280 : 88;
+  const safeBottom = format === 'story' ? height - 360 : height - 88;
+  let y = safeTop;
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#2d1c48';
+  if (logo) {
+    ctx.imageSmoothingEnabled = true;
+    const logoSize = format === 'story' ? 88 : 64;
+    ctx.drawImage(logo, width / 2 - logoSize / 2, y, logoSize, logoSize);
+    ctx.imageSmoothingEnabled = false;
+    y += logoSize + 28;
+  }
+
+  ctx.font = '800 42px Manrope, sans-serif';
+  ctx.fillText('technotesgr', width / 2, y + 36);
+  y += 64;
+
+  const mascotScale = format === 'story' ? 8 : 6;
+  drawSprite(ctx, MASCOT, width / 2 - (16 * mascotScale) / 2, y, mascotScale);
+  y += 16 * mascotScale + 28;
+
+  ctx.font = format === 'story' ? '800 54px Manrope, sans-serif' : '800 42px Manrope, sans-serif';
+  ctx.fillStyle = '#e06d88';
+  ctx.fillText(data.kind === 'quiz' ? rankLabel(percent) : 'Σερί μελέτης', width / 2, y + 48);
+  y += 72;
+
+  const scoreScale = format === 'story' ? 12 : 9;
+  y += drawPixelText(ctx, scoreText, width / 2, y, scoreScale) + 24;
+  if (data.kind === 'quiz') {
+    y += drawPixelText(ctx, `${percent}%`, width / 2, y, format === 'story' ? 8 : 6) + 36;
+  } else {
+    ctx.font = '700 36px Manrope, sans-serif';
+    ctx.fillStyle = '#2d1c48';
+    ctx.fillText(
+      data.days === 1 ? 'μέρα διαβάσματος' : 'μέρες διαβάσματος',
+      width / 2,
+      y + 36
+    );
+    y += 72;
+  }
+
+  ctx.font = format === 'story' ? '700 40px Manrope, sans-serif' : '700 32px Manrope, sans-serif';
+  ctx.fillStyle = '#2d1c48';
+  const title =
+    data.kind === 'quiz'
+      ? data.quizTitle
+      : `${data.minutesToday} λεπτά σήμερα`;
+  y = wrapCenteredText(ctx, title, width / 2, y + 40, width - 160, format === 'story' ? 52 : 42);
+
+  const coins = data.kind === 'quiz' ? coinCount(percent) : Math.min(5, Math.max(1, data.days));
+  const coinScale = 8;
+  const coinWidth = 8 * coinScale;
+  const gap = 12;
+  const rowWidth = coins * coinWidth + (coins - 1) * gap;
+  let coinX = width / 2 - rowWidth / 2;
+  const coinY = Math.min(y + 16, safeBottom - 180);
+  for (let i = 0; i < coins; i += 1) {
+    drawSprite(ctx, percent >= 85 && data.kind === 'quiz' ? STAR : COIN, coinX, coinY, coinScale);
+    coinX += coinWidth + gap;
+  }
+
+  const pillW = Math.min(760, width - 120);
+  const pillH = 96;
+  const pillX = width / 2 - pillW / 2;
+  const pillY = safeBottom - pillH;
+  ctx.fillStyle = '#e06d88';
+  ctx.fillRect(pillX, pillY, pillW, pillH);
+  ctx.fillStyle = '#2d1c48';
+  ctx.fillRect(pillX + pillW, pillY + 8, 8, pillH);
+  ctx.fillRect(pillX + 8, pillY + pillH, pillW, 8);
+  ctx.font = '24px "Press Start 2P", Courier New, monospace';
+  ctx.fillStyle = '#ffffff';
+  const hostText = ctx.measureText(host).width > pillW - 48 ? host.replace(/^www\./, '') : host;
+  ctx.fillText(hostText, width / 2, pillY + 58);
+}
+
+export async function generateShareImageBlob(
+  data: ShareCardData,
+  format: ShareFormat
+): Promise<Blob> {
+  const [{ width, height }, logo] = await Promise.all([
+    Promise.resolve(SIZES[format]),
+    ensureFontsReady().then(() => loadImage(LOGO_SRC)),
+  ]);
   const canvas = document.createElement('canvas');
-  canvas.width = WIDTH;
-  canvas.height = HEIGHT;
+  canvas.width = width;
+  canvas.height = height;
   const ctx = canvas.getContext('2d', { alpha: false });
   if (!ctx) throw new Error('Canvas 2D context is not available');
-
-  drawBackground(ctx);
-  ctx.textAlign = 'center';
-
-  // Brand lockup: λογότυπο + wordmark
-  const wordmark = 'technotesgr';
-  ctx.font = '800 48px Manrope, sans-serif';
-  const wordmarkWidth = ctx.measureText(wordmark).width;
-  const logoSize = 76;
-  const logoGap = logoImg ? 20 : 0;
-  const lockupWidth = (logoImg ? logoSize : 0) + logoGap + wordmarkWidth;
-  const lockupStartX = WIDTH / 2 - lockupWidth / 2;
-  const lockupY = 130;
-
-  if (logoImg) {
-    const logoHeight = logoSize * (logoImg.height / logoImg.width);
-    ctx.drawImage(logoImg, lockupStartX, lockupY - logoHeight / 2, logoSize, logoHeight);
-  }
-  ctx.textAlign = 'left';
-  ctx.fillStyle = '#ffffff';
-  ctx.fillText(wordmark, lockupStartX + (logoImg ? logoSize + logoGap : 0), lockupY + 17);
-  ctx.textAlign = 'center';
-
-  // Big emoji
-  ctx.font = '160px sans-serif';
-  ctx.fillText('🔥', WIDTH / 2, 430);
-
-  ctx.fillStyle = '#ffffff';
-  if (data.kind === 'quiz') {
-    const pct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
-
-    ctx.font = '900 220px Manrope, sans-serif';
-    ctx.fillText(`${data.correct}/${data.total}`, WIDTH / 2, 730);
-
-    ctx.font = '700 56px Manrope, sans-serif';
-    ctx.fillStyle = '#ffc4d6';
-    ctx.fillText(`${pct}% σωστές απαντήσεις`, WIDTH / 2, 820);
-
-    ctx.font = '600 44px Manrope, sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    wrapCenteredText(ctx, `στο quiz «${data.quizTitle}»`, WIDTH / 2, 910, WIDTH - 180, 58);
-  } else {
-    ctx.font = '900 220px Manrope, sans-serif';
-    ctx.fillText(`${data.days}`, WIDTH / 2, 730);
-
-    ctx.font = '700 56px Manrope, sans-serif';
-    ctx.fillStyle = '#ffc4d6';
-    ctx.fillText(
-      data.days === 1 ? 'μέρα σερί διαβάσματος' : 'μέρες σερί διαβάσματος',
-      WIDTH / 2,
-      820
-    );
-
-    ctx.font = '600 44px Manrope, sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.88)';
-    ctx.fillText(`${data.minutesToday} λεπτά μελέτης σήμερα`, WIDTH / 2, 910);
-  }
-
-  // Bottom CTA pill
-  const pillW = 620;
-  const pillH = 110;
-  const pillX = WIDTH / 2 - pillW / 2;
-  const pillY = HEIGHT - 260;
-  roundRectPath(ctx, pillX, pillY, pillW, pillH, pillH / 2);
-  ctx.fillStyle = '#ffffff';
-  ctx.fill();
-  ctx.font = '800 44px Manrope, sans-serif';
-  ctx.fillStyle = '#2d1c48';
-  ctx.fillText(SITE_LABEL, WIDTH / 2, pillY + pillH / 2 + 16);
-
-  ctx.font = '500 34px Manrope, sans-serif';
-  ctx.fillStyle = 'rgba(255,255,255,0.7)';
-  ctx.fillText('Διάβασμα για τις Πανελλήνιες Πληροφορικής', WIDTH / 2, HEIGHT - 110);
-
-  // JPEG: μικρότερο αρχείο + καλύτερη συμβατότητα με Instagram / iOS share sheet.
+  drawScene(ctx, width, height, data, logo, shareSiteHost(), format);
   return new Promise((resolve, reject) => {
     canvas.toBlob(
       (blob) => {
         if (blob) resolve(blob);
         else reject(new Error('Η δημιουργία της εικόνας απέτυχε'));
       },
-      'image/jpeg',
-      0.92
+      'image/png'
     );
   });
 }
 
-export function buildShareCaption(data: ShareCardData): string {
-  const url = `https://${SITE_LABEL}`;
-  if (data.kind === 'quiz') {
-    const pct = data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
-    return `Πέτυχα ${data.correct}/${data.total} (${pct}%) στο quiz «${data.quizTitle}» στο technotesgr 🔥 ${url}`;
-  }
-  const label = data.days === 1 ? 'μέρα' : 'μέρες';
-  return `${data.days} ${label} σερί διαβάσματος στο technotesgr 🔥 ${url}`;
+export function shareLinkFor(data: ShareCardData): string {
+  return absoluteUrl(data.kind === 'quiz' ? '/quiz' : '/study-timer');
 }
 
-export type ShareOutcome = 'shared' | 'downloaded' | 'cancelled';
+export type ShareFileOutcome = 'shared' | 'cancelled' | 'unsupported';
 
-/**
- * Μοιράζεται την εικόνα μέσω Web Share API (ανοίγει native share sheet, π.χ. Instagram Stories)
- * αν υποστηρίζεται, αλλιώς την κατεβάζει ώστε ο χρήστης να την ανεβάσει χειροκίνητα.
- *
- * Σημαντικό για iOS: το `navigator.share({ files, text })` κάνει πολλές εφαρμογές
- * (Instagram, WhatsApp, …) να αγνοήσουν το αρχείο και να μοιραστούν μόνο κείμενο.
- * Μοιραζόμαστε ΜΟΝΟ `{ files }` — το caption μένει για fallback / download.
- */
-export async function shareOrDownloadImage(
-  blob: Blob,
-  filename: string,
-  _caption: string
-): Promise<ShareOutcome> {
-  const mime = blob.type || 'image/jpeg';
-  const file = new File([blob], filename, { type: mime });
-  const nav = navigator as Navigator & {
-    canShare?: (data?: ShareData) => boolean;
-    share?: (data: ShareData) => Promise<void>;
-  };
-
-  const filesOnly = { files: [file] };
-
-  if (typeof nav.share === 'function') {
-    const canShareFiles =
-      typeof nav.canShare !== 'function' || nav.canShare(filesOnly) === true;
-
-    if (canShareFiles) {
-      try {
-        await nav.share(filesOnly);
-        return 'shared';
-      } catch (err) {
-        if ((err as { name?: string })?.name === 'AbortError') return 'cancelled';
-        // Πέφτουμε σε download για οποιοδήποτε άλλο σφάλμα.
-      }
-    }
+export function canShareFile(file: File): boolean {
+  const nav = navigator as Navigator & { canShare?: (data?: ShareData) => boolean };
+  if (typeof navigator.share !== 'function') return false;
+  if (typeof nav.canShare !== 'function') return true;
+  try {
+    return nav.canShare({ files: [file] });
+  } catch {
+    return false;
   }
+}
 
+/** Το share καλείται σύγχρονα μέσα στο click, χωρίς προηγούμενο await. */
+export function shareFile(file: File): Promise<ShareFileOutcome> {
+  if (!canShareFile(file) || typeof navigator.share !== 'function') {
+    return Promise.resolve('unsupported');
+  }
+  return navigator.share({ files: [file] }).then(
+    () => 'shared' as const,
+    (err: unknown) => {
+      if ((err as { name?: string })?.name === 'AbortError') return 'cancelled';
+      return 'unsupported';
+    }
+  );
+}
+
+export function downloadBlob(blob: Blob, filename: string): void {
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
@@ -252,21 +325,15 @@ export async function shareOrDownloadImage(
   document.body.appendChild(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-  return 'downloaded';
+  window.setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
-/**
- * Μοιράζεται την εικόνα για Instagram Story μέσω του native share sheet (Web Share API).
- * Ο χρήστης επιλέγει Instagram από το sheet και μέσα στο Instagram διαλέγει «Story».
- * (Τα deep-links `instagram-stories://share` δεν δουλεύουν από web.)
- */
-export async function shareToInstagramStory(
-  data: ShareCardData,
-  filename: string,
-  caption: string,
-  preparedBlob?: Blob | null
-): Promise<ShareOutcome> {
-  const blob = preparedBlob ?? (await generateShareImageBlob(data));
-  return shareOrDownloadImage(blob, filename, caption);
+export async function copyImageBlob(blob: Blob): Promise<boolean> {
+  if (!navigator.clipboard || typeof ClipboardItem === 'undefined') return false;
+  try {
+    await navigator.clipboard.write([new ClipboardItem({ [blob.type || 'image/png']: blob })]);
+    return true;
+  } catch {
+    return false;
+  }
 }

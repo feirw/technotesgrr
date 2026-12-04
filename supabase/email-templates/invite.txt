@@ -1,0 +1,10 @@
+Έχεις πρόσκληση
+
+Άνοιξε τον σύνδεσμο για να ολοκληρώσεις την πρόσκληση.
+
+Κωδικός: {{ .Token }}
+
+{{ .SiteURL }}/verify-email?token_hash={{ .TokenHash }}&type=invite
+
+Αν δεν περίμενες πρόσκληση, αγνόησε αυτό το μήνυμα.
+technotesgr · https://www.technotes.gr

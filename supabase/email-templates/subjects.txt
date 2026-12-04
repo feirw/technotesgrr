@@ -1,0 +1,6 @@
+confirmation: Επιβεβαίωσε το email σου στο technotesgr
+recovery: Επαναφορά κωδικού στο technotesgr
+email-change: Επιβεβαίωση αλλαγής email στο technotesgr
+magic-link: Σύνδεσμος εισόδου στο technotesgr
+invite: Πρόσκληση στον λογαριασμό σου στο technotesgr
+reauthentication: Κωδικός επιβεβαίωσης technotesgr
