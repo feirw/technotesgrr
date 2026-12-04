@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import PixelSprite from '@/components/shared/PixelSprite';
+import { Download, ExternalLink } from 'lucide-react';
 import {
   findJuniorChapter,
   findJuniorGrade,
@@ -10,24 +10,26 @@ import {
   type JuniorGrade,
   type JuniorLevel,
 } from '@/data/juniors';
-import { MASCOT } from '@/pixel/sprites';
 
 const shell =
   'min-h-screen bg-[#ff97b2] px-4 py-10 text-gray-900 dark:bg-[#2d1c48] dark:text-gray-100 sm:px-6 sm:py-14';
 const card =
-  'border-4 border-[#2d1c48] bg-white p-5 shadow-[6px_6px_0_#2d1c48] dark:bg-[#3a2658] dark:text-white';
+  'block rounded-2xl border-2 border-[#f07f97]/30 bg-white/90 px-4 py-5 shadow-md transition-colors hover:border-[#f07f97] hover:bg-[#fff5f8] dark:border-white/15 dark:bg-[#3a2658]/90 dark:hover:bg-white/10';
+const softButton =
+  'inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-[#f07f97]/30 bg-white px-4 py-2 font-semibold text-[#c2185b] hover:border-[#f07f97] dark:border-white/15 dark:bg-[#3a2658] dark:text-[#ffc4d6]';
 
 const Soon: React.FC<{ title: string; body: string }> = ({ title, body }) => (
-  <div className={`${card} mx-auto max-w-lg text-center`}>
-    <PixelSprite sprite={MASCOT} scale={6} label="Η Νότα, η μασκότ του technotesgr" className="mx-auto" />
-    <h2 className="mt-4 text-2xl font-black">{title}</h2>
+  <div className="mx-auto max-w-lg rounded-2xl border-2 border-[#f07f97]/30 bg-white/90 px-6 py-8 text-center shadow-md dark:border-white/15 dark:bg-[#3a2658]/90">
+    <h2 className="text-2xl font-black">{title}</h2>
     <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{body}</p>
-    <p className="mt-4 inline-block bg-[#e06d88] px-4 py-2 text-sm font-black text-white">Σύντομα κοντά σας</p>
+    <p className="mt-4 inline-flex rounded-full bg-[#f07f97] px-4 py-2 text-sm font-bold text-white">
+      Σύντομα κοντά σας
+    </p>
   </div>
 );
 
 const Crumb: React.FC<{ items: Array<{ to: string; label: string }> }> = ({ items }) => (
-  <nav aria-label="Διαδρομή" className="mb-6 text-sm font-bold text-[#2d1c48] dark:text-[#fff5f8]">
+  <nav aria-label="Διαδρομή" className="mb-6 text-sm font-bold text-gray-800 dark:text-[#fff5f8]">
     <ol className="flex flex-wrap gap-2">
       {items.map((item, index) => (
         <li key={item.to} className="flex gap-2">
@@ -41,17 +43,54 @@ const Crumb: React.FC<{ items: Array<{ to: string; label: string }> }> = ({ item
   </nav>
 );
 
+const NotesPdf: React.FC<{ title: string; path: string }> = ({ title, path }) => {
+  const fileUrl = useMemo(() => new URL(path, window.location.origin).href, [path]);
+  const [failed, setFailed] = useState(false);
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-end gap-2">
+        <a href={fileUrl} target="_blank" rel="noopener noreferrer" className={softButton}>
+          Άνοιγμα σε νέα καρτέλα
+          <ExternalLink className="h-4 w-4" aria-hidden />
+        </a>
+        <a href={fileUrl} download className={softButton}>
+          Λήψη
+          <Download className="h-4 w-4" aria-hidden />
+        </a>
+      </div>
+      <div className="relative h-[min(82vh,880px)] overflow-hidden rounded-2xl border-2 border-[#f07f97]/25 bg-white shadow-xl dark:border-white/15 dark:bg-[#3a2658]">
+        {failed ? (
+          <div className="flex h-full flex-col items-center justify-center gap-3 px-4 text-center">
+            <p className="text-sm font-semibold text-gray-600 dark:text-gray-300">
+              Δεν ήταν δυνατή η προβολή του PDF. Άνοιξέ το σε νέα καρτέλα ή κατέβασέ το.
+            </p>
+          </div>
+        ) : (
+          <iframe
+            title={title}
+            src={`${fileUrl}#view=FitH&toolbar=1`}
+            className="block h-full w-full border-0 bg-white"
+            onError={() => setFailed(true)}
+          />
+        )}
+      </div>
+    </div>
+  );
+};
+
 const Landing: React.FC = () => (
   <div className={shell}>
     <div className="mx-auto max-w-4xl">
       <header className="mb-8 text-center">
-        <PixelSprite sprite={MASCOT} scale={5} label="Η Νότα" className="mx-auto" />
-        <h1 className="mt-4 text-3xl font-black sm:text-4xl">For Juniors</h1>
-        <p className="mt-2 text-sm sm:text-base">Πληροφορική για γυμνάσιο και λύκειο.</p>
+        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">For Juniors</h1>
+        <p className="mt-2 text-sm text-gray-700 dark:text-gray-300 sm:text-base">
+          Πληροφορική για γυμνάσιο και λύκειο.
+        </p>
       </header>
       <div className="grid gap-4 sm:grid-cols-2">
         {JUNIOR_LEVELS.map((level) => (
-          <Link key={level.id} to={`/for-juniors/${level.id}`} className={`${card} block hover:bg-[#fff5f8] dark:hover:bg-white/10`}>
+          <Link key={level.id} to={`/for-juniors/${level.id}`} className={card}>
             <h2 className="text-2xl font-black">{level.title}</h2>
             <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{level.description}</p>
           </Link>
@@ -70,17 +109,21 @@ const LevelView: React.FC<{ level: JuniorLevel }> = ({ level }) => (
           { to: `/for-juniors/${level.id}`, label: level.title },
         ]}
       />
-      <h1 className="mb-6 text-3xl font-black">{level.title}</h1>
+      <h1 className="mb-6 text-3xl font-black tracking-tight">{level.title}</h1>
       <div className="grid gap-4 sm:grid-cols-3">
         {level.grades.map((grade) => (
           <Link
             key={grade.id}
             to={`/for-juniors/${level.id}/${grade.id}`}
-            className={`${card} block text-center hover:bg-[#fff5f8] dark:hover:bg-white/10`}
+            className={`${card} text-center`}
           >
             <h2 className="text-xl font-black">{grade.title}</h2>
             <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
-              {grade.chapters.length === 0 ? 'Σύντομα κοντά σας' : `${grade.chapters.length} κεφάλαια`}
+              {grade.notesPdf
+                ? 'Σημειώσεις'
+                : grade.chapters.length === 0
+                  ? 'Σύντομα κοντά σας'
+                  : `${grade.chapters.length} κεφάλαια`}
             </p>
           </Link>
         ))}
@@ -91,7 +134,7 @@ const LevelView: React.FC<{ level: JuniorLevel }> = ({ level }) => (
 
 const GradeView: React.FC<{ level: JuniorLevel; grade: JuniorGrade }> = ({ level, grade }) => (
   <div className={shell}>
-    <div className="mx-auto max-w-3xl">
+    <div className="mx-auto max-w-5xl">
       <Crumb
         items={[
           { to: '/for-juniors', label: 'For Juniors' },
@@ -99,23 +142,22 @@ const GradeView: React.FC<{ level: JuniorLevel; grade: JuniorGrade }> = ({ level
           { to: `/for-juniors/${level.id}/${grade.id}`, label: grade.title },
         ]}
       />
-      <h1 className="mb-6 text-3xl font-black">{grade.title}</h1>
-      {grade.chapters.length === 0 ? (
-        <Soon title={grade.title} body="Τα κεφάλαια αυτής της τάξης δεν έχουν μπει ακόμα." />
-      ) : (
-        <ul className="grid gap-3">
+      <h1 className="mb-6 text-3xl font-black tracking-tight">{grade.title}</h1>
+      {grade.notesPdf ? <NotesPdf title={`Σημειώσεις ${grade.title}`} path={grade.notesPdf} /> : null}
+      {grade.chapters.length > 0 ? (
+        <ul className={`grid gap-3 ${grade.notesPdf ? 'mt-6' : ''}`}>
           {grade.chapters.map((chapter) => (
             <li key={chapter.slug}>
-              <Link
-                to={`/for-juniors/${level.id}/${grade.id}/${chapter.slug}`}
-                className={`${card} block hover:bg-[#fff5f8] dark:hover:bg-white/10`}
-              >
+              <Link to={`/for-juniors/${level.id}/${grade.id}/${chapter.slug}`} className={card}>
                 <span className="font-black">{chapter.title}</span>
               </Link>
             </li>
           ))}
         </ul>
-      )}
+      ) : null}
+      {!grade.notesPdf && grade.chapters.length === 0 ? (
+        <Soon title={grade.title} body="Τα κεφάλαια αυτής της τάξης δεν έχουν μπει ακόμα." />
+      ) : null}
     </div>
   </div>
 );
@@ -135,11 +177,11 @@ const ChapterView: React.FC<{ level: JuniorLevel; grade: JuniorGrade; chapter: J
           { to: `/for-juniors/${level.id}/${grade.id}/${chapter.slug}`, label: chapter.title },
         ]}
       />
-      <h1 className="mb-6 text-3xl font-black">{chapter.title}</h1>
+      <h1 className="mb-6 text-3xl font-black tracking-tight">{chapter.title}</h1>
       {chapter.blocks.length === 0 ? (
         <Soon title={chapter.title} body="Οι σημειώσεις αυτού του κεφαλαίου δεν έχουν γραφτεί ακόμα." />
       ) : (
-        <article className={`${card} space-y-4`}>
+        <article className="space-y-4 rounded-2xl border-2 border-[#f07f97]/30 bg-white/90 p-5 shadow-md dark:border-white/15 dark:bg-[#3a2658]/90">
           {chapter.blocks.map((block, index) =>
             block.type === 'heading' ? (
               <h2 key={index} className="text-xl font-black">
@@ -152,7 +194,10 @@ const ChapterView: React.FC<{ level: JuniorLevel; grade: JuniorGrade; chapter: J
             )
           )}
           {chapter.quizPath ? (
-            <Link to={chapter.quizPath} className="inline-flex min-h-11 items-center bg-[#e06d88] px-4 py-3 font-bold text-white">
+            <Link
+              to={chapter.quizPath}
+              className="inline-flex min-h-11 items-center rounded-xl bg-gradient-to-r from-[#f07f97] to-[#e06d88] px-5 py-3 font-bold text-white shadow-lg"
+            >
               Quiz κεφαλαίου
             </Link>
           ) : null}

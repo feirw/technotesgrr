@@ -70,7 +70,7 @@ interface MainLayoutProps {
 type MenuLinkItem = {
   to: string;
   label: string;
-  iconSrc: string;
+  iconSrc?: string;
   onPrefetch?: () => void;
 };
 
@@ -111,11 +111,9 @@ const MobileMenuSectionTitle: React.FC<{ children: React.ReactNode }> = ({ child
   </p>
 );
 
-const JUNIOR_ICON = '/email/mascot.png';
-
 const JUNIOR_MENU_ITEMS: MenuLinkItem[] = [
-  { to: '/for-juniors/gymnasio', label: 'Γυμνάσιο', iconSrc: JUNIOR_ICON },
-  { to: '/for-juniors/lykeio', label: 'Λύκειο', iconSrc: JUNIOR_ICON },
+  { to: '/for-juniors/gymnasio', label: 'Γυμνάσιο' },
+  { to: '/for-juniors/lykeio', label: 'Λύκειο' },
 ];
 
 const NavDropdown: React.FC<{ title: string; items: MenuLinkItem[]; to?: string }> = ({
@@ -143,7 +141,7 @@ const NavDropdown: React.FC<{ title: string; items: MenuLinkItem[]; to?: string 
       onMouseEnter={() => onPrefetch?.()}
       className="flex w-full min-h-11 items-center gap-3 px-3 py-2 rounded-lg hover:bg-coral-wash dark:hover:bg-[#2d1c48] text-sm text-gray-700 dark:text-gray-200 text-left"
     >
-      <MenuNavIcon src={iconSrc} />
+      {iconSrc ? <MenuNavIcon src={iconSrc} /> : null}
       <span className="font-semibold leading-tight">{label}</span>
     </button>
   );
@@ -473,9 +471,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
               <NavButton to="/faq" iconSrc={MENU_ICONS.faq} iconLabel="FAQ">
                 FAQ
               </NavButton>
-              <NavButton to="/about" iconSrc={MENU_ICONS.about} iconLabel="Σχετικά">
-                Σχετικά με εμένα
-              </NavButton>
               <ThemeToggleButton
                 isDark={isDark}
                 onToggle={() => setIsDark(toggleTheme() === 'dark')}
@@ -590,9 +585,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                   <MobileNavButton to="/faq" iconSrc={MENU_ICONS.faq} onClick={closeMenu}>
                     FAQ
                   </MobileNavButton>
-                  <MobileNavButton to="/about" iconSrc={MENU_ICONS.about} onClick={closeMenu}>
-                    Σχετικά με εμένα
-                  </MobileNavButton>
 
                   {user && (
                     <>
@@ -628,8 +620,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                       <MobileMenuSectionTitle>For Juniors</MobileMenuSectionTitle>
                       <MobileNavButton
                         to="/for-juniors"
-                        iconSrc={JUNIOR_ICON}
-                        iconLabel="For Juniors"
                         onClick={closeMenu}
                         isActiveOverride={location.pathname === '/for-juniors'}
                       >
@@ -766,6 +756,12 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
               Τοποθεσία
             </h3>
             <div className="flex flex-col gap-2 text-black dark:text-gray-100 text-sm items-center md:items-end">
+              <NavLink
+                to="/about"
+                className="min-h-6 hover:opacity-80 transition-opacity"
+              >
+                Σχετικά με εμένα
+              </NavLink>
               <div className="inline-flex items-center gap-2 justify-center md:justify-end">
                 <span role="img" aria-label="location">
                   📍

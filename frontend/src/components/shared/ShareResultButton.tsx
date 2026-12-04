@@ -184,10 +184,10 @@ const ShareResultButton: React.FC<ShareResultButtonProps> = ({ data, className =
               role="radio"
               aria-checked={selected}
               onClick={() => setFormat(item)}
-              className={`min-h-11 rounded-xl border-2 px-3 py-2 text-sm font-bold ${
+              className={`min-h-11 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
                 selected
-                  ? 'border-[#2d1c48] bg-[#e06d88] text-white shadow-[3px_3px_0_#2d1c48]'
-                  : 'border-[#2d1c48]/30 bg-white text-[#2d1c48] dark:bg-[#3a2658] dark:text-white'
+                  ? 'bg-[#f07f97] text-white shadow-lg'
+                  : 'border-2 border-[#f07f97]/25 bg-white text-gray-700 hover:border-[#f07f97] dark:border-white/15 dark:bg-[#3a2658] dark:text-gray-200'
               }`}
             >
               {FORMAT_LABEL[item]}
@@ -200,7 +200,7 @@ const ShareResultButton: React.FC<ShareResultButtonProps> = ({ data, className =
         type="button"
         onClick={handleShare}
         disabled={status === 'preparing'}
-        className="inline-flex min-h-11 items-center justify-center gap-2 border-[3px] border-[#2d1c48] bg-[#e06d88] px-5 py-3 font-bold text-white shadow-[4px_4px_0_#2d1c48] disabled:opacity-70"
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f07f97] to-[#e06d88] px-5 py-3 font-bold text-white shadow-lg transition-colors hover:from-[#e06d88] hover:to-[#d75a76] disabled:opacity-70"
       >
         {status === 'preparing' ? (
           <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
@@ -228,7 +228,7 @@ const ShareResultButton: React.FC<ShareResultButtonProps> = ({ data, className =
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="w-full max-w-md border-4 border-[#2d1c48] bg-white p-4 shadow-[8px_8px_0_#2d1c48] dark:bg-[#3a2658]"
+            className="w-full max-w-md rounded-3xl border-2 border-[#f07f97]/40 bg-white p-4 shadow-xl dark:bg-[#3a2658]"
           >
             <div className="mb-3 flex items-start justify-between gap-3">
               <h2 id={titleId} className="text-lg font-black text-[#2d1c48] dark:text-white">
@@ -247,19 +247,19 @@ const ShareResultButton: React.FC<ShareResultButtonProps> = ({ data, className =
               <img
                 src={previewUrl}
                 alt={scoreAlt}
-                className="mx-auto mb-4 max-h-[50vh] w-auto border-4 border-[#2d1c48] [image-rendering:pixelated]"
+                className="mx-auto mb-4 max-h-[50vh] w-auto rounded-2xl border-2 border-[#f07f97]/30"
               />
             ) : null}
             <div className="grid gap-2">
-              <button type="button" onClick={handleDownload} className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#e06d88] px-4 py-3 font-bold text-white">
+              <button type="button" onClick={handleDownload} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f07f97] to-[#e06d88] px-4 py-3 font-bold text-white shadow-lg">
                 <Download className="h-4 w-4" aria-hidden />
                 Λήψη εικόνας
               </button>
-              <button type="button" onClick={() => void handleCopyImage()} className="inline-flex min-h-11 items-center justify-center gap-2 border-2 border-[#2d1c48] px-4 py-3 font-bold text-[#2d1c48] dark:text-white">
+              <button type="button" onClick={() => void handleCopyImage()} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-[#f07f97]/30 bg-white px-4 py-3 font-semibold text-[#c2185b] hover:border-[#f07f97] dark:border-white/15 dark:bg-[#2d1c48] dark:text-[#ffc4d6]">
                 <Copy className="h-4 w-4" aria-hidden />
                 Αντιγραφή εικόνας
               </button>
-              <button type="button" onClick={() => void handleCopyLink()} className="inline-flex min-h-11 items-center justify-center gap-2 border-2 border-[#2d1c48] px-4 py-3 font-bold text-[#2d1c48] dark:text-white">
+              <button type="button" onClick={() => void handleCopyLink()} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border-2 border-[#f07f97]/30 bg-white px-4 py-3 font-semibold text-[#c2185b] hover:border-[#f07f97] dark:border-white/15 dark:bg-[#2d1c48] dark:text-[#ffc4d6]">
                 <Copy className="h-4 w-4" aria-hidden />
                 Αντιγραφή συνδέσμου
               </button>

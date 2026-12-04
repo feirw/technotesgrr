@@ -17,6 +17,8 @@ export type JuniorGradeId = 'a' | 'b' | 'c';
 export type JuniorGrade = {
   id: JuniorGradeId;
   title: string;
+  /** Προαιρετικό PDF σημειώσεων, π.χ. `/pdfs/juniors/pliroforiki-a-gymnasiou.pdf`. */
+  notesPdf?: string;
   chapters: JuniorChapter[];
 };
 
@@ -29,26 +31,44 @@ export type JuniorLevel = {
   grades: JuniorGrade[];
 };
 
-function emptyGrades(levelLabel: string): JuniorGrade[] {
-  return [
-    { id: 'a', title: `Α' ${levelLabel}`, chapters: [] },
-    { id: 'b', title: `Β' ${levelLabel}`, chapters: [] },
-    { id: 'c', title: `Γ' ${levelLabel}`, chapters: [] },
-  ];
-}
-
 export const JUNIOR_LEVELS: JuniorLevel[] = [
   {
     id: 'gymnasio',
     title: 'Γυμνάσιο',
     description: 'Πληροφορική για τις τρεις τάξεις του γυμνασίου.',
-    grades: emptyGrades('Γυμνασίου'),
+    grades: [
+      {
+        id: 'a',
+        title: "Α' Γυμνασίου",
+        notesPdf: '/pdfs/juniors/pliroforiki-a-gymnasiou.pdf',
+        chapters: [],
+      },
+      {
+        id: 'b',
+        title: "Β' Γυμνασίου",
+        notesPdf: '/pdfs/juniors/pliroforiki-b-gymnasiou.pdf',
+        chapters: [],
+      },
+      {
+        id: 'c',
+        title: "Γ' Γυμνασίου",
+        notesPdf: '/pdfs/juniors/pliroforiki-c-gymnasiou.pdf',
+        chapters: [],
+      },
+    ],
   },
   {
     id: 'lykeio',
     title: 'Λύκειο',
-    description: 'Πληροφορική για τις τρεις τάξεις του λυκείου.',
-    grades: emptyGrades('Λυκείου'),
+    description: 'Εφαρμογές Πληροφορικής για την Α΄ Λυκείου.',
+    grades: [
+      {
+        id: 'a',
+        title: "Α' Λυκείου",
+        notesPdf: '/pdfs/juniors/efarmoges-pliroforikis-a-lykeiou.pdf',
+        chapters: [],
+      },
+    ],
   },
 ];
 
