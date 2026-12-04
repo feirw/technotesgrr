@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="supported-color-schemes" content="light dark" />
+    <title>Καλώς ήρθες στο technotesgr</title>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet" />
+    <style>
+      @media (prefers-color-scheme: dark) {
+        .page { background:#1a1028 !important; }
+        .card { background:#3a2658 !important; }
+        .text, .heading { color:#fff5f8 !important; }
+        .muted { color:#ffc4d6 !important; }
+        .otp { background:#2d1c48 !important; color:#fff5f8 !important; }
+      }
+    </style>
+  </head>
+  <body class="page" style="margin:0;padding:0;background:#fff5f8;">
+    <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">Επιβεβαίωσε το email σου για να ανοίξεις τον λογαριασμό σου.</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="page" style="background:#fff5f8;">
+      <tr>
+        <td align="center" style="padding:24px 12px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="card" style="max-width:600px;background:#ffffff;border:4px solid #2d1c48;">
+            <tr>
+              <td style="padding:20px 24px 8px 24px;">
+                <table role="presentation" cellpadding="0" cellspacing="0">
+                  <tr>
+                    <td style="padding-right:12px;">
+                      <img src="./logo.png" width="64" height="64" alt="Λογότυπο technotesgr" style="display:block;width:64px;height:64px;border:0;" />
+                    </td>
+                    <td class="heading" style="font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:800;color:#e06d88;">technotesgr</td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:8px 24px 0 24px;">
+                <img src="./banner.gif" width="576" alt="Η Νότα περπατά σε ροζ πλατφόρμα" style="display:block;width:100%;max-width:576px;height:auto;border:0;image-rendering:pixelated;" />
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:20px 24px 8px 24px;">
+                <h1 class="heading" style="margin:0 0 12px 0;font-family:Arial,Helvetica,sans-serif;font-size:22px;line-height:1.35;color:#2d1c48;">Καλώς ήρθες στο technotesgr</h1>
+                <p class="text" style="margin:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#2d1c48;">Ο λογαριασμός σου είναι σχεδόν έτοιμος. Πάτα το κουμπί για να επιβεβαιώσεις το email σου.</p><p class="text" style="margin:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#2d1c48;">Άνοιξες το email από άλλη συσκευή; Γράψε τον κωδικό στη σελίδα επιβεβαίωσης.</p>
+                
+<p class="text" style="margin:0 0 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2d1c48;">Κωδικός</p>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>{{ if gt (len .Token) 0 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 0 1 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 1 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 1 2 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 2 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 2 3 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 3 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 3 4 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 4 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 4 5 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 5 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 5 6 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 6 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 6 7 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 7 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 7 8 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}</tr></table>
+<p class="text" style="margin:12px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#2d1c48;">Για αντιγραφή: <span class="otp" style="font-family:Courier New,Courier,monospace;font-size:20px;font-weight:700;letter-spacing:2px;">{{ .Token }}</span></p>
+                
+              </td>
+            </tr>
+            <tr><td style="padding:8px 24px 8px 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0;">
+  <tr>
+    <td bgcolor="#e06d88" style="background:#e06d88;border:3px solid #2d1c48;">
+      <a href="{{ .SiteURL }}/verify-email?token_hash={{ .TokenHash }}&type=signup" style="display:inline-block;padding:14px 26px;font-family:'Press Start 2P',Courier New,monospace;font-size:13px;line-height:1.4;color:#ffffff;text-decoration:none;">Επιβεβαίωση email</a>
+    </td>
+    <td width="6" bgcolor="#2d1c48" style="background:#2d1c48;font-size:0;line-height:0;">&nbsp;</td>
+  </tr>
+  <tr>
+    <td height="6" bgcolor="#2d1c48" style="background:#2d1c48;font-size:0;line-height:0;">&nbsp;</td>
+    <td height="6" bgcolor="#2d1c48" style="background:#2d1c48;font-size:0;line-height:0;">&nbsp;</td>
+  </tr>
+</table></td></tr>
+            <tr><td class="muted" style="padding:8px 24px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#6b7280;">Αν το κουμπί δεν ανοίγει, αντίγραψε αυτόν τον σύνδεσμο:<br /><a href="{{ .SiteURL }}/verify-email?token_hash={{ .TokenHash }}&type=signup" style="color:#e06d88;word-break:break-all;">{{ .SiteURL }}/verify-email?token_hash={{ .TokenHash }}&type=signup</a></td></tr>
+            <tr>
+              <td class="muted" style="padding:20px 24px 24px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#6b7280;">
+                Αν δεν έφτιαξες εσύ λογαριασμό, αγνόησε αυτό το μήνυμα.<br />technotesgr · <a href="https://www.technotes.gr" style="color:#e06d88;">www.technotes.gr</a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

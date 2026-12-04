@@ -1,0 +1,10 @@
+Σύνδεση χωρίς κωδικό
+
+Πάτα τον σύνδεσμο για να συνδεθείς.
+
+Κωδικός: {{ .Token }}
+
+{{ .SiteURL }}/verify-email?token_hash={{ .TokenHash }}&type=magiclink
+
+Αν δεν ζήτησες σύνδεση, αγνόησε αυτό το μήνυμα.
+technotesgr · https://www.technotes.gr
