@@ -1,133 +1,272 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Instagram, Loader2, Check, AlertCircle } from 'lucide-react';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { Check, Copy, Download, Loader2, Share2, X } from 'lucide-react';
+import { trackEvent } from '@/utils/analytics';
 import {
-  buildShareCaption,
+  canShareFile,
+  copyImageBlob,
+  downloadBlob,
   generateShareImageBlob,
-  shareToInstagramStory,
+  shareFile,
+  shareLinkFor,
   type ShareCardData,
+  type ShareFormat,
 } from '@/utils/shareImage';
 
-type Status = 'idle' | 'generating' | 'shared' | 'downloaded' | 'error';
+type Status = 'preparing' | 'ready' | 'shared' | 'saved' | 'copied' | 'error';
 
 interface ShareResultButtonProps {
   data: ShareCardData;
   className?: string;
-  label?: string;
 }
 
-const STATUS_LABEL: Record<Status, string | null> = {
-  idle: null,
-  generating: 'Δημιουργία εικόνας...',
-  shared: 'Άνοιξε Instagram → Story από το μενού!',
-  downloaded: 'Κατέβηκε η εικόνα — άνοιξέ την ως Story στο Instagram!',
-  error: 'Κάτι πήγε στραβά, δοκίμασε ξανά.',
+const FORMAT_LABEL: Record<ShareFormat, string> = {
+  story: 'Story',
+  square: 'Τετράγωνο',
 };
 
-const ShareResultButton: React.FC<ShareResultButtonProps> = ({
-  data,
-  className = '',
-  label = 'Μοιράσου το σε Instagram Story',
-}) => {
-  const [status, setStatus] = useState<Status>('idle');
-  const preparedBlobRef = useRef<Blob | null>(null);
-  const preparePromiseRef = useRef<Promise<Blob> | null>(null);
-  const prepareRunRef = useRef(0);
+function filenameFor(data: ShareCardData, format: ShareFormat): string {
+  const kind = data.kind === 'quiz' ? 'quiz' : 'streak';
+  return `technotesgr-${kind}-${format}.png`;
+}
 
-  const prepareShareImage = useCallback(() => {
-    if (preparedBlobRef.current || preparePromiseRef.current) return preparePromiseRef.current;
+function dataKey(data: ShareCardData): string {
+  return data.kind === 'quiz'
+    ? `quiz:${data.quizTitle}:${data.correct}:${data.total}`
+    : `streak:${data.days}:${data.minutesToday}`;
+}
 
-    const runId = ++prepareRunRef.current;
-    const promise = generateShareImageBlob(data)
-      .then((blob) => {
-        if (prepareRunRef.current === runId) {
-          preparedBlobRef.current = blob;
-        }
-        return blob;
-      })
-      .catch((err) => {
-        if (prepareRunRef.current === runId) {
-          preparePromiseRef.current = null;
-        }
-        throw err;
-      });
-
-    preparePromiseRef.current = promise;
-    return promise;
-  }, [data]);
+const ShareResultButton: React.FC<ShareResultButtonProps> = ({ data, className = '' }) => {
+  const [format, setFormat] = useState<ShareFormat>('story');
+  const [status, setStatus] = useState<Status>('preparing');
+  const [modalOpen, setModalOpen] = useState(false);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const blobs = useRef<Partial<Record<ShareFormat, Blob>>>({});
+  const titleId = useId();
+  const key = dataKey(data);
 
   useEffect(() => {
-    preparedBlobRef.current = null;
-    preparePromiseRef.current = null;
-    void prepareShareImage()?.catch(() => {
-      // Το click path θα ξαναδοκιμάσει και θα δείξει error/fallback αν χρειαστεί.
-    });
-
+    let cancelled = false;
+    blobs.current = {};
+    setStatus('preparing');
+    setModalOpen(false);
+    const formats: ShareFormat[] = ['story', 'square'];
+    Promise.all(
+      formats.map((item) =>
+        generateShareImageBlob(data, item).then((blob) => {
+          if (!cancelled) blobs.current[item] = blob;
+        })
+      )
+    )
+      .then(() => {
+        if (!cancelled) setStatus('ready');
+      })
+      .catch(() => {
+        if (!cancelled) setStatus('error');
+      });
     return () => {
-      prepareRunRef.current += 1;
-      preparedBlobRef.current = null;
-      preparePromiseRef.current = null;
+      cancelled = true;
     };
-  }, [prepareShareImage]);
+    // Το key κρατάει τα πεδία του σκορ. Το data object φτιάχνεται ξανά σε κάθε render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
 
-  const handleShare = async () => {
-    if (status === 'generating') return;
-    setStatus('generating');
-    try {
-      // Πρέπει να έχουμε έτοιμο blob πριν το share — στο iOS το gesture
-      // «σπάει» αν γίνει βαριά canvas εργασία μέσα στο ίδιο click.
-      const blob =
-        preparedBlobRef.current ??
-        (await (prepareShareImage() ?? generateShareImageBlob(data)));
-      preparedBlobRef.current = blob;
+  useEffect(() => {
+    if (!modalOpen) {
+      setPreviewUrl((current) => {
+        if (current) URL.revokeObjectURL(current);
+        return null;
+      });
+      return;
+    }
+    const blob = blobs.current[format];
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    setPreviewUrl((current) => {
+      if (current) URL.revokeObjectURL(current);
+      return url;
+    });
+    return () => URL.revokeObjectURL(url);
+  }, [modalOpen, format, status]);
 
-      const filename =
-        data.kind === 'quiz' ? 'technotesgr-quiz-score.jpg' : 'technotesgr-streak.jpg';
-      const outcome = await shareToInstagramStory(
-        data,
-        filename,
-        buildShareCaption(data),
-        blob
-      );
-      if (outcome === 'cancelled') {
-        setStatus('idle');
+  useEffect(() => {
+    if (!modalOpen) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setModalOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [modalOpen]);
+
+  const fileFor = (blob: Blob) => new File([blob], filenameFor(data, format), { type: 'image/png' });
+
+  const remember = (method: 'share' | 'download' | 'copy_image' | 'copy_link') => {
+    const percent =
+      data.kind === 'quiz' && data.total > 0 ? Math.round((data.correct / data.total) * 100) : 0;
+    trackEvent('share_result', { kind: data.kind, format, method, percent });
+  };
+
+  const handleShare = () => {
+    const blob = blobs.current[format];
+    if (!blob || status === 'preparing') return;
+    const file = fileFor(blob);
+    if (!canShareFile(file)) {
+      setModalOpen(true);
+      return;
+    }
+    void shareFile(file).then((outcome) => {
+      if (outcome === 'cancelled') return;
+      if (outcome === 'unsupported') {
+        setModalOpen(true);
         return;
       }
-      setStatus(outcome);
-      window.setTimeout(() => setStatus('idle'), 5000);
-    } catch (err) {
-      console.error('Error generating share image:', err);
+      remember('share');
+      setStatus('shared');
+    });
+  };
+
+  const handleDownload = () => {
+    const blob = blobs.current[format];
+    if (!blob) return;
+    downloadBlob(blob, filenameFor(data, format));
+    remember('download');
+    setStatus('saved');
+  };
+
+  const handleCopyImage = async () => {
+    const blob = blobs.current[format];
+    if (!blob) return;
+    const ok = await copyImageBlob(blob);
+    if (!ok) {
       setStatus('error');
-      window.setTimeout(() => setStatus('idle'), 4000);
+      return;
+    }
+    remember('copy_image');
+    setStatus('copied');
+  };
+
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(shareLinkFor(data));
+      remember('copy_link');
+      setStatus('copied');
+    } catch {
+      setStatus('error');
     }
   };
 
-  const statusText = STATUS_LABEL[status];
+  const scoreAlt =
+    data.kind === 'quiz'
+      ? `Αποτέλεσμα quiz ${data.correct} από ${data.total}`
+      : `Σερί μελέτης ${data.days} μέρες`;
+
+  const statusText =
+    status === 'preparing'
+      ? 'Ετοιμάζω την εικόνα...'
+      : status === 'shared'
+        ? 'Άνοιξε το μενού κοινοποίησης. Διάλεξε Instagram και μετά Story.'
+        : status === 'saved'
+          ? 'Η εικόνα κατέβηκε.'
+          : status === 'copied'
+            ? 'Αντιγράφηκε.'
+            : status === 'error'
+              ? 'Δεν ολοκληρώθηκε. Δοκίμασε ξανά.'
+              : null;
 
   return (
-    <div className="flex flex-col items-center gap-2">
-      <motion.button
+    <div className={`flex flex-col items-center gap-3 ${className}`}>
+      <div role="radiogroup" aria-label="Μέγεθος εικόνας" className="flex gap-2">
+        {(['story', 'square'] as const).map((item) => {
+          const selected = format === item;
+          return (
+            <button
+              key={item}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              onClick={() => setFormat(item)}
+              className={`min-h-11 rounded-xl border-2 px-3 py-2 text-sm font-bold ${
+                selected
+                  ? 'border-[#2d1c48] bg-[#e06d88] text-white shadow-[3px_3px_0_#2d1c48]'
+                  : 'border-[#2d1c48]/30 bg-white text-[#2d1c48] dark:bg-[#3a2658] dark:text-white'
+              }`}
+            >
+              {FORMAT_LABEL[item]}
+            </button>
+          );
+        })}
+      </div>
+
+      <button
         type="button"
-        onClick={() => void handleShare()}
-        onFocus={() => void prepareShareImage()?.catch(() => {})}
-        onPointerDown={() => void prepareShareImage()?.catch(() => {})}
-        onPointerEnter={() => void prepareShareImage()?.catch(() => {})}
-        disabled={status === 'generating'}
-        whileHover={status === 'generating' ? {} : { scale: 1.05 }}
-        whileTap={status === 'generating' ? {} : { scale: 0.95 }}
-        className={`inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f07f97] to-[#e06d88] hover:from-[#e06d88] hover:to-[#d75a76] text-white font-bold px-5 py-3 shadow-lg transition-colors disabled:opacity-70 ${className}`}
+        onClick={handleShare}
+        disabled={status === 'preparing'}
+        className="inline-flex min-h-11 items-center justify-center gap-2 border-[3px] border-[#2d1c48] bg-[#e06d88] px-5 py-3 font-bold text-white shadow-[4px_4px_0_#2d1c48] disabled:opacity-70"
       >
-        {status === 'generating' ? (
-          <Loader2 className="w-5 h-5 animate-spin" />
-        ) : status === 'shared' || status === 'downloaded' ? (
-          <Check className="w-5 h-5" />
-        ) : status === 'error' ? (
-          <AlertCircle className="w-5 h-5" />
+        {status === 'preparing' ? (
+          <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
+        ) : status === 'shared' || status === 'copied' || status === 'saved' ? (
+          <Check className="h-5 w-5" aria-hidden />
         ) : (
-          <Instagram className="w-5 h-5" />
+          <Share2 className="h-5 w-5" aria-hidden />
         )}
-        {statusText ?? label}
-      </motion.button>
+        Κοινοποίηση
+      </button>
+
+      <p className="max-w-sm text-center text-sm text-gray-600 dark:text-gray-300">
+        Στο κινητό ανοίγει το μενού της συσκευής. Διάλεξε Instagram και μετά Story. Από τον browser
+        δεν ανεβαίνει απευθείας.
+      </p>
+      {statusText ? (
+        <p role="status" className="text-center text-sm font-semibold text-[#2d1c48] dark:text-[#fff5f8]">
+          {statusText}
+        </p>
+      ) : null}
+
+      {modalOpen ? (
+        <div className="fixed inset-0 z-[80] flex items-end justify-center bg-[#2d1c48]/60 p-4 sm:items-center">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby={titleId}
+            className="w-full max-w-md border-4 border-[#2d1c48] bg-white p-4 shadow-[8px_8px_0_#2d1c48] dark:bg-[#3a2658]"
+          >
+            <div className="mb-3 flex items-start justify-between gap-3">
+              <h2 id={titleId} className="text-lg font-black text-[#2d1c48] dark:text-white">
+                Κοινοποίηση αποτελέσματος
+              </h2>
+              <button
+                type="button"
+                onClick={() => setModalOpen(false)}
+                className="inline-flex min-h-11 min-w-11 items-center justify-center"
+                aria-label="Κλείσιμο"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            {previewUrl ? (
+              <img
+                src={previewUrl}
+                alt={scoreAlt}
+                className="mx-auto mb-4 max-h-[50vh] w-auto border-4 border-[#2d1c48] [image-rendering:pixelated]"
+              />
+            ) : null}
+            <div className="grid gap-2">
+              <button type="button" onClick={handleDownload} className="inline-flex min-h-11 items-center justify-center gap-2 bg-[#e06d88] px-4 py-3 font-bold text-white">
+                <Download className="h-4 w-4" aria-hidden />
+                Λήψη εικόνας
+              </button>
+              <button type="button" onClick={() => void handleCopyImage()} className="inline-flex min-h-11 items-center justify-center gap-2 border-2 border-[#2d1c48] px-4 py-3 font-bold text-[#2d1c48] dark:text-white">
+                <Copy className="h-4 w-4" aria-hidden />
+                Αντιγραφή εικόνας
+              </button>
+              <button type="button" onClick={() => void handleCopyLink()} className="inline-flex min-h-11 items-center justify-center gap-2 border-2 border-[#2d1c48] px-4 py-3 font-bold text-[#2d1c48] dark:text-white">
+                <Copy className="h-4 w-4" aria-hidden />
+                Αντιγραφή συνδέσμου
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 };
