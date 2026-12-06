@@ -19,7 +19,7 @@ const GloglossaEmbedPage: React.FC = () => (
         href={GLOSSA_INTERPRETER_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-3 w-full sm:w-auto min-h-14 px-10 py-5 rounded-2xl bg-[#f07f97] hover:bg-[#e06d88] text-white text-lg sm:text-xl font-extrabold shadow-lg shadow-[#f07f97]/30 transition-colors"
+        className="inline-flex items-center justify-center gap-3 w-full sm:w-auto min-h-14 px-10 py-5 rounded-2xl bg-[#c2185b] hover:bg-[#9d1448] text-white text-lg sm:text-xl font-extrabold shadow-lg shadow-[#f07f97]/30 transition-colors"
       >
         Άνοιγμα σε νέο tab
         <ExternalLink className="w-6 h-6 shrink-0" aria-hidden />

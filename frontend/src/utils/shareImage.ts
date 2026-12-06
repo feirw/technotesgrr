@@ -1,21 +1,7 @@
 /**
  * Εικόνα αποτελέσματος στον browser, από το σκορ που μόλις υπολογίστηκε.
  * Δεν υπάρχει δημόσιο attempt id, γι' αυτό δεν φτιάχνεται στον server από query params.
- * Τα sprites ζωγραφίζονται pixel-pixel, με nearest-neighbor.
  */
-import {
-  BRICK,
-  CLOUD,
-  COIN,
-  DIGITS,
-  GROUND,
-  MASCOT,
-  PALETTE,
-  PIPE,
-  STAR,
-  type PaletteKey,
-  type Sprite,
-} from '@/pixel/sprites';
 import { absoluteUrl, resolveSiteOrigin } from '@/seo/siteMeta';
 
 export type ShareFormat = 'story' | 'square';
@@ -41,35 +27,22 @@ export function shareSiteHost(): string {
 }
 
 function rankLabel(percent: number): string {
-  if (percent >= 85) return 'Νέο επίπεδο';
-  if (percent >= 60) return 'Μπράβο';
+  if (percent >= 85) return 'Μπράβο';
+  if (percent >= 60) return 'Καλή προσπάθεια';
   return 'Συνέχισε';
-}
-
-function coinCount(percent: number): number {
-  if (percent >= 85) return 5;
-  if (percent >= 60) return 3;
-  return 1;
 }
 
 async function ensureFontsReady(): Promise<void> {
   try {
-    if (!document.getElementById('tn-pixel-font')) {
-      const link = document.createElement('link');
-      link.id = 'tn-pixel-font';
-      link.rel = 'stylesheet';
-      link.href = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap';
-      document.head.appendChild(link);
-    }
     await Promise.all([
-      document.fonts.load('24px "Press Start 2P"'),
+      document.fonts.load('800 140px Manrope'),
       document.fonts.load('800 64px Manrope'),
       document.fonts.load('700 48px Manrope'),
       document.fonts.load('600 36px Manrope'),
     ]);
     await document.fonts.ready;
   } catch {
-    // Το Manrope είναι ήδη στο site. Αν λείπει το pixel font, μένει το Courier New.
+    // Το Manrope φορτώνει ήδη με το site. Αν λείπει, μένει η γραμματοσειρά του συστήματος.
   }
 }
 
@@ -82,78 +55,58 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
   });
 }
 
-function drawSprite(
+function fillRoundRect(
   ctx: CanvasRenderingContext2D,
-  sprite: Sprite,
   x: number,
   y: number,
-  scale: number
+  w: number,
+  h: number,
+  r: number
 ) {
-  sprite.rows.forEach((row, dy) => {
-    for (let dx = 0; dx < row.length; dx += 1) {
-      const color = PALETTE[row[dx] as PaletteKey];
-      if (!color) continue;
-      ctx.fillStyle = color;
-      ctx.fillRect(Math.round(x + dx * scale), Math.round(y + dy * scale), scale, scale);
-    }
-  });
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
+  ctx.fill();
 }
 
-function pixelTextWidth(text: string, scale: number): number {
-  let width = 0;
-  for (const char of text) {
-    const sprite = DIGITS[char];
-    if (!sprite) continue;
-    width += sprite.rows[0].length * scale + scale;
-  }
-  return Math.max(0, width - scale);
-}
-
-function drawPixelText(
+function wrapLines(
   ctx: CanvasRenderingContext2D,
   text: string,
-  centerX: number,
-  y: number,
-  scale: number
-): number {
-  let x = centerX - pixelTextWidth(text, scale) / 2;
-  let height = 0;
-  for (const char of text) {
-    const sprite = DIGITS[char];
-    if (!sprite) continue;
-    drawSprite(ctx, sprite, x, y, scale);
-    x += sprite.rows[0].length * scale + scale;
-    height = Math.max(height, sprite.rows.length * scale);
-  }
-  return height;
-}
-
-function wrapCenteredText(
-  ctx: CanvasRenderingContext2D,
-  text: string,
-  centerX: number,
-  startY: number,
   maxWidth: number,
-  lineHeight: number
-): number {
-  const words = text.split(' ');
+  maxLines: number
+): string[] {
+  const words = text.split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
   let line = '';
-  let y = startY;
   for (const word of words) {
     const testLine = line ? `${line} ${word}` : word;
     if (ctx.measureText(testLine).width > maxWidth && line) {
-      ctx.fillText(line, centerX, y);
+      lines.push(line);
       line = word;
-      y += lineHeight;
+      if (lines.length === maxLines) break;
     } else {
       line = testLine;
     }
   }
-  if (line) {
-    ctx.fillText(line, centerX, y);
-    y += lineHeight;
+  if (lines.length < maxLines && line) lines.push(line);
+  if (lines.length === maxLines) {
+    const last = lines[maxLines - 1];
+    const used = lines.slice(0, -1).join(' ');
+    const rest = text.slice(used.length).trim();
+    if (rest !== last) {
+      let clipped = last;
+      while (clipped.length > 1 && ctx.measureText(`${clipped}…`).width > maxWidth) {
+        clipped = clipped.slice(0, -1);
+      }
+      lines[maxLines - 1] = `${clipped}…`;
+    }
   }
-  return y;
+  return lines;
 }
 
 function drawScene(
@@ -165,17 +118,22 @@ function drawScene(
   host: string,
   format: ShareFormat
 ) {
-  ctx.imageSmoothingEnabled = false;
-  ctx.fillStyle = '#fff5f8';
+  const story = format === 'story';
+  ctx.imageSmoothingEnabled = true;
+  ctx.fillStyle = '#ff97b2';
   ctx.fillRect(0, 0, width, height);
 
-  const groundY = height - 8 * 10;
-  drawSprite(ctx, CLOUD, 70, format === 'story' ? 70 : 28, 8);
-  drawSprite(ctx, CLOUD, width - 280, format === 'story' ? 120 : 48, 7);
-  for (let x = 0; x < width; x += 16 * 8) {
-    drawSprite(ctx, x % (16 * 16) === 0 ? BRICK : GROUND, x, groundY, 8);
-  }
-  drawSprite(ctx, PIPE, width - 180, groundY - 16 * 8, 8);
+  ctx.fillStyle = 'rgba(255,255,255,0.38)';
+  ctx.beginPath();
+  ctx.arc(story ? 140 : 90, story ? 220 : 80, story ? 220 : 140, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.arc(width - 60, height - (story ? 180 : 40), story ? 280 : 160, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(224,109,136,0.45)';
+  ctx.beginPath();
+  ctx.arc(width - 30, story ? 260 : 70, story ? 130 : 80, 0, Math.PI * 2);
+  ctx.fill();
 
   const percent =
     data.kind === 'quiz'
@@ -184,81 +142,97 @@ function drawScene(
         : 0
       : Math.min(100, data.days * 10);
   const scoreText = data.kind === 'quiz' ? `${data.correct}/${data.total}` : `${data.days}`;
-  const safeTop = format === 'story' ? 280 : 88;
-  const safeBottom = format === 'story' ? height - 360 : height - 88;
-  let y = safeTop;
-
-  ctx.textAlign = 'center';
-  ctx.fillStyle = '#2d1c48';
-  if (logo) {
-    ctx.imageSmoothingEnabled = true;
-    const logoSize = format === 'story' ? 88 : 64;
-    ctx.drawImage(logo, width / 2 - logoSize / 2, y, logoSize, logoSize);
-    ctx.imageSmoothingEnabled = false;
-    y += logoSize + 28;
-  }
-
-  ctx.font = '800 42px Manrope, sans-serif';
-  ctx.fillText('technotesgr', width / 2, y + 36);
-  y += 64;
-
-  const mascotScale = format === 'story' ? 8 : 6;
-  drawSprite(ctx, MASCOT, width / 2 - (16 * mascotScale) / 2, y, mascotScale);
-  y += 16 * mascotScale + 28;
-
-  ctx.font = format === 'story' ? '800 54px Manrope, sans-serif' : '800 42px Manrope, sans-serif';
-  ctx.fillStyle = '#e06d88';
-  ctx.fillText(data.kind === 'quiz' ? rankLabel(percent) : 'Σερί μελέτης', width / 2, y + 48);
-  y += 72;
-
-  const scoreScale = format === 'story' ? 12 : 9;
-  y += drawPixelText(ctx, scoreText, width / 2, y, scoreScale) + 24;
-  if (data.kind === 'quiz') {
-    y += drawPixelText(ctx, `${percent}%`, width / 2, y, format === 'story' ? 8 : 6) + 36;
-  } else {
-    ctx.font = '700 36px Manrope, sans-serif';
-    ctx.fillStyle = '#2d1c48';
-    ctx.fillText(
-      data.days === 1 ? 'μέρα διαβάσματος' : 'μέρες διαβάσματος',
-      width / 2,
-      y + 36
-    );
-    y += 72;
-  }
-
-  ctx.font = format === 'story' ? '700 40px Manrope, sans-serif' : '700 32px Manrope, sans-serif';
-  ctx.fillStyle = '#2d1c48';
-  const title =
+  const headline = data.kind === 'quiz' ? rankLabel(percent) : 'Σερί μελέτης';
+  const detail =
     data.kind === 'quiz'
       ? data.quizTitle
-      : `${data.minutesToday} λεπτά σήμερα`;
-  y = wrapCenteredText(ctx, title, width / 2, y + 40, width - 160, format === 'story' ? 52 : 42);
+      : data.days === 1
+        ? 'μέρα διαβάσματος'
+        : 'μέρες διαβάσματος';
+  const extra = data.kind === 'streak' ? `${data.minutesToday} λεπτά σήμερα` : `${percent}%`;
 
-  const coins = data.kind === 'quiz' ? coinCount(percent) : Math.min(5, Math.max(1, data.days));
-  const coinScale = 8;
-  const coinWidth = 8 * coinScale;
-  const gap = 12;
-  const rowWidth = coins * coinWidth + (coins - 1) * gap;
-  let coinX = width / 2 - rowWidth / 2;
-  const coinY = Math.min(y + 16, safeBottom - 180);
-  for (let i = 0; i < coins; i += 1) {
-    drawSprite(ctx, percent >= 85 && data.kind === 'quiz' ? STAR : COIN, coinX, coinY, coinScale);
-    coinX += coinWidth + gap;
+  const cardW = width - (story ? 144 : 96);
+  const logoSize = logo ? (story ? 112 : 84) : 0;
+  const extraH = story ? 72 : 58;
+  const lineHeight = story ? 48 : 38;
+  const pillH = story ? 76 : 60;
+  const padTop = story ? 64 : 44;
+  const padBottom = story ? 52 : 40;
+  ctx.font = `700 ${story ? 36 : 28}px Manrope, sans-serif`;
+  const lines = wrapLines(ctx, detail, cardW - 120, story ? 3 : 2);
+  const cardH =
+    padTop +
+    (logo ? logoSize + (story ? 20 : 12) : 0) +
+    (story ? 78 : 58) +
+    (story ? 96 : 72) +
+    (story ? 156 : 116) +
+    extraH +
+    (story ? 40 : 28) +
+    lines.length * lineHeight +
+    (story ? 36 : 24) +
+    pillH +
+    padBottom;
+
+  const safeTop = story ? 300 : 72;
+  const safeBottom = story ? height - 380 : height - 72;
+  const cardX = (width - cardW) / 2;
+  const cardY = Math.max(safeTop, safeTop + (safeBottom - safeTop - cardH) / 2);
+
+  ctx.fillStyle = 'rgba(45,28,72,0.12)';
+  fillRoundRect(ctx, cardX, cardY + 14, cardW, cardH, 48);
+  ctx.fillStyle = '#ffffff';
+  fillRoundRect(ctx, cardX, cardY, cardW, cardH, 48);
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'top';
+  let y = cardY + padTop;
+
+  if (logo) {
+    ctx.drawImage(logo, width / 2 - logoSize / 2, y, logoSize, logoSize);
+    y += logoSize + (story ? 20 : 12);
   }
 
-  const pillW = Math.min(760, width - 120);
-  const pillH = 96;
-  const pillX = width / 2 - pillW / 2;
-  const pillY = safeBottom - pillH;
-  ctx.fillStyle = '#e06d88';
-  ctx.fillRect(pillX, pillY, pillW, pillH);
+  ctx.fillStyle = '#c2185b';
+  ctx.font = `800 ${story ? 44 : 34}px Manrope, sans-serif`;
+  ctx.fillText('technotesgr', width / 2, y);
+  y += story ? 78 : 58;
+
   ctx.fillStyle = '#2d1c48';
-  ctx.fillRect(pillX + pillW, pillY + 8, 8, pillH);
-  ctx.fillRect(pillX + 8, pillY + pillH, pillW, 8);
-  ctx.font = '24px "Press Start 2P", Courier New, monospace';
+  ctx.font = `800 ${story ? 64 : 48}px Manrope, sans-serif`;
+  ctx.fillText(headline, width / 2, y);
+  y += story ? 96 : 72;
+
+  ctx.fillStyle = '#c2185b';
+  ctx.font = `800 ${story ? 132 : 96}px Manrope, sans-serif`;
+  ctx.fillText(scoreText, width / 2, y);
+  y += story ? 156 : 116;
+
+  ctx.font = `800 ${story ? 40 : 32}px Manrope, sans-serif`;
+  const extraWidth = Math.min(ctx.measureText(extra).width + (story ? 56 : 44), cardW - 96);
+  ctx.fillStyle = '#fff5f8';
+  fillRoundRect(ctx, width / 2 - extraWidth / 2, y, extraWidth, extraH, extraH / 2);
+  ctx.fillStyle = '#c2185b';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(extra, width / 2, y + extraH / 2);
+  ctx.textBaseline = 'top';
+  y += extraH + (story ? 40 : 28);
+
+  ctx.fillStyle = '#2d1c48';
+  ctx.font = `700 ${story ? 36 : 28}px Manrope, sans-serif`;
+  for (const line of lines) {
+    ctx.fillText(line, width / 2, y);
+    y += lineHeight;
+  }
+  y += story ? 36 : 24;
+
+  const hostText = host.replace(/^www\./, '');
+  ctx.font = `700 ${story ? 32 : 26}px Manrope, sans-serif`;
+  const pillW = Math.min(ctx.measureText(hostText).width + 72, cardW - 96);
+  ctx.fillStyle = '#c2185b';
+  fillRoundRect(ctx, width / 2 - pillW / 2, y, pillW, pillH, pillH / 2);
   ctx.fillStyle = '#ffffff';
-  const hostText = ctx.measureText(host).width > pillW - 48 ? host.replace(/^www\./, '') : host;
-  ctx.fillText(hostText, width / 2, pillY + 58);
+  ctx.textBaseline = 'middle';
+  ctx.fillText(hostText, width / 2, y + pillH / 2);
 }
 
 export async function generateShareImageBlob(

@@ -27,7 +27,244 @@
   status = 200
   force = true
 
+# Γνωστά routes του SPA: 200 στο refresh. Άγνωστο path: πραγματικό 404
+# (το shell φορτώνει και το React δείχνει τη σελίδα «δεν βρέθηκε»).
+[[redirects]]
+  from = "/"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/for-juniors/*"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/about"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/data"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/gloglossa"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/learn-glossa"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/vivlia"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/announcements"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/terms-of-service"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/faq"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/community"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/proetoimasia"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/quiz"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/flashcards"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/leaderboard"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/algorithms"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/domes-dedomenon"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/paliathemata"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/prosanatolismos"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/prosanatolismos-pliroforikis"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/study-timer"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/sxoles"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/sygkrisi-mathimaton"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/progress-tracker"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/methodologies"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/askiseis"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/thank-you"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/syntelestes-sxolon"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/ypologismos-morion"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/saek"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/mixanografiko"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/antistoixies-sxolon"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/meteggrafes"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/online-mathimata"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/for-juniors"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/login"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/signup"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/forgot-password"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/reset-password"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/verify-email"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/verify-otp"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/account"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/test-auth"
+  to = "/index.html"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
-  status = 200
+  status = 404
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
+    Content-Security-Policy = "frame-ancestors 'self'"

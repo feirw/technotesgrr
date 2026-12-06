@@ -35,7 +35,7 @@ function AnnouncementLink({ row }: { row: Announcement }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 font-medium text-[#f07f97] underline underline-offset-2 hover:text-[#e06d88] dark:hover:text-[#ffc4d6] break-all"
+      className="inline-flex items-center gap-1.5 font-medium text-[#c2185b] underline underline-offset-2 hover:text-[#9d1448] dark:text-[#ffc4d6] dark:hover:text-white break-all"
     >
       <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" aria-hidden />
       {label}

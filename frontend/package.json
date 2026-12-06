@@ -27,7 +27,7 @@
     "react-pageflip": "^2.0.3",
     "react-pdf": "^10.4.1",
     "react-quizlet-flashcard": "^3.0.0",
-    "react-router-dom": "^7.18.2",
+    "react-router-dom": "^7.18.7",
     "react-slick": "^0.30.3",
     "slick-carousel": "^1.8.1",
     "tailwind-merge": "^3.6.0",
@@ -43,7 +43,9 @@
     "build": "vite build",
     "postbuild": "bun ../scripts/generate-html-shells.mjs",
     "preview": "vite preview",
-    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,scss}\""
+    "format": "prettier --write \"src/**/*.{js,jsx,ts,tsx,json,css,scss}\"",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test"
   },
   "browserslist": {
     "production": [

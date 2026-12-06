@@ -171,7 +171,7 @@ export const SchoolCourseComparePanel: React.FC<SchoolCourseComparePanelProps> =
             type="button"
             onClick={onSwapSchools}
             disabled={!schoolAId && !schoolBId}
-            className="mx-auto mb-1 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#f07f97]/25 dark:border-white/15 bg-[#fff5f8] dark:bg-[#2d1c48] text-[#f07f97] hover:bg-[#f07f97] hover:text-white transition-colors disabled:opacity-40"
+            className="mx-auto mb-1 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-[#f07f97]/25 dark:border-white/15 bg-[#fff5f8] dark:bg-[#2d1c48] text-[#f07f97] hover:bg-[#9d1448] hover:text-white transition-colors disabled:opacity-40"
             aria-label="Εναλλαγή σχολών"
           >
             <ArrowLeftRight size={18} />

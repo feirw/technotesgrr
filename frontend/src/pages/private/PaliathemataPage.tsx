@@ -222,7 +222,7 @@ const TopicCard: React.FC<TopicCardProps> = ({ item, mode, isSelected, onClick, 
         focus:outline-none focus:ring-2 focus:ring-coral-accent focus:ring-offset-2
         ${
           isSelected
-            ? 'bg-coral-accent text-white sm:scale-105 shadow-2xl ring-2 ring-coral-light/60'
+            ? 'bg-[#c2185b] text-white sm:scale-105 shadow-2xl ring-2 ring-coral-light/60'
             : 'bg-white dark:bg-[#2d1c48] text-gray-800 dark:text-white hover:shadow-xl active:scale-[0.98]'
         }
       `}
@@ -435,7 +435,7 @@ const PaliathemataPage: React.FC = () => {
                       relative rounded-xl overflow-hidden font-bold text-xs sm:text-sm transition-all
                       ${
                         selected
-                          ? 'bg-coral-accent text-white shadow-lg'
+                          ? 'bg-[#c2185b] text-white shadow-lg'
                           : 'bg-gray-100 dark:bg-[#2d1c48] text-gray-700 dark:text-gray-300'
                       }
                     `}
@@ -587,7 +587,7 @@ const PaliathemataPage: React.FC = () => {
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="px-6 py-3 bg-coral-accent text-white rounded-lg font-semibold hover:bg-coral-strong transition-colors"
+                  className="px-6 py-3 bg-[#c2185b] text-white rounded-lg font-semibold hover:bg-[#9d1448] transition-colors"
                 >
                   Καθαρισμός Αναζήτησης
                 </button>

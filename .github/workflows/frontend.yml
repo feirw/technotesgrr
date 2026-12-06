@@ -9,8 +9,6 @@ on:
 jobs:
   lint-format-build:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
 
     defaults:
       run:
@@ -19,9 +17,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-        with:
-          # On pull requests, checkout the head ref to be able to push changes
-          ref: ${{ github.event.pull_request.head.ref }}
 
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -31,24 +26,11 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - name: Auto-format code if check fails
-        if: steps.format-check.outcome == 'failure'
-        run: bun run format
+      - name: Typecheck
+        run: bun run typecheck
 
-      - name: Commit and push formatting changes
-        if: steps.format-check.outcome == 'failure'
-        run: |
-          git config --global user.name 'github-actions[bot]'
-          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add frontend
-          # Check for changes and only commit if there are any
-          if ! git diff --staged --quiet; then
-            git commit -m "Prettier formatted the code"
-            git push
-          else
-            echo "No formatting changes to commit."
-          fi
-        working-directory: .
+      - name: Test
+        run: bun run test
 
       - name: Build project
         run: bun run build

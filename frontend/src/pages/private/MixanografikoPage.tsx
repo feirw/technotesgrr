@@ -430,7 +430,7 @@ const MixanografikoPage: React.FC = () => {
               type="button"
               onClick={runSearch}
               disabled={!canSearch}
-              className="inline-flex items-center gap-2 rounded-xl bg-[#f07f97] px-5 py-2.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#e86a8f] disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#c2185b] px-5 py-2.5 text-sm font-bold text-white shadow-md transition-colors hover:bg-[#9d1448] disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Search className="w-4 h-4" aria-hidden />
               Αναζήτηση
@@ -490,7 +490,7 @@ const MixanografikoPage: React.FC = () => {
                     }`}
                   >
                     <GripVertical className="w-4 h-4 text-gray-400 shrink-0 hidden sm:block" aria-hidden />
-                    <span className="shrink-0 w-7 h-7 rounded-full bg-[#f07f97] text-white text-sm font-black flex items-center justify-center">
+                    <span className="shrink-0 w-7 h-7 rounded-full bg-[#c2185b] text-white text-sm font-black flex items-center justify-center">
                       {index + 1}
                     </span>
                     <div className="flex-1 min-w-0">
@@ -607,7 +607,7 @@ const MixanografikoPage: React.FC = () => {
                           type="button"
                           onClick={() => addSchool(school.id)}
                           aria-label={`Δήλωση ${school.name}`}
-                          className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#f07f97]/10 text-[#f07f97] hover:bg-[#f07f97] hover:text-white font-bold text-sm transition-colors"
+                          className="shrink-0 flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#c2185b]/10 text-[#f07f97] hover:bg-[#9d1448] hover:text-white font-bold text-sm transition-colors"
                         >
                           <Plus className="w-4 h-4" />
                           Δήλωση

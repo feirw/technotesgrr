@@ -533,7 +533,7 @@ const Flashcards: React.FC = () => {
                       onClick={shuffleCards}
                       className={`p-2 rounded-lg border-2 transition-all ${
                         shuffled
-                          ? 'bg-coral-accent border-coral-accent text-white'
+                          ? 'bg-[#c2185b] border-coral-accent text-white'
                           : 'bg-white dark:bg-[#3a2658] border-coral-accent/25 dark:border-white/15 text-gray-800 dark:text-gray-100 hover:border-coral-accent'
                       }`}
                       whileHover={{ scale: 1.1 }}
@@ -628,7 +628,7 @@ const Flashcards: React.FC = () => {
                           exit={{ opacity: 0, y: -24 * slideDirection }}
                           transition={{ type: 'spring', stiffness: 240, damping: 26 }}
                           whileTap={{ scale: 0.995 }}
-                          aria-label="Flip flashcard"
+                          aria-label={isFlipped ? 'Απόκρυψη απάντησης' : 'Εμφάνιση απάντησης'}
                         >
                           {currentCardProgress?.difficult && (
                             <AlertCircle className="absolute top-4 right-4 w-5 h-5 text-red-500" />
@@ -661,18 +661,22 @@ const Flashcards: React.FC = () => {
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <button
+                          type="button"
                           onClick={goPrev}
                           disabled={currentCardIndex === 0}
-                          className="px-3 py-2 rounded-lg border border-coral-accent/30 bg-white text-coral-strong hover:bg-coral-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed dark:bg-[#3a2658] dark:text-coral-light dark:border-coral-accent/40 dark:hover:bg-[#2d1c48]"
+                          aria-label="Προηγούμενη κάρτα"
+                          className="min-h-11 min-w-11 px-3 py-2 rounded-lg border border-coral-accent/30 bg-white text-coral-strong hover:bg-coral-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed dark:bg-[#3a2658] dark:text-coral-light dark:border-coral-accent/40 dark:hover:bg-[#2d1c48]"
                         >
-                          <ChevronLeft className="w-4 h-4" />
+                          <ChevronLeft className="w-4 h-4" aria-hidden />
                         </button>
                         <button
+                          type="button"
                           onClick={goNext}
                           disabled={currentCardIndex >= filteredCards.length - 1}
-                          className="px-3 py-2 rounded-lg border border-coral-accent/30 bg-white text-coral-strong hover:bg-coral-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed dark:bg-[#3a2658] dark:text-coral-light dark:border-coral-accent/40 dark:hover:bg-[#2d1c48]"
+                          aria-label="Επόμενη κάρτα"
+                          className="min-h-11 min-w-11 px-3 py-2 rounded-lg border border-coral-accent/30 bg-white text-coral-strong hover:bg-coral-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed dark:bg-[#3a2658] dark:text-coral-light dark:border-coral-accent/40 dark:hover:bg-[#2d1c48]"
                         >
-                          <ChevronRight className="w-4 h-4" />
+                          <ChevronRight className="w-4 h-4" aria-hidden />
                         </button>
                       </div>
 
@@ -717,7 +721,7 @@ const Flashcards: React.FC = () => {
                     </p>
                     <button
                       onClick={() => setStudyMode('all')}
-                      className="mt-4 px-4 py-2 bg-coral-accent text-white rounded-lg font-semibold hover:bg-coral-strong transition-colors"
+                      className="mt-4 px-4 py-2 bg-[#c2185b] text-white rounded-lg font-semibold hover:bg-[#9d1448] transition-colors"
                     >
                       Προβολή όλων
                     </button>

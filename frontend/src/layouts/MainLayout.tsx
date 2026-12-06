@@ -130,7 +130,7 @@ const NavDropdown: React.FC<{ title: string; items: MenuLinkItem[]; to?: string 
 
   const triggerClass = `py-2 px-3 rounded-xl font-semibold text-sm xl:text-base inline-flex items-center gap-1 ${
     sectionActive
-      ? 'bg-[#e06d88] text-white'
+      ? 'bg-[#c2185b] text-white'
       : 'text-gray-700 dark:text-gray-200 hover:text-coral-accent dark:hover:text-coral-light'
   }`;
 
@@ -276,7 +276,8 @@ const ThemeToggleButton: React.FC<{
 }> = ({ isDark, onToggle, className = '' }) => (
   <button
     type="button"
-    aria-label="Theme toggle"
+    aria-label={isDark ? 'Εναλλαγή σε φωτεινό θέμα' : 'Εναλλαγή σε σκοτεινό θέμα'}
+    aria-pressed={isDark}
     onClick={onToggle}
     className={`min-h-11 min-w-11 p-1.5 rounded-xl border border-coral-accent/35 text-coral-accent hover:bg-coral-wash transition-colors touch-manipulation inline-flex items-center justify-center ${className}`}
     title={isDark ? 'Φωτεινό θέμα' : 'Σκοτεινό θέμα'}
@@ -416,6 +417,12 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             : 'bg-coral-wash dark:bg-gradient-to-br dark:from-[#2d1c48] dark:via-[#2d1c48] dark:to-[#1a1028]'
       }`}
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-base focus:font-bold focus:text-[#c2185b] focus:shadow-lg"
+      >
+        Μετάβαση στο περιεχόμενο
+      </a>
       {/* Navbar Container */}
       <motion.div
         initial={false}
@@ -491,7 +498,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
               ) : (
                 <NavLink
                   to="/login"
-                  className="ml-2 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-coral-accent hover:bg-coral-strong text-white font-bold shadow touch-manipulation transition-colors"
+                  className="ml-2 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#c2185b] hover:bg-[#9d1448] text-white font-bold shadow touch-manipulation transition-colors"
                 >
                   <LogIn className="w-4.5 h-4.5" aria-hidden />
                   Σύνδεση
@@ -513,7 +520,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 aria-controls="mobile-nav-drawer"
                 aria-label={isMenuOpen ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού'}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="min-h-11 min-w-11 p-3 rounded-xl text-white bg-coral-accent hover:bg-coral-strong shadow-lg touch-manipulation inline-flex items-center justify-center transition-colors"
+                className="min-h-11 min-w-11 p-3 rounded-xl text-white bg-[#c2185b] hover:bg-[#9d1448] shadow-lg touch-manipulation inline-flex items-center justify-center transition-colors"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -673,7 +680,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="flex-grow relative z-10 pb-[env(safe-area-inset-bottom,0px)] pt-20">
+      <main id="main-content" tabIndex={-1} className="flex-grow relative z-10 pb-[env(safe-area-inset-bottom,0px)] pt-20 outline-none">
         {children}
       </main>
 

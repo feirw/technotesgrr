@@ -1,22 +1,18 @@
 import { describe, expect, test } from 'bun:test';
 import {
   applyDayRollover,
-  applyPreset,
   createFreshState,
   daysBetween,
-  durationMsForPhase,
   formatCountdown,
   getDayKey,
+  liveRunMs,
+  liveTodayMs,
   migrateTimerState,
-  nextPhaseAfterFocus,
   pause,
-  remainingMs,
   resetDay,
-  resetSession,
-  skip,
+  resetRun,
   start,
   tick,
-  updateCustomDurations,
 } from './studyTimer';
 
 describe('getDayKey', () => {
@@ -34,12 +30,16 @@ describe('daysBetween', () => {
 });
 
 describe('migrateTimerState', () => {
-  test('migrates v1 stopwatch into paused focus session', () => {
+  test('keeps studied time from an older pomodoro state and starts the clock at zero', () => {
     const now = new Date('2026-10-06T12:00:00');
     const state = migrateTimerState(
       {
-        elapsedMs: 45 * 60_000,
+        version: 2,
+        focusElapsedMs: 45 * 60_000,
         isRunning: true,
+        endsAt: now.getTime() + 10_000,
+        phase: 'focus',
+        remainingMs: 25 * 60_000,
         dailyGoalMin: 90,
         sessionsToday: 3,
         lastDayKey: '2026-10-06',
@@ -48,38 +48,34 @@ describe('migrateTimerState', () => {
       },
       now,
     );
-    expect(state.version).toBe(2);
-    expect(state.focusElapsedMs).toBe(45 * 60_000);
+    expect(state.version).toBe(3);
+    expect(state.todayMs).toBe(45 * 60_000);
+    expect(state.runMs).toBe(0);
     expect(state.isRunning).toBe(false);
-    expect(state.endsAt).toBeNull();
-    expect(state.phase).toBe('focus');
-    expect(state.remainingMs).toBe(25 * 60_000);
+    expect(state.startedAt).toBeNull();
     expect(state.dailyGoalMin).toBe(90);
-    expect(state.sessionsToday).toBe(3);
   });
 
-  test('clamps invalid numbers', () => {
-    const state = migrateTimerState({ dailyGoalMin: -5, settings: { focusMin: 0, volume: 4 } });
+  test('clamps an invalid daily goal', () => {
+    const state = migrateTimerState({ dailyGoalMin: -5 });
     expect(state.dailyGoalMin).toBe(10);
-    expect(state.settings.focusMin).toBe(1);
-    expect(state.settings.volume).toBe(1);
   });
 });
 
 describe('applyDayRollover', () => {
-  test('resets daily totals at local midnight and keeps streak if consecutive', () => {
+  test('resets the clock at local midnight and keeps a consecutive streak', () => {
     const yesterday = createFreshState(new Date(2026, 9, 5, 22, 0, 0));
-    yesterday.focusElapsedMs = 80 * 60_000;
-    yesterday.sessionsToday = 2;
+    yesterday.todayMs = 80 * 60_000;
+    yesterday.runMs = 5 * 60_000;
     yesterday.lastCompletedDate = '2026-10-05';
     yesterday.streakDays = 4;
     yesterday.isRunning = true;
-    yesterday.endsAt = Date.now() + 10_000;
+    yesterday.startedAt = Date.now();
 
     const next = applyDayRollover(yesterday, new Date(2026, 9, 6, 0, 5, 0));
     expect(next.lastDayKey).toBe('2026-10-06');
-    expect(next.focusElapsedMs).toBe(0);
-    expect(next.sessionsToday).toBe(0);
+    expect(next.todayMs).toBe(0);
+    expect(next.runMs).toBe(0);
     expect(next.isRunning).toBe(false);
     expect(next.streakDays).toBe(4);
   });
@@ -93,112 +89,64 @@ describe('applyDayRollover', () => {
   });
 });
 
-describe('countdown timestamps', () => {
-  test('remainingMs uses endsAt while running', () => {
+describe('stopwatch', () => {
+  test('starts at zero and counts up', () => {
     const now = new Date('2026-10-06T12:00:00');
-    let state = createFreshState(now);
-    state = start(state, now);
-    expect(state.endsAt).toBe(now.getTime() + 25 * 60_000);
-    expect(remainingMs(state, now.getTime() + 5_000)).toBe(25 * 60_000 - 5_000);
+    const state = start(createFreshState(now), now);
+    expect(liveRunMs(state, now.getTime())).toBe(0);
+    expect(formatCountdown(liveRunMs(state, now.getTime() + 5_000))).toBe('00:05');
+    expect(liveTodayMs(state, now.getTime() + 5_000)).toBe(5_000);
   });
 
-  test('pause freezes remaining time', () => {
+  test('pause freezes the clock and keeps the time in today', () => {
     const now = new Date('2026-10-06T12:00:00');
-    let state = start(createFreshState(now), now);
+    const running = start(createFreshState(now), now);
     const later = new Date(now.getTime() + 10_000);
-    state = pause(state, later);
-    expect(state.isRunning).toBe(false);
-    expect(state.endsAt).toBeNull();
-    expect(state.remainingMs).toBe(25 * 60_000 - 10_000);
+    const paused = pause(running, later);
+    expect(paused.isRunning).toBe(false);
+    expect(paused.startedAt).toBeNull();
+    expect(paused.runMs).toBe(10_000);
+    expect(paused.todayMs).toBe(10_000);
+    expect(liveRunMs(paused, later.getTime() + 20_000)).toBe(10_000);
   });
 
-  test('tick adds only focus time to daily total', () => {
+  test('resume continues from the paused time', () => {
     const now = new Date('2026-10-06T12:00:00');
-    let state = start(createFreshState(now), now);
-    const { state: afterFocus } = tick(state, new Date(now.getTime() + 8_000));
-    expect(afterFocus.focusElapsedMs).toBe(8_000);
-
-    const skipped = skip(afterFocus, new Date(now.getTime() + 8_000));
-    expect(skipped.state.phase).toBe('shortBreak');
-    const runningBreak = start(skipped.state, new Date(now.getTime() + 8_000));
-    const { state: afterBreak } = tick(runningBreak, new Date(now.getTime() + 13_000));
-    expect(afterBreak.phase).toBe('shortBreak');
-    expect(afterBreak.focusElapsedMs).toBe(afterFocus.focusElapsedMs);
+    const paused = pause(start(createFreshState(now), now), new Date(now.getTime() + 10_000));
+    const again = start(paused, new Date(now.getTime() + 15_000));
+    expect(liveRunMs(again, now.getTime() + 20_000)).toBe(15_000);
   });
 
-  test('completing a focus session starts a short break', () => {
+  test('reset clears the clock and keeps today', () => {
     const now = new Date('2026-10-06T12:00:00');
-    let state = start(createFreshState(now), now);
-    state = { ...state, remainingMs: 1, endsAt: now.getTime() + 1 };
-    const { state: next, phaseJustEnded } = tick(state, new Date(now.getTime() + 2));
-    expect(phaseJustEnded).toBe('focus');
-    expect(next.phase).toBe('shortBreak');
-    expect(next.sessionsToday).toBe(1);
-    expect(next.isRunning).toBe(false);
-    expect(next.remainingMs).toBe(5 * 60_000);
+    const running = start(createFreshState(now), now);
+    const reset = resetRun(running, new Date(now.getTime() + 12_000));
+    expect(reset.runMs).toBe(0);
+    expect(reset.isRunning).toBe(false);
+    expect(reset.todayMs).toBe(12_000);
   });
 
-  test('skip does not complete twice when remaining is already zero', () => {
+  test('tick does not stop a running timer', () => {
     const now = new Date('2026-10-06T12:00:00');
-    let state = start(createFreshState(now), now);
-    state = { ...state, remainingMs: 0, endsAt: now.getTime() };
-    const { state: next, phaseJustEnded } = skip(state, now);
-    expect(phaseJustEnded).toBe('focus');
-    expect(next.phase).toBe('shortBreak');
-    expect(next.sessionsToday).toBe(1);
-  });
-
-  test('long break every 4 focus sessions', () => {
-    expect(nextPhaseAfterFocus(1, 4)).toBe('shortBreak');
-    expect(nextPhaseAfterFocus(4, 4)).toBe('longBreak');
-    expect(nextPhaseAfterFocus(8, 4)).toBe('longBreak');
+    const running = start(createFreshState(now), now);
+    const next = tick(running, new Date(now.getTime() + 60_000));
+    expect(next.isRunning).toBe(true);
+    expect(liveRunMs(next, now.getTime() + 60_000)).toBe(60_000);
   });
 });
 
 describe('controls', () => {
-  test('resetSession restores current phase duration', () => {
-    const now = new Date('2026-10-06T12:00:00');
-    let state = start(createFreshState(now), now);
-    state = pause(state, new Date(now.getTime() + 30_000));
-    const reset = resetSession(state, now);
-    expect(reset.isRunning).toBe(false);
-    expect(reset.remainingMs).toBe(durationMsForPhase(reset.settings, 'focus'));
-    expect(reset.focusElapsedMs).toBe(state.focusElapsedMs);
-  });
-
-  test('resetDay clears today but keeps streak metadata', () => {
+  test('resetDay clears today and the clock but keeps streak metadata', () => {
     const now = new Date('2026-10-06T12:00:00');
     const state = createFreshState(now);
-    state.focusElapsedMs = 20 * 60_000;
-    state.sessionsToday = 2;
+    state.todayMs = 20 * 60_000;
+    state.runMs = 5_000;
     state.streakDays = 5;
     state.lastCompletedDate = '2026-10-05';
     const reset = resetDay(state, now);
-    expect(reset.focusElapsedMs).toBe(0);
-    expect(reset.sessionsToday).toBe(0);
+    expect(reset.todayMs).toBe(0);
+    expect(reset.runMs).toBe(0);
     expect(reset.streakDays).toBe(5);
-    expect(reset.phase).toBe('focus');
-  });
-
-  test('preset change pauses and applies durations', () => {
-    const now = new Date('2026-10-06T12:00:00');
-    const state = applyPreset(start(createFreshState(now), now), '50-10', now);
-    expect(state.settings.focusMin).toBe(50);
-    expect(state.settings.shortBreakMin).toBe(10);
-    expect(state.isRunning).toBe(false);
-    expect(state.remainingMs).toBe(50 * 60_000);
-  });
-
-  test('custom durations reject zero and negatives', () => {
-    const state = updateCustomDurations(createFreshState(), {
-      focusMin: -10,
-      shortBreakMin: 0,
-      longBreakMin: 999,
-    });
-    expect(state.settings.focusMin).toBe(1);
-    expect(state.settings.shortBreakMin).toBe(1);
-    expect(state.settings.longBreakMin).toBe(60);
-    expect(state.settings.presetId).toBe('custom');
   });
 });
 

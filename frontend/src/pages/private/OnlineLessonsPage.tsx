@@ -83,7 +83,7 @@ const OnlineLessonsPage: React.FC = () => {
           <h1 className="text-3xl font-black tracking-tight text-gray-900 dark:text-[#faf5ef] sm:text-4xl">
             Online Μαθήματα
           </h1>
-          <span className="mt-4 inline-flex items-center rounded-full bg-[#f07f97] px-6 py-2.5 text-lg font-black uppercase tracking-wide text-white sm:text-xl">
+          <span className="mt-4 inline-flex items-center rounded-full bg-[#c2185b] px-6 py-2.5 text-lg font-black uppercase tracking-wide text-white sm:text-xl">
             Σύντομα
           </span>
           <p className="mt-3 text-xs font-bold uppercase tracking-wide text-[#f07f97]">

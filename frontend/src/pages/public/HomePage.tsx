@@ -375,7 +375,7 @@ const HomePage: React.FC = () => {
               <motion.div whileTap={{ scale: 0.98 }}>
                 <Link
                   to={user ? '/proetoimasia' : '/login?redirect=%2Fproetoimasia'}
-                  className="hero-cta-glow relative inline-flex items-center gap-3 px-10 py-5 text-lg sm:text-xl bg-white hover:bg-[#fff5f8] text-[#e06d88] font-extrabold rounded-full transition-colors transition-transform hover:-translate-y-1"
+                  className="hero-cta-glow relative inline-flex items-center gap-3 px-10 py-5 text-lg sm:text-xl bg-white hover:bg-[#fff5f8] text-[#c2185b] font-extrabold rounded-full transition-colors transition-transform hover:-translate-y-1"
                 >
                   <span>Ξεκίνα την προετοιμασία</span>
                 </Link>

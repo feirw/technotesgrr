@@ -27,7 +27,7 @@ const NotFound: React.FC = () => {
 
         <Link
           to="/"
-          className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#f07f97] px-8 py-3 text-lg font-extrabold text-white shadow-lg transition-colors hover:bg-[#e06d88]"
+          className="mt-8 inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#c2185b] px-8 py-3 text-lg font-extrabold text-white shadow-lg transition-colors hover:bg-[#9d1448]"
         >
           <Home className="h-5 w-5" aria-hidden />
           Επιστροφή στην αρχική

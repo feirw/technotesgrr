@@ -72,7 +72,7 @@ const CsCareerPathPage: React.FC = () => {
             href={CS_CAREER_PATH_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#f07f97] hover:bg-[#e76a85] text-white font-bold text-sm sm:text-base px-5 py-3 transition-colors"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#c2185b] hover:bg-[#9d1448] text-white font-bold text-sm sm:text-base px-5 py-3 transition-colors"
           >
             CS Career Path
             <ExternalLink className="w-4 h-4 shrink-0" aria-hidden />

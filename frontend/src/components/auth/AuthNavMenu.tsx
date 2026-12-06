@@ -13,7 +13,7 @@ const initialOf = (name: string) => name.trim().charAt(0).toUpperCase() || '?';
 const Avatar: React.FC<{ name: string }> = ({ name }) => (
   <span
     aria-hidden
-    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e06d88] text-sm font-black text-white"
+    className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#c2185b] text-sm font-black text-white"
   >
     {initialOf(name)}
   </span>
@@ -56,7 +56,7 @@ export const AuthNavDesktop: React.FC = () => {
         </NavLink>
         <NavLink
           to="/signup"
-          className="inline-flex min-h-11 items-center px-4 rounded-xl bg-coral-accent hover:bg-coral-strong text-white font-bold shadow touch-manipulation transition-colors whitespace-nowrap"
+          className="inline-flex min-h-11 items-center px-4 rounded-xl bg-[#c2185b] hover:bg-[#9d1448] text-white font-bold shadow touch-manipulation transition-colors whitespace-nowrap"
         >
           {N.signup}
         </NavLink>
@@ -159,7 +159,7 @@ export const AuthNavMobile: React.FC<{ onNavigate: () => void }> = ({ onNavigate
           <NavLink
             to="/signup"
             onClick={onNavigate}
-            className="w-full flex min-h-11 items-center gap-3 py-3.5 px-4 rounded-xl text-white bg-coral-accent hover:bg-coral-strong font-bold shadow touch-manipulation"
+            className="w-full flex min-h-11 items-center gap-3 py-3.5 px-4 rounded-xl text-white bg-[#c2185b] hover:bg-[#9d1448] font-bold shadow touch-manipulation"
           >
             <UserPlus className="h-5 w-5 shrink-0" aria-hidden />
             {N.signup}

@@ -105,7 +105,7 @@ export const CareersModal: React.FC<CareersModalProps> = ({
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="shrink-0 bg-gradient-to-r from-[#f07f97] via-[#f07f97] to-[#e06d88] text-white px-3 sm:px-4 py-3">
+            <div className="shrink-0 bg-gradient-to-r from-[#c2185b] via-[#c2185b] to-[#9d1448] text-white px-3 sm:px-4 py-3">
               <div className="flex items-start gap-2 pr-7 sm:pr-8">
                 <button
                   type="button"
@@ -207,7 +207,7 @@ export const CareersModal: React.FC<CareersModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-[#f07f97] text-white hover:bg-[#e06d88] transition-colors"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold bg-[#c2185b] text-white hover:bg-[#9d1448] transition-colors"
               >
                 <ArrowLeft size={14} />
                 Πίσω

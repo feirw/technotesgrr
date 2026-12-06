@@ -15,6 +15,7 @@ import {
 import { apiFetch } from '@/utils/apiClient';
 import { getBackendUrl } from '@/utils/backendUrl';
 import ShareResultButton from '@/components/shared/ShareResultButton';
+import { scoreSelectedAnswers } from '@/utils/quizScore';
 
 // --- Types ---
 
@@ -94,14 +95,7 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
   // Calculate score whenever selectedAnswers changes
   useEffect(() => {
     if (quiz?.questions && selectedAnswers) {
-      const correctCount = Object.entries(selectedAnswers).filter(([qIdxStr, ansIdx]) => {
-        const qIdx = parseInt(qIdxStr, 10);
-        const q = quiz.questions[qIdx];
-        // Ensure ansIdx is treated as a number
-        return q?.answers?.[ansIdx as number]?.correct;
-      }).length;
-
-      setScore({ correct: correctCount, total: Object.keys(selectedAnswers).length });
+      setScore(scoreSelectedAnswers(quiz.questions, selectedAnswers));
     }
   }, [selectedAnswers, quiz]);
 
@@ -399,16 +393,16 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
             <AnimatePresence>
               {allAnswered && isLastQuestion && selected !== null && (
                 <motion.div
-                  className="mb-3 sm:mb-6 p-4 sm:p-5 md:p-6 rounded-2xl bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950/30 dark:to-emerald-950/20 border-2 border-green-300 dark:border-green-700 text-center"
+                  className="mb-3 sm:mb-6 p-4 sm:p-5 md:p-6 rounded-2xl border-2 border-[#f07f97]/40 bg-white text-center shadow-md dark:border-white/15 dark:bg-[#3a2658]"
                   initial={{ opacity: 0, y: -10, height: 0 }}
                   animate={{ opacity: 1, y: 0, height: 'auto' }}
                   exit={{ opacity: 0, height: 0 }}
                   transition={{ duration: 0.4 }}
                 >
-                  <p className="font-black text-lg md:text-xl text-green-800 dark:text-green-300 mb-1">
-                    🎉 Ολοκλήρωσες το «{quiz.title}»!
+                  <p className="mb-1 text-lg font-black text-gray-900 dark:text-[#faf5ef] md:text-xl">
+                    Ολοκλήρωσες το «{quiz.title}»
                   </p>
-                  <p className="text-sm md:text-base text-green-700 dark:text-green-400 mb-4">
+                  <p className="mb-4 text-sm font-bold text-[#c2185b] dark:text-[#ffc4d6] md:text-base">
                     Τελικό σκορ: {score.correct}/{score.total} ({scorePercentage}%)
                   </p>
                   <ShareResultButton
@@ -453,6 +447,11 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
                 </motion.div>
               )}
             </AnimatePresence>
+            <div className="sr-only" aria-live="polite">
+              {selected !== null && question
+                ? `${question.answers[selected]?.correct ? 'Σωστό' : 'Λάθος'}. ${question.explanation ?? ''}`
+                : ''}
+            </div>
             {/* Answers */}
             <div className="space-y-2 sm:space-y-3 mb-4 sm:mb-8">
               {question?.answers?.map((ans, idx) => {
@@ -514,20 +513,24 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
                     {/* Icons */}
                     {isRevealed && isCorrect && (
                       <motion.div
+                        className="flex items-center gap-1 text-green-700 dark:text-green-300"
                         initial={{ scale: 0, rotate: -180 }}
                         animate={{ scale: 1, rotate: 0 }}
                         transition={{ type: 'spring', stiffness: 500, delay: 0.1 }}
                       >
-                        <CheckCircle className="w-7 h-7 text-green-500" />
+                        <CheckCircle className="w-7 h-7 text-green-500" aria-hidden />
+                        <span className="text-sm font-bold">Σωστό</span>
                       </motion.div>
                     )}
                     {isRevealed && isSelected && !isCorrect && (
                       <motion.div
+                        className="flex items-center gap-1 text-red-700 dark:text-red-300"
                         initial={{ scale: 0, rotate: 180 }}
                         animate={{ scale: 1, rotate: 0 }}
                         transition={{ type: 'spring', stiffness: 500, delay: 0.1 }}
                       >
-                        <XCircle className="w-7 h-7 text-red-500" />
+                        <XCircle className="w-7 h-7 text-red-500" aria-hidden />
+                        <span className="text-sm font-bold">Λάθος</span>
                       </motion.div>
                     )}
 
@@ -608,7 +611,7 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
                       onClick={() => goToQuestion(idx)}
                       className={`
                         relative w-8 h-8 rounded-full font-bold text-xs transition-all flex-shrink-0
-                        ${current === idx ? 'bg-gradient-to-r from-[#f07f97] to-[#e06d88] text-white scale-110 ring-2 ring-[#f07f97]/40' : ''}
+                        ${current === idx ? 'bg-gradient-to-r from-[#c2185b] to-[#9d1448] text-white scale-110 ring-2 ring-[#f07f97]/40' : ''}
                         ${isAnswered && current !== idx && isCorrectSelected ? 'bg-green-200 text-green-700 dark:bg-green-900/50 dark:text-green-300' : ''}
                         ${isAnswered && current !== idx && !isCorrectSelected ? 'bg-red-200 text-red-700 dark:bg-red-900/50 dark:text-red-300' : ''}
                         ${!isAnswered && current !== idx ? 'bg-gray-200 text-gray-600 hover:bg-gray-300 dark:bg-[#3a2658] dark:text-gray-300 dark:hover:bg-[#4a3568]' : ''}

@@ -80,7 +80,7 @@ export const SchoolCurriculumModal: React.FC<SchoolCurriculumModalProps> = ({
             transition={{ type: 'spring', stiffness: 320, damping: 32 }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="shrink-0 bg-gradient-to-r from-[#f07f97] via-[#f07f97] to-[#e06d88] text-white px-4 sm:px-6 py-4 sm:py-5">
+            <div className="shrink-0 bg-gradient-to-r from-[#c2185b] via-[#c2185b] to-[#9d1448] text-white px-4 sm:px-6 py-4 sm:py-5">
               <div className="flex items-start gap-3 pr-8 sm:pr-10">
                 <button
                   type="button"
@@ -182,7 +182,7 @@ export const SchoolCurriculumModal: React.FC<SchoolCurriculumModalProps> = ({
               <button
                 type="button"
                 onClick={onClose}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-[#f07f97] text-white hover:bg-[#e06d88] transition-colors"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-[#c2185b] text-white hover:bg-[#9d1448] transition-colors"
               >
                 <ArrowLeft size={16} />
                 Πίσω
