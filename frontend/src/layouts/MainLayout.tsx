@@ -75,9 +75,6 @@ type MenuLinkItem = {
 };
 
 const PREP_MENU_ITEMS: MenuLinkItem[] = PREP_TOOLS.map((item) => {
-  if (item.to === '/gloglossa') {
-    return { ...item, onPrefetch: loadGloglossaPage };
-  }
   if (item.to === '/vivlia') {
     return {
       ...item,
@@ -116,21 +113,35 @@ const JUNIOR_MENU_ITEMS: MenuLinkItem[] = [
   { to: '/for-juniors/lykeio', label: 'Λύκειο' },
 ];
 
-const NavDropdown: React.FC<{ title: string; items: MenuLinkItem[]; to?: string }> = ({
-  title,
-  items,
-  to,
-}) => {
+const PROJECT_MENU_ITEMS: MenuLinkItem[] = [
+  { to: '/learn-glossa', label: 'Μάθε ΓΛΩΣΣΑ', iconSrc: MENU_ICONS.learnGlossa },
+  {
+    to: '/gloglossa',
+    label: 'Διερμηνευτής ΓΛΩΣΣΑΣ',
+    iconSrc: MENU_ICONS.gloglossa,
+    onPrefetch: loadGloglossaPage,
+  },
+];
+
+const NavDropdown: React.FC<{
+  title: string;
+  items: MenuLinkItem[];
+  to?: string;
+  activeFromItems?: boolean;
+}> = ({ title, items, to, activeFromItems = false }) => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const sectionActive = Boolean(
-    to && (location.pathname === to || location.pathname.startsWith(`${to}/`))
-  );
+  const sectionActive =
+    Boolean(to && (location.pathname === to || location.pathname.startsWith(`${to}/`))) ||
+    (activeFromItems &&
+      items.some(
+        (item) => location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)
+      ));
 
   const triggerClass = `py-2 px-3 rounded-xl font-semibold text-sm xl:text-base inline-flex items-center gap-1 ${
     sectionActive
-      ? 'bg-[#c2185b] text-white'
+      ? 'bg-[#e06d88] text-white'
       : 'text-gray-700 dark:text-gray-200 hover:text-coral-accent dark:hover:text-coral-light'
   }`;
 
@@ -419,7 +430,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
     >
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-base focus:font-bold focus:text-[#c2185b] focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-base focus:font-bold focus:text-[#e06d88] focus:shadow-lg"
       >
         Μετάβαση στο περιεχόμενο
       </a>
@@ -465,6 +476,12 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                   <NavDropdown title="Προετοιμασία" items={PREP_MENU_ITEMS} to="/proetoimasia" />
                   <NavDropdown title="Σχολές" items={SCHOOLS_MENU_ITEMS} />
                   <NavDropdown title="For Juniors" items={JUNIOR_MENU_ITEMS} to="/for-juniors" />
+                  <NavDropdown
+                    title="Projects"
+                    items={PROJECT_MENU_ITEMS}
+                    to="/learn-glossa"
+                    activeFromItems
+                  />
                 </>
               )}
               <NavButton to="/community">Community</NavButton>
@@ -498,7 +515,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
               ) : (
                 <NavLink
                   to="/login"
-                  className="ml-2 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#c2185b] hover:bg-[#9d1448] text-white font-bold shadow touch-manipulation transition-colors"
+                  className="ml-2 flex items-center gap-2 px-4 py-2.5 rounded-xl bg-coral-accent hover:bg-coral-strong text-white font-bold shadow touch-manipulation transition-colors"
                 >
                   <LogIn className="w-4.5 h-4.5" aria-hidden />
                   Σύνδεση
@@ -520,7 +537,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 aria-controls="mobile-nav-drawer"
                 aria-label={isMenuOpen ? 'Κλείσιμο μενού' : 'Άνοιγμα μενού'}
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="min-h-11 min-w-11 p-3 rounded-xl text-white bg-[#c2185b] hover:bg-[#9d1448] shadow-lg touch-manipulation inline-flex items-center justify-center transition-colors"
+                className="min-h-11 min-w-11 p-3 rounded-xl text-white bg-coral-accent hover:bg-coral-strong shadow-lg touch-manipulation inline-flex items-center justify-center transition-colors"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -641,6 +658,18 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                           isActiveOverride={
                             location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)
                           }
+                        >
+                          {item.label}
+                        </MobileNavButton>
+                      ))}
+
+                      <MobileMenuSectionTitle>Projects</MobileMenuSectionTitle>
+                      {PROJECT_MENU_ITEMS.map((item) => (
+                        <MobileNavButton
+                          key={item.to}
+                          to={item.to}
+                          iconSrc={item.iconSrc}
+                          onClick={closeMenu}
                         >
                           {item.label}
                         </MobileNavButton>

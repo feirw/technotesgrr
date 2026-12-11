@@ -24,7 +24,8 @@ type ExamMode =
   | 'eimaste-mesa-b'
   | 'eimaste-mesa-c'
   | 'trapeza-thema-b'
-  | 'trapeza-thema-d';
+  | 'trapeza-thema-d'
+  | 'askiseis-panellinies';
 
 interface ExamItem {
   id: string;
@@ -145,6 +146,24 @@ const numberedTrapezaItems = (count: number): ExamItem[] =>
 const TRAPEZA_THEMA_B = numberedTrapezaItems(75);
 const TRAPEZA_THEMA_D = numberedTrapezaItems(80);
 
+const ASKISEIS_PANELLINIES: ExamItem[] = [
+  {
+    id: 'thema-a',
+    label: 'Θέμα Α',
+    path: '/pdfs/askiseis-panellinies/thema-a.pdf',
+  },
+  {
+    id: 'thema-g',
+    label: 'Θέμα Γ',
+    path: '/pdfs/askiseis-panellinies/thema-g.pdf',
+  },
+  {
+    id: 'thema-d',
+    label: 'Θέμα Δ',
+    path: '/pdfs/askiseis-panellinies/thema-d.pdf',
+  },
+];
+
 const MODE_ITEMS: Record<ExamMode, ExamItem[]> = {
   kanonikes: KANONIKES_ITEMS,
   epanaliptikes: EPANALIPTIKES_ITEMS,
@@ -155,6 +174,7 @@ const MODE_ITEMS: Record<ExamMode, ExamItem[]> = {
   'eimaste-mesa-c': EIMASTE_MESA_C,
   'trapeza-thema-b': TRAPEZA_THEMA_B,
   'trapeza-thema-d': TRAPEZA_THEMA_D,
+  'askiseis-panellinies': ASKISEIS_PANELLINIES,
 };
 
 const MODE_TABS: ModeTabConfig[] = [
@@ -197,6 +217,12 @@ const MODE_TABS: ModeTabConfig[] = [
     mobileLabel: 'Τράπεζα · Δ',
     count: TRAPEZA_THEMA_D.length,
   },
+  {
+    mode: 'askiseis-panellinies',
+    label: 'Ασκήσεις από Πανελλήνιες',
+    mobileLabel: 'Ασκήσεις',
+    count: ASKISEIS_PANELLINIES.length,
+  },
 ];
 
 const YEAR_MODES: ExamMode[] = ['kanonikes', 'epanaliptikes', 'oefe-a', 'oefe-b'];
@@ -222,7 +248,7 @@ const TopicCard: React.FC<TopicCardProps> = ({ item, mode, isSelected, onClick, 
         focus:outline-none focus:ring-2 focus:ring-coral-accent focus:ring-offset-2
         ${
           isSelected
-            ? 'bg-[#c2185b] text-white sm:scale-105 shadow-2xl ring-2 ring-coral-light/60'
+            ? 'bg-coral-accent text-white sm:scale-105 shadow-2xl ring-2 ring-coral-light/60'
             : 'bg-white dark:bg-[#2d1c48] text-gray-800 dark:text-white hover:shadow-xl active:scale-[0.98]'
         }
       `}
@@ -378,9 +404,10 @@ const PaliathemataPage: React.FC = () => {
     }
   };
 
+  const isTopicMode = mode.startsWith('trapeza') || mode === 'askiseis-panellinies';
   const searchPlaceholder = mode.startsWith('eimaste-mesa')
     ? 'Αναζήτηση περιόδου...'
-    : mode.startsWith('trapeza')
+    : isTopicMode
       ? 'Αναζήτηση θέματος...'
       : 'Αναζήτηση έτους...';
 
@@ -388,7 +415,7 @@ const PaliathemataPage: React.FC = () => {
     ? filteredItems.length === 1
       ? 'περίοδος'
       : 'περίοδοι'
-    : mode.startsWith('trapeza')
+    : isTopicMode
       ? filteredItems.length === 1
         ? 'θέμα'
         : 'θέματα'
@@ -435,7 +462,7 @@ const PaliathemataPage: React.FC = () => {
                       relative rounded-xl overflow-hidden font-bold text-xs sm:text-sm transition-all
                       ${
                         selected
-                          ? 'bg-[#c2185b] text-white shadow-lg'
+                          ? 'bg-coral-accent text-white shadow-lg'
                           : 'bg-gray-100 dark:bg-[#2d1c48] text-gray-700 dark:text-gray-300'
                       }
                     `}
@@ -471,6 +498,11 @@ const PaliathemataPage: React.FC = () => {
                             <span className="block">
                               {tab.mode === 'trapeza-thema-b' ? 'Θέμα Β' : 'Θέμα Δ'}
                             </span>
+                          </span>
+                        ) : tab.mode === 'askiseis-panellinies' ? (
+                          <span className="sm:hidden text-center text-[10px] leading-snug">
+                            <span className="block">Ασκήσεις από</span>
+                            <span className="block">Πανελλήνιες</span>
                           </span>
                         ) : (
                           <span className="sm:hidden">{tab.mobileLabel}</span>
@@ -587,7 +619,7 @@ const PaliathemataPage: React.FC = () => {
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="px-6 py-3 bg-[#c2185b] text-white rounded-lg font-semibold hover:bg-[#9d1448] transition-colors"
+                  className="px-6 py-3 bg-coral-accent text-white rounded-lg font-semibold hover:bg-coral-strong transition-colors"
                 >
                   Καθαρισμός Αναζήτησης
                 </button>

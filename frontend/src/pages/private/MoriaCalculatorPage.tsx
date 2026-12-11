@@ -457,7 +457,7 @@ const MoriaCalculatorPage: React.FC = () => {
                 className="w-5 h-5 shrink-0 text-[#f07f97] dark:text-[#ff97b2] mt-0.5"
                 aria-hidden
               />
-              <p className="text-sm sm:text-base font-bold text-[#c2185b] dark:text-[#ffc4d6] leading-snug">
+              <p className="text-sm sm:text-base font-bold text-[#e06d88] dark:text-[#ffc4d6] leading-snug">
                 Οι σχολές με ειδικά μαθήματα εμφανίζονται στο τέλος, ακολουθούμενες από τα{' '}
                 <span className="text-[#f07f97] dark:text-[#ff97b2]">Σώματα Ασφαλείας & Στρατιωτικές</span>.
               </p>

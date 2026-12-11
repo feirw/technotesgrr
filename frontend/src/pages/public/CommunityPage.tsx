@@ -28,7 +28,7 @@ const CommunityPage: React.FC = () => (
 
         <div className="p-6 sm:p-8">
           <div className="flex flex-wrap gap-2 mb-5">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff97b2]/20 dark:bg-white/10 px-3 py-1.5 text-sm font-bold text-[#c2185b] dark:text-coral-light">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#ff97b2]/20 dark:bg-white/10 px-3 py-1.5 text-sm font-bold text-[#e06d88] dark:text-coral-light">
               <Calendar className="w-4 h-4 shrink-0" aria-hidden />
               7 Δεκεμβρίου 2026
             </span>
@@ -36,7 +36,7 @@ const CommunityPage: React.FC = () => (
               href={SUIHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#ff97b2]/20 dark:bg-white/10 px-3 py-1.5 text-sm font-bold text-[#c2185b] dark:text-coral-light hover:bg-[#ff97b2]/30"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#ff97b2]/20 dark:bg-white/10 px-3 py-1.5 text-sm font-bold text-[#e06d88] dark:text-coral-light hover:bg-[#ff97b2]/30"
             >
               <MapPin className="w-4 h-4 shrink-0" aria-hidden />
               Sui Hub Athens
@@ -75,7 +75,7 @@ const CommunityPage: React.FC = () => (
               href={LUMA_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 w-full sm:w-auto min-h-14 px-10 py-4 rounded-2xl bg-[#c2185b] hover:bg-[#9d1448] text-white text-lg font-extrabold shadow-lg transition-colors"
+              className="inline-flex items-center justify-center gap-3 w-full sm:w-auto min-h-14 px-10 py-4 rounded-2xl bg-[#f07f97] hover:bg-[#e06d88] text-white text-lg font-extrabold shadow-lg transition-colors"
             >
               Δήλωσε συμμετοχή
               <ExternalLink className="w-5 h-5 shrink-0" aria-hidden />

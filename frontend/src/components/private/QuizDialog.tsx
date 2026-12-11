@@ -402,7 +402,7 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
                   <p className="mb-1 text-lg font-black text-gray-900 dark:text-[#faf5ef] md:text-xl">
                     Ολοκλήρωσες το «{quiz.title}»
                   </p>
-                  <p className="mb-4 text-sm font-bold text-[#c2185b] dark:text-[#ffc4d6] md:text-base">
+                  <p className="mb-4 text-sm font-bold text-[#e06d88] dark:text-[#ffc4d6] md:text-base">
                     Τελικό σκορ: {score.correct}/{score.total} ({scorePercentage}%)
                   </p>
                   <ShareResultButton
@@ -611,7 +611,7 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
                       onClick={() => goToQuestion(idx)}
                       className={`
                         relative w-8 h-8 rounded-full font-bold text-xs transition-all flex-shrink-0
-                        ${current === idx ? 'bg-gradient-to-r from-[#c2185b] to-[#9d1448] text-white scale-110 ring-2 ring-[#f07f97]/40' : ''}
+                        ${current === idx ? 'bg-gradient-to-r from-[#f07f97] to-[#e06d88] text-white scale-110 ring-2 ring-[#f07f97]/40' : ''}
                         ${isAnswered && current !== idx && isCorrectSelected ? 'bg-green-200 text-green-700 dark:bg-green-900/50 dark:text-green-300' : ''}
                         ${isAnswered && current !== idx && !isCorrectSelected ? 'bg-red-200 text-red-700 dark:bg-red-900/50 dark:text-red-300' : ''}
                         ${!isAnswered && current !== idx ? 'bg-gray-200 text-gray-600 hover:bg-gray-300 dark:bg-[#3a2658] dark:text-gray-300 dark:hover:bg-[#4a3568]' : ''}

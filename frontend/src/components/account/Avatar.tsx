@@ -15,7 +15,7 @@ const Avatar: React.FC<{ name: string; email: string; size?: 'md' | 'lg' }> = ({
 }) => (
   <span
     aria-hidden
-    className={`inline-flex shrink-0 select-none items-center justify-center rounded-full bg-gradient-to-br from-[#c2185b] to-[#9d1448] font-black text-white shadow-md ${
+    className={`inline-flex shrink-0 select-none items-center justify-center rounded-full bg-gradient-to-br from-[#f07f97] to-[#e06d88] font-black text-white shadow-md ${
       size === 'lg' ? 'h-20 w-20 text-3xl' : 'h-12 w-12 text-lg'
     }`}
   >

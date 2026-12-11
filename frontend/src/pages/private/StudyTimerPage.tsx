@@ -80,7 +80,7 @@ const StudyTimerPage: React.FC = () => {
               type="button"
               onClick={timer.onStartPause}
               aria-label={state.isRunning ? 'Παύση' : 'Έναρξη'}
-              className="flex min-h-11 items-center gap-2 rounded-xl bg-[#c2185b] px-5 py-3 font-bold text-white shadow transition-colors hover:bg-[#9d1448]"
+              className="flex min-h-11 items-center gap-2 rounded-xl bg-coral-accent px-5 py-3 font-bold text-white shadow transition-colors hover:bg-coral-strong"
             >
               {state.isRunning ? <Pause className="h-5 w-5" aria-hidden /> : <Play className="h-5 w-5" aria-hidden />}
               {state.isRunning ? 'Παύση' : 'Έναρξη'}
@@ -157,9 +157,9 @@ const StudyTimerPage: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mt-5 rounded-xl border border-[#f07f97]/40 bg-white p-4 text-center dark:border-white/15 dark:bg-[#2d1c48]"
+              className="mt-5 rounded-xl border border-green-200 bg-green-50 p-4 text-center dark:border-green-800 dark:bg-green-950/30"
             >
-              <p className="mb-4 flex items-center justify-center gap-2 font-semibold text-[#c2185b] dark:text-[#ffc4d6]">
+              <p className="mb-4 flex items-center justify-center gap-2 font-semibold text-green-700 dark:text-green-400">
                 <Trophy className="h-5 w-5" aria-hidden />
                 Μπράβο! Ο σημερινός στόχος μελέτης ολοκληρώθηκε.
                 {state.streakDays > 0 ? ` Σερί ${state.streakDays} ημερών.` : ''}

@@ -49,7 +49,7 @@ const LearnGlossaPage: React.FC = () => (
               href="https://www.linkedin.com/in/georgios-grammenoudis/"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-[#c2185b] underline underline-offset-2 hover:text-[#9d1448]"
+              className="font-bold text-[#f07f97] underline underline-offset-2 hover:text-[#e06d88]"
             >
               Giorgos Grammenoudis
             </a>{' '}
@@ -62,7 +62,7 @@ const LearnGlossaPage: React.FC = () => (
             href={LEARN_GLOSSA_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-8 inline-flex items-center justify-center gap-3 w-full sm:w-auto min-h-14 px-10 py-4 rounded-2xl bg-[#c2185b] hover:bg-[#9d1448] text-white text-lg font-extrabold shadow-lg transition-colors"
+            className="mt-8 inline-flex items-center justify-center gap-3 w-full sm:w-auto min-h-14 px-10 py-4 rounded-2xl bg-[#f07f97] hover:bg-[#e06d88] text-white text-lg font-extrabold shadow-lg transition-colors"
           >
             Άνοιγμα του Learn Glossa
             <ExternalLink className="w-5 h-5 shrink-0" aria-hidden />

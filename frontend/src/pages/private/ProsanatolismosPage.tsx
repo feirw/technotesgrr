@@ -686,7 +686,7 @@ const Prosanatolismospage: React.FC = () => {
                     onClick={() => setSectionIdx(idx)}
                     className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold whitespace-nowrap border transition-all shrink-0 ${
                       active
-                        ? 'bg-[#c2185b] text-white border-[#c2185b] shadow-sm'
+                        ? 'bg-[#f07f97] text-white border-[#f07f97] shadow-sm'
                         : done
                           ? 'bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
                           : 'bg-white dark:bg-[#2d1c48] text-gray-600 dark:text-gray-300 border-[#f07f97]/20 dark:border-white/10 hover:border-[#f07f97]/40'
@@ -855,7 +855,7 @@ const Prosanatolismospage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSectionIdx((i) => i + 1)}
-                    className="flex items-center gap-1 px-5 py-2.5 text-sm font-bold bg-[#c2185b] text-white rounded-xl hover:bg-[#9d1448] transition-colors shadow-sm"
+                    className="flex items-center gap-1 px-5 py-2.5 text-sm font-bold bg-[#f07f97] text-white rounded-xl hover:bg-[#e06d88] transition-colors shadow-sm"
                   >
                     Επόμενη <ChevronRight className="w-4 h-4" />
                   </button>
@@ -867,7 +867,7 @@ const Prosanatolismospage: React.FC = () => {
                     className={`flex items-center gap-1.5 px-5 sm:px-6 py-2.5 text-sm font-black rounded-xl transition-all ${
                       totalAnswered < totalQuestions || isCalc
                         ? 'bg-gray-200 dark:bg-[#2d1c48] text-gray-400 cursor-not-allowed'
-                        : 'bg-[#c2185b] text-white hover:bg-[#9d1448] shadow-md'
+                        : 'bg-[#f07f97] text-white hover:bg-[#e06d88] shadow-md'
                     }`}
                   >
                     {isCalc ? (
@@ -1019,7 +1019,7 @@ const QuestionBlock: React.FC<{
           onClick={() => onChange(qId, score)}
           className={`flex-1 h-10 rounded-xl text-sm font-black transition-all ${
             selectedScore === score
-              ? 'bg-[#c2185b] text-white shadow-sm ring-2 ring-[#f07f97]/30 dark:ring-[#ff97b2]/30'
+              ? 'bg-[#f07f97] text-white shadow-sm ring-2 ring-[#f07f97]/30 dark:ring-[#ff97b2]/30'
               : 'bg-white dark:bg-[#3a2658] text-gray-600 dark:text-gray-300 border border-[#f07f97]/10 dark:border-white/10 hover:border-[#f07f97]/40 hover:text-[#f07f97] dark:hover:text-[#ff97b2]'
           }`}
         >

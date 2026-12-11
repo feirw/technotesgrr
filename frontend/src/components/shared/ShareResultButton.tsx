@@ -186,7 +186,7 @@ const ShareResultButton: React.FC<ShareResultButtonProps> = ({ data, className =
               onClick={() => setFormat(item)}
               className={`min-h-11 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
                 selected
-                  ? 'bg-[#c2185b] text-white shadow-lg'
+                  ? 'bg-[#f07f97] text-white shadow-lg'
                   : 'border-2 border-[#f07f97]/25 bg-white text-gray-700 hover:border-[#f07f97] dark:border-white/15 dark:bg-[#3a2658] dark:text-gray-200'
               }`}
             >
@@ -200,7 +200,7 @@ const ShareResultButton: React.FC<ShareResultButtonProps> = ({ data, className =
         type="button"
         onClick={handleShare}
         disabled={status === 'preparing'}
-        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#c2185b] to-[#9d1448] px-5 py-3 font-bold text-white shadow-lg transition-colors hover:from-[#9d1448] hover:to-[#7a1038] disabled:opacity-70"
+        className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f07f97] to-[#e06d88] px-5 py-3 font-bold text-white shadow-lg transition-colors hover:from-[#e06d88] hover:to-[#d75a76] disabled:opacity-70"
       >
         {status === 'preparing' ? (
           <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
@@ -251,7 +251,7 @@ const ShareResultButton: React.FC<ShareResultButtonProps> = ({ data, className =
               />
             ) : null}
             <div className="grid gap-2">
-              <button type="button" onClick={handleDownload} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#c2185b] to-[#9d1448] px-4 py-3 font-bold text-white shadow-lg">
+              <button type="button" onClick={handleDownload} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#f07f97] to-[#e06d88] px-4 py-3 font-bold text-white shadow-lg">
                 <Download className="h-4 w-4" aria-hidden />
                 Λήψη εικόνας
               </button>

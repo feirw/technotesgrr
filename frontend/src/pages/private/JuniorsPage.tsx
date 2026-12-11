@@ -22,7 +22,7 @@ const Soon: React.FC<{ title: string; body: string }> = ({ title, body }) => (
   <div className="mx-auto max-w-lg rounded-2xl border-2 border-[#f07f97]/30 bg-white/90 px-6 py-8 text-center shadow-md dark:border-white/15 dark:bg-[#3a2658]/90">
     <h2 className="text-2xl font-black">{title}</h2>
     <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{body}</p>
-    <p className="mt-4 inline-flex rounded-full bg-[#c2185b] px-4 py-2 text-sm font-bold text-white">
+    <p className="mt-4 inline-flex rounded-full bg-[#f07f97] px-4 py-2 text-sm font-bold text-white">
       Σύντομα κοντά σας
     </p>
   </div>
@@ -196,7 +196,7 @@ const ChapterView: React.FC<{ level: JuniorLevel; grade: JuniorGrade; chapter: J
           {chapter.quizPath ? (
             <Link
               to={chapter.quizPath}
-              className="inline-flex min-h-11 items-center rounded-xl bg-gradient-to-r from-[#c2185b] to-[#9d1448] px-5 py-3 font-bold text-white shadow-lg"
+              className="inline-flex min-h-11 items-center rounded-xl bg-gradient-to-r from-[#f07f97] to-[#e06d88] px-5 py-3 font-bold text-white shadow-lg"
             >
               Quiz κεφαλαίου
             </Link>

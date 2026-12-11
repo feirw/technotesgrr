@@ -15,7 +15,7 @@ function button(href, label) {
   return `
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0;">
   <tr>
-    <td bgcolor="#c2185b" style="background:#c2185b;border-radius:16px;">
+    <td bgcolor="#f07f97" style="background:#f07f97;border-radius:16px;">
       <a href="${href}" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:800;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:16px;">${label}</a>
     </td>
   </tr>
@@ -80,12 +80,12 @@ function layout({ preheader, heading, paragraphs, cta, code, extra, footnote }) 
             ${
               cta
                 ? `<tr><td style="padding:8px 24px 8px 24px;">${button(cta.href, cta.label)}</td></tr>
-            <tr><td class="muted" style="padding:8px 24px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#6b7280;">Αν το κουμπί δεν ανοίγει, αντίγραψε αυτόν τον σύνδεσμο:<br /><a href="${cta.href}" style="color:#c2185b;word-break:break-all;">${cta.href}</a></td></tr>`
+            <tr><td class="muted" style="padding:8px 24px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#6b7280;">Αν το κουμπί δεν ανοίγει, αντίγραψε αυτόν τον σύνδεσμο:<br /><a href="${cta.href}" style="color:#e06d88;word-break:break-all;">${cta.href}</a></td></tr>`
                 : ''
             }
             <tr>
               <td class="muted" style="padding:20px 24px 24px 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#6b7280;">
-                ${footnote}<br />technotesgr · <a href="${SITE}" style="color:#c2185b;">www.technotes.gr</a>
+                ${footnote}<br />technotesgr · <a href="${SITE}" style="color:#e06d88;">www.technotes.gr</a>
               </td>
             </tr>
           </table>

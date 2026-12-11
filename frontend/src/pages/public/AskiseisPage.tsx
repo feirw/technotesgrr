@@ -70,7 +70,7 @@ const TopicCard: React.FC<{
       focus:outline-none focus:ring-2 focus:ring-coral-accent focus:ring-offset-2
       ${
         isSelected
-          ? 'bg-[#c2185b] text-white sm:scale-105 shadow-2xl ring-2 ring-coral-light/60'
+          ? 'bg-coral-accent text-white sm:scale-105 shadow-2xl ring-2 ring-coral-light/60'
           : 'bg-white dark:bg-[#2d1c48] text-gray-800 dark:text-white hover:shadow-xl active:scale-[0.98]'
       }
     `}
@@ -175,7 +175,7 @@ const AskiseisPage: React.FC = () => {
                   focus:outline-none focus:ring-2 focus:ring-coral-accent
                   ${
                     categoryId === tab.id
-                      ? 'bg-[#c2185b] text-white shadow-lg'
+                      ? 'bg-coral-accent text-white shadow-lg'
                       : 'bg-gray-100 dark:bg-[#2d1c48] text-gray-700 dark:text-gray-300 hover:bg-coral-accent/10 dark:hover:bg-gray-700'
                   }
                 `}

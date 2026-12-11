@@ -533,7 +533,7 @@ const Flashcards: React.FC = () => {
                       onClick={shuffleCards}
                       className={`p-2 rounded-lg border-2 transition-all ${
                         shuffled
-                          ? 'bg-[#c2185b] border-coral-accent text-white'
+                          ? 'bg-coral-accent border-coral-accent text-white'
                           : 'bg-white dark:bg-[#3a2658] border-coral-accent/25 dark:border-white/15 text-gray-800 dark:text-gray-100 hover:border-coral-accent'
                       }`}
                       whileHover={{ scale: 1.1 }}
@@ -721,7 +721,7 @@ const Flashcards: React.FC = () => {
                     </p>
                     <button
                       onClick={() => setStudyMode('all')}
-                      className="mt-4 px-4 py-2 bg-[#c2185b] text-white rounded-lg font-semibold hover:bg-[#9d1448] transition-colors"
+                      className="mt-4 px-4 py-2 bg-coral-accent text-white rounded-lg font-semibold hover:bg-coral-strong transition-colors"
                     >
                       Προβολή όλων
                     </button>

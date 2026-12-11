@@ -248,7 +248,7 @@ const SchoolsPage: React.FC = () => {
               onClick={() => setCompareView(!isCompareView)}
               className={`shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-sm border transition-colors ${
                 isCompareView
-                  ? 'bg-[#c2185b] text-white border-[#c2185b]'
+                  ? 'bg-[#f07f97] text-white border-[#f07f97]'
                   : 'border-[#f07f97]/30 text-[#f07f97] hover:bg-[#fff5f8] dark:hover:bg-white/5'
               }`}
             >

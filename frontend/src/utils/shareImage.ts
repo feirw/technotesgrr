@@ -192,7 +192,7 @@ function drawScene(
     y += logoSize + (story ? 20 : 12);
   }
 
-  ctx.fillStyle = '#c2185b';
+  ctx.fillStyle = '#e06d88';
   ctx.font = `800 ${story ? 44 : 34}px Manrope, sans-serif`;
   ctx.fillText('technotesgr', width / 2, y);
   y += story ? 78 : 58;
@@ -202,7 +202,7 @@ function drawScene(
   ctx.fillText(headline, width / 2, y);
   y += story ? 96 : 72;
 
-  ctx.fillStyle = '#c2185b';
+  ctx.fillStyle = '#f07f97';
   ctx.font = `800 ${story ? 132 : 96}px Manrope, sans-serif`;
   ctx.fillText(scoreText, width / 2, y);
   y += story ? 156 : 116;
@@ -211,7 +211,7 @@ function drawScene(
   const extraWidth = Math.min(ctx.measureText(extra).width + (story ? 56 : 44), cardW - 96);
   ctx.fillStyle = '#fff5f8';
   fillRoundRect(ctx, width / 2 - extraWidth / 2, y, extraWidth, extraH, extraH / 2);
-  ctx.fillStyle = '#c2185b';
+  ctx.fillStyle = '#e06d88';
   ctx.textBaseline = 'middle';
   ctx.fillText(extra, width / 2, y + extraH / 2);
   ctx.textBaseline = 'top';
@@ -228,7 +228,7 @@ function drawScene(
   const hostText = host.replace(/^www\./, '');
   ctx.font = `700 ${story ? 32 : 26}px Manrope, sans-serif`;
   const pillW = Math.min(ctx.measureText(hostText).width + 72, cardW - 96);
-  ctx.fillStyle = '#c2185b';
+  ctx.fillStyle = '#f07f97';
   fillRoundRect(ctx, width / 2 - pillW / 2, y, pillW, pillH, pillH / 2);
   ctx.fillStyle = '#ffffff';
   ctx.textBaseline = 'middle';

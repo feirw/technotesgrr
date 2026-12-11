@@ -112,7 +112,6 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     includeCourseSchema: true,
     breadcrumbs: [
       { name: 'Αρχική', path: '/' },
-      { name: 'Προετοιμασία', path: '/proetoimasia' },
       { name: 'Μάθε ΓΛΩΣΣΑ', path: '/learn-glossa' },
     ],
   },

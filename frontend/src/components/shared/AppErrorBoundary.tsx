@@ -24,7 +24,7 @@ class AppErrorBoundary extends React.Component<React.PropsWithChildren, State> {
           </p>
           <button
             type="button"
-            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-2xl bg-[#c2185b] px-6 py-3 font-bold text-white hover:bg-[#9d1448]"
+            className="mt-6 inline-flex min-h-12 items-center justify-center rounded-2xl bg-[#f07f97] px-6 py-3 font-bold text-white hover:bg-[#e06d88]"
             onClick={() => window.location.assign('/')}
           >
             Επιστροφή στην αρχική

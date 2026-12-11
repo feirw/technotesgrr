@@ -25,26 +25,30 @@ export function emptyGraph(): GraphState {
 }
 
 function sampleBinaryShape(kind: 'binary-tree' | 'bst'): StructureState {
-  const n40 = createId('bt');
-  const n25 = createId('bt');
-  const n60 = createId('bt');
-  const n10 = createId('bt');
-  const n30 = createId('bt');
-  // Για απλό δυαδικό: τιμές χωρίς σειρά ΔΔΑ. Για ΔΔΑ: ταξινομημένο δείγμα.
+  const root = createId('bt');
+  const left = createId('bt');
+  const right = createId('bt');
+  const leftLeft = createId('bt');
+  const leftRight = createId('bt');
+  const rightLeft = createId('bt');
+  const rightRight = createId('bt');
+  // ΔΔΑ: ταξινομημένο. Απλό δυαδικό: τιμές χωρίς σειρά αναζήτησης.
   const values =
     kind === 'bst'
-      ? { root: 40, l: 25, r: 60, ll: 10, lr: 30 }
-      : { root: 7, l: 12, r: 3, ll: 9, lr: 1 };
+      ? { root: 40, l: 20, r: 60, ll: 10, lr: 30, rl: 50, rr: 70 }
+      : { root: 8, l: 3, r: 12, ll: 14, lr: 1, rl: 5, rr: 9 };
   return {
     kind,
     data: {
-      rootId: n40,
+      rootId: root,
       nodes: {
-        [n40]: { id: n40, value: values.root, left: n25, right: n60 },
-        [n25]: { id: n25, value: values.l, left: n10, right: n30 },
-        [n60]: { id: n60, value: values.r, left: null, right: null },
-        [n10]: { id: n10, value: values.ll, left: null, right: null },
-        [n30]: { id: n30, value: values.lr, left: null, right: null },
+        [root]: { id: root, value: values.root, left, right },
+        [left]: { id: left, value: values.l, left: leftLeft, right: leftRight },
+        [right]: { id: right, value: values.r, left: rightLeft, right: rightRight },
+        [leftLeft]: { id: leftLeft, value: values.ll, left: null, right: null },
+        [leftRight]: { id: leftRight, value: values.lr, left: null, right: null },
+        [rightLeft]: { id: rightLeft, value: values.rl, left: null, right: null },
+        [rightRight]: { id: rightRight, value: values.rr, left: null, right: null },
       },
     },
   };
@@ -73,16 +77,20 @@ export function sampleStructure(kind: StructureKind): StructureState {
       const c = createId('gt');
       const d = createId('gt');
       const e = createId('gt');
+      const f = createId('gt');
+      const g = createId('gt');
       return {
         kind,
         data: {
           rootId: a,
           nodes: {
-            [a]: { id: a, label: 'A', children: [b, c] },
-            [b]: { id: b, label: 'B', children: [d] },
-            [c]: { id: c, label: 'C', children: [e] },
-            [d]: { id: d, label: 'D', children: [] },
+            [a]: { id: a, label: 'A', children: [b, c, d] },
+            [b]: { id: b, label: 'B', children: [e, f] },
+            [c]: { id: c, label: 'C', children: [] },
+            [d]: { id: d, label: 'D', children: [g] },
             [e]: { id: e, label: 'E', children: [] },
+            [f]: { id: f, label: 'F', children: [] },
+            [g]: { id: g, label: 'G', children: [] },
           },
         },
       };
@@ -94,14 +102,18 @@ export function sampleStructure(kind: StructureKind): StructureState {
       const a = createId('ll');
       const b = createId('ll');
       const c = createId('ll');
+      const d = createId('ll');
+      const e = createId('ll');
       return {
         kind,
         data: {
           headId: a,
           nodes: {
-            [a]: { id: a, value: 10, next: b },
-            [b]: { id: b, value: 20, next: c },
-            [c]: { id: c, value: 30, next: null },
+            [a]: { id: a, value: 5, next: b },
+            [b]: { id: b, value: 12, next: c },
+            [c]: { id: c, value: 7, next: d },
+            [d]: { id: d, value: 20, next: e },
+            [e]: { id: e, value: 3, next: null },
           },
         },
       };
@@ -112,21 +124,35 @@ export function sampleStructure(kind: StructureKind): StructureState {
       const b = createId('v');
       const c = createId('v');
       const d = createId('v');
+      const e = createId('v');
+      const directed = kind === 'directed-graph';
       return {
         kind,
         data: {
           vertices: {
-            [a]: { id: a, label: 'A', x: 120, y: 80 },
-            [b]: { id: b, label: 'B', x: 320, y: 80 },
-            [c]: { id: c, label: 'C', x: 120, y: 240 },
-            [d]: { id: d, label: 'D', x: 320, y: 240 },
+            [a]: { id: a, label: 'A', x: 220, y: 40 },
+            [b]: { id: b, label: 'B', x: 40, y: 180 },
+            [c]: { id: c, label: 'C', x: 400, y: 180 },
+            [d]: { id: d, label: 'D', x: 120, y: 340 },
+            [e]: { id: e, label: 'E', x: 320, y: 340 },
           },
-          edges: [
-            { id: createId('e'), source: a, target: b },
-            { id: createId('e'), source: a, target: c },
-            { id: createId('e'), source: b, target: d },
-            { id: createId('e'), source: c, target: d },
-          ],
+          edges: directed
+            ? [
+                { id: createId('e'), source: a, target: b },
+                { id: createId('e'), source: a, target: c },
+                { id: createId('e'), source: b, target: d },
+                { id: createId('e'), source: c, target: e },
+                { id: createId('e'), source: d, target: e },
+                { id: createId('e'), source: b, target: c },
+              ]
+            : [
+                { id: createId('e'), source: a, target: b },
+                { id: createId('e'), source: b, target: c },
+                { id: createId('e'), source: c, target: a },
+                { id: createId('e'), source: b, target: d },
+                { id: createId('e'), source: c, target: e },
+                { id: createId('e'), source: d, target: e },
+              ],
         },
       };
     }

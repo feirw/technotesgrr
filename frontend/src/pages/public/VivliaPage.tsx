@@ -153,7 +153,7 @@ const VivliaPage: React.FC = () => {
               onFocus={() => prefetchVivliaPdfs([v.path])}
               className={`px-4 py-2.5 rounded-xl font-semibold text-sm transition-colors ${
                 activeId === v.id
-                  ? 'bg-[#c2185b] text-white shadow-lg'
+                  ? 'bg-coral-accent text-white shadow-lg'
                   : 'bg-white dark:bg-[#3a2658] border-2 border-coral-accent/25 dark:border-white/15 text-gray-700 dark:text-gray-200 hover:border-coral-accent'
               }`}
               title={v.title}
@@ -201,7 +201,7 @@ const VivliaPage: React.FC = () => {
               <button
                 type="button"
                 onClick={retryViewer}
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#c2185b] px-4 py-3 text-sm font-bold text-white shadow"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-coral-accent px-4 py-3 text-sm font-bold text-white shadow"
               >
                 <RefreshCw className="w-4 h-4" />
                 Ξανά φόρτωση

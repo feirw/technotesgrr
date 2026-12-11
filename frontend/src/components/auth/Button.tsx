@@ -7,7 +7,7 @@ import { AUTH_STRINGS } from '@/data/authStrings';
 type Variant = 'primary' | 'secondary' | 'danger';
 
 const VARIANTS: Record<Variant, string> = {
-  primary: 'bg-[#c2185b] hover:bg-[#9d1448] text-white shadow-lg hover:shadow-xl',
+  primary: 'bg-[#e06d88] hover:bg-[#f07f97] text-white shadow-lg hover:shadow-xl',
   secondary:
     'border-2 border-[#f07f97]/40 bg-white text-gray-900 hover:bg-coral-wash dark:bg-transparent dark:text-[#faf5ef] dark:hover:bg-white/10',
   danger: 'bg-red-600 hover:bg-red-700 text-white shadow-lg hover:shadow-xl',

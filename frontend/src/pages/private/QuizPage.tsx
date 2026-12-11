@@ -700,7 +700,7 @@ const QuizPage: React.FC = () => {
                     setQ('');
                     setFilterBy('all');
                   }}
-                  className="px-6 py-2 bg-[#c2185b] hover:bg-[#9d1448] text-white rounded-xl font-semibold hover:shadow-lg transition-all"
+                  className="px-6 py-2 bg-coral-accent hover:bg-coral-strong text-white rounded-xl font-semibold hover:shadow-lg transition-all"
                 >
                   Καθαρισμός φίλτρων
                 </button>
@@ -767,7 +767,7 @@ const QuizPage: React.FC = () => {
                       {quiz.title}
                     </h4>
                     {quiz.total <= 5 && (
-                      <p className="mb-3 text-sm font-semibold text-[#c2185b] dark:text-[#ffc4d6]">
+                      <p className="mb-3 text-sm font-semibold text-[#f07f97] dark:text-[#ffc4d6]">
                         Λίγες ερωτήσεις ακόμα σε αυτό το κεφάλαιο.
                       </p>
                     )}
@@ -807,7 +807,7 @@ const QuizPage: React.FC = () => {
                     {/* Action Buttons */}
                     <div className="flex gap-2 justify-between items-center pt-4 border-t border-gray-100 dark:border-gray-600">
                       <motion.button
-                        className="flex-1 py-2 px-4 rounded-xl bg-[#c2185b] hover:bg-[#9d1448] text-white font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-shadow"
+                        className="flex-1 py-2 px-4 rounded-xl bg-coral-accent hover:bg-coral-strong text-white font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-shadow"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                       >
