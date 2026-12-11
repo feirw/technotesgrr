@@ -766,6 +766,11 @@ const QuizPage: React.FC = () => {
                     <h4 className="font-bold text-lg text-gray-800 dark:text-white group-hover:text-coral-accent transition-colors mb-3 line-clamp-2 leading-tight">
                       {quiz.title}
                     </h4>
+                    {quiz.total <= 5 && (
+                      <p className="mb-3 text-sm font-semibold text-[#f07f97] dark:text-[#ffc4d6]">
+                        Λίγες ερωτήσεις ακόμα σε αυτό το κεφάλαιο.
+                      </p>
+                    )}
 
                     {/* Description */}
                     {quiz.description && (

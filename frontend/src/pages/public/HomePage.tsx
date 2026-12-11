@@ -30,16 +30,12 @@ interface FeatureCategory {
 
 // ---------- MOCK DATA ----------
 
-function heroSrcSet(basename: 'hero-light' | 'hero-dark'): string {
-  return [800, 1280, 1920, 2560, 3840]
-    .map((w) => `/images/home%20page/${basename}-${w}.webp ${w}w`)
-    .join(', ');
-}
-
-const HERO_LIGHT_SRC = '/images/home%20page/hero-light-1920.webp';
-const HERO_DARK_SRC = '/images/home%20page/hero-dark-1920.webp';
-const HERO_LIGHT_SRCSET = heroSrcSet('hero-light');
-const HERO_DARK_SRCSET = heroSrcSet('hero-dark');
+const HERO_LIGHT_SRC = '/images/home%20page/hero-scene-light.webp';
+const HERO_DARK_SRC = '/images/home%20page/hero-scene-dark.webp';
+const HERO_LIGHT_SRCSET =
+  '/images/home%20page/hero-scene-light-1920.webp 1920w, /images/home%20page/hero-scene-light.webp 3840w';
+const HERO_DARK_SRCSET =
+  '/images/home%20page/hero-scene-dark-1920.webp 1920w, /images/home%20page/hero-scene-dark.webp 3840w';
 
 const reviewsData: Review[] = [
   {
@@ -156,12 +152,12 @@ const Section: React.FC<SectionProps> = ({
     <div className="container mx-auto px-6 relative z-10">
       {title && (
         <header className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-black tracking-tight text-[#faf5ef] mb-4 drop-shadow-sm">
+          <h2 className="text-4xl md:text-5xl font-black tracking-tight text-[#2d1c48] dark:text-[#faf5ef] mb-4 drop-shadow-sm">
             {title}
           </h2>
 
           {subtitle && (
-            <p className="text-lg text-[#fffdfb] max-w-2xl mx-auto">
+            <p className="text-lg text-[#3a2658] dark:text-[#fffdfb] max-w-2xl mx-auto">
               {subtitle}
             </p>
           )}
@@ -235,7 +231,7 @@ const HeroBackground: React.FC = () => {
         width={1920}
         height={1080}
         alt=""
-        className="h-full min-h-[80vh] w-full object-cover object-center sm:min-h-screen"
+        className="h-full w-full object-cover object-bottom"
         decoding="async"
         loading="eager"
         fetchPriority="high"
@@ -354,21 +350,21 @@ const HomePage: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen transition-colors duration-500 bg-[#F1A3B5] dark:bg-[#2d1c48]">
+      <div className="min-h-screen transition-colors duration-500 bg-[#fe89b4] dark:bg-[#41245c]">
         {/* 🚀 HERO SECTION 🚀 */}
-        <section className="relative w-full min-h-[80vh] sm:min-h-screen flex items-center justify-center overflow-hidden">
+        <section className="relative flex min-h-[calc(100dvh-5rem)] w-full items-center justify-center overflow-hidden">
           <HeroBackground />
           <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center py-16 sm:py-20 -translate-y-16 sm:-translate-y-24 md:-translate-y-28">
-            <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black mb-4 sm:mb-6 text-[#f07f97] drop-shadow-lg leading-tight tracking-tight">
+            <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black mb-4 sm:mb-6 text-[#2d1c48] dark:text-[#f07f97] drop-shadow-lg leading-tight tracking-tight">
               Technotes
             </h1>
 
             <p
-              className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-gray-700 dark:text-gray-200 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed"
+              className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-[#3a2658] dark:text-gray-200 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed"
             >
-              Η <span className="font-bold text-black dark:text-white">ιδανική πλατφόρμα</span> προετοιμασίας
+              Η <span className="font-bold text-[#2d1c48] dark:text-white">ιδανική πλατφόρμα</span> προετοιμασίας
               για τις Πανελλήνιες Πληροφορικής, εντελώς{' '}
-              <span className="font-bold text-[#00000]">ΔΩΡΕΑΝ!</span>
+              <span className="font-bold text-[#2d1c48] dark:text-white">ΔΩΡΕΑΝ!</span>
             </p>
 
             <div className="flex items-center justify-center">
@@ -442,7 +438,7 @@ const HomePage: React.FC = () => {
                 type="button"
                 onClick={goPrevReview}
                 aria-label="Προηγούμενη κριτική"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-white/70 bg-white/15 text-white shadow-sm transition hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#2d1c48]/25 bg-white/50 text-[#2d1c48] shadow-sm transition hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d1c48]/40 dark:border-white/70 dark:bg-white/15 dark:text-white dark:hover:bg-white/25 dark:focus-visible:ring-white/80"
               >
                 <ChevronLeft className="h-6 w-6" aria-hidden />
               </button>
@@ -450,7 +446,7 @@ const HomePage: React.FC = () => {
                 type="button"
                 onClick={goNextReview}
                 aria-label="Επόμενη κριτική"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-white/70 bg-white/15 text-white shadow-sm transition hover:bg-white/25 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/80"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#2d1c48]/25 bg-white/50 text-[#2d1c48] shadow-sm transition hover:bg-white/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2d1c48]/40 dark:border-white/70 dark:bg-white/15 dark:text-white dark:hover:bg-white/25 dark:focus-visible:ring-white/80"
               >
                 <ChevronRight className="h-6 w-6" aria-hidden />
               </button>

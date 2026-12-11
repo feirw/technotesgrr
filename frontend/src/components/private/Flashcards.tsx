@@ -628,7 +628,7 @@ const Flashcards: React.FC = () => {
                           exit={{ opacity: 0, y: -24 * slideDirection }}
                           transition={{ type: 'spring', stiffness: 240, damping: 26 }}
                           whileTap={{ scale: 0.995 }}
-                          aria-label="Flip flashcard"
+                          aria-label={isFlipped ? 'Απόκρυψη απάντησης' : 'Εμφάνιση απάντησης'}
                         >
                           {currentCardProgress?.difficult && (
                             <AlertCircle className="absolute top-4 right-4 w-5 h-5 text-red-500" />
@@ -661,18 +661,22 @@ const Flashcards: React.FC = () => {
                     <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <button
+                          type="button"
                           onClick={goPrev}
                           disabled={currentCardIndex === 0}
-                          className="px-3 py-2 rounded-lg border border-coral-accent/30 bg-white text-coral-strong hover:bg-coral-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed dark:bg-[#3a2658] dark:text-coral-light dark:border-coral-accent/40 dark:hover:bg-[#2d1c48]"
+                          aria-label="Προηγούμενη κάρτα"
+                          className="min-h-11 min-w-11 px-3 py-2 rounded-lg border border-coral-accent/30 bg-white text-coral-strong hover:bg-coral-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed dark:bg-[#3a2658] dark:text-coral-light dark:border-coral-accent/40 dark:hover:bg-[#2d1c48]"
                         >
-                          <ChevronLeft className="w-4 h-4" />
+                          <ChevronLeft className="w-4 h-4" aria-hidden />
                         </button>
                         <button
+                          type="button"
                           onClick={goNext}
                           disabled={currentCardIndex >= filteredCards.length - 1}
-                          className="px-3 py-2 rounded-lg border border-coral-accent/30 bg-white text-coral-strong hover:bg-coral-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed dark:bg-[#3a2658] dark:text-coral-light dark:border-coral-accent/40 dark:hover:bg-[#2d1c48]"
+                          aria-label="Επόμενη κάρτα"
+                          className="min-h-11 min-w-11 px-3 py-2 rounded-lg border border-coral-accent/30 bg-white text-coral-strong hover:bg-coral-wash transition-colors disabled:opacity-40 disabled:cursor-not-allowed dark:bg-[#3a2658] dark:text-coral-light dark:border-coral-accent/40 dark:hover:bg-[#2d1c48]"
                         >
-                          <ChevronRight className="w-4 h-4" />
+                          <ChevronRight className="w-4 h-4" aria-hidden />
                         </button>
                       </div>
 

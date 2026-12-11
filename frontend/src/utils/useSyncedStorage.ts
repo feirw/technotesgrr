@@ -6,6 +6,7 @@ import {
   saveUserProgress,
   writeProgressLocal,
 } from '@/lib/progressSync';
+import { resolveRemoteProgress } from '@/utils/progressMerge';
 
 const PUSH_DEBOUNCE_MS = 800;
 
@@ -56,21 +57,24 @@ export function useSyncedStorage<T>(
     fetchUserProgress<T>(key)
       .then((remote) => {
         if (cancelled) return;
-        if (dirtyRef.current) {
+        const resolved = resolveRemoteProgress({
+          remote,
+          local,
+          dirty: dirtyRef.current,
+        });
+        if (resolved.uploadLocal) {
           setSynced(true);
+          void saveUserProgress(key, local).catch(() => {
+            // Αν ο πίνακας δεν είναι έτοιμος, η πρόοδος μένει τοπικά μέχρι την επόμενη αλλαγή.
+          });
           return;
         }
-        if (remote !== null && remote !== undefined) {
+        if (!dirtyRef.current && remote !== null && remote !== undefined) {
           skipNextPushRef.current = true;
-          snapshotRef.current = remote;
-          setValue(remote);
-          setSynced(true);
-          return;
+          snapshotRef.current = resolved.value;
+          setValue(resolved.value);
         }
         setSynced(true);
-        void saveUserProgress(key, local).catch(() => {
-          // Αν ο πίνακας δεν είναι έτοιμος, η πρόοδος μένει τοπικά μέχρι την επόμενη αλλαγή.
-        });
       })
       .catch(() => {
         if (!cancelled) setSynced(true);

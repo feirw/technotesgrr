@@ -2,15 +2,15 @@
 
 **Live site:** [www.technotes.gr](https://www.technotes.gr)
 
-Δωρεάν πλατφόρμα προετοιμασίας για τις **Πανελλήνιες Πληροφορικής** (ΑΕΠΠ / Γ΄ Λυκείου). Όλα τα εργαλεία μελέτης και ο οδηγός σχολών είναι ανοιχτά χωρίς λογαριασμό.
+Δωρεάν πλατφόρμα προετοιμασίας για τις **Πανελλήνιες Πληροφορικής** (ΑΕΠΠ / Γ΄ Λυκείου). Η προετοιμασία, οι σχολές και το For Juniors ανοίγουν μόνο με λογαριασμό. Αρχική, FAQ, ανακοινώσεις και κοινότητα μένουν δημόσιες.
 
-**Stack:** React + Vite + TypeScript + Tailwind + Framer Motion. Το frontend είναι PWA (στατικό site). Προαιρετικό FastAPI backend (PostgreSQL) για sync προόδου, προσανατολισμό και metrics.
+**Stack:** React + Vite + TypeScript + Tailwind + Framer Motion. Το frontend είναι PWA (στατικό site στο Netlify). Σύνδεση και πρόοδος λογαριασμού: Supabase. Προαιρετικό FastAPI backend για ό,τι έχει μείνει στο `/api`.
 
 ## Πώς δουλεύει το site
 
 Το μεγαλύτερο μέρος του περιεχομένου είναι **στατικό στο frontend** (JSON, PDFs, generated TypeScript). Δεν χρειάζεσαι backend για quiz, flashcards, οπτικοποιήσεις, σχολές ή παλιά θέματα.
 
-Η **σύνδεση χρηστών είναι απενεργοποιημένη** στο μενού. Πρόοδος quiz / flashcards / study timer μένει στο `localStorage`. Αν κάποιος είναι συνδεδεμένος, το ίδιο state συγχρονίζεται στο `/api/progress/{key}`.
+Η σύνδεση γίνεται με Supabase. Πρόοδος quiz, flashcards και χρονόμετρου μένει στη συσκευή και, με λογαριασμό, συγχρονίζεται στον πίνακα `user_progress` του Supabase. Το παλιό `/api/progress` έχει αποσυρθεί (απαντά 410).
 
 Επικοινωνία μέσω [Instagram](https://instagram.com/technotesgr) / Discord.
 
@@ -36,7 +36,7 @@ bun run build    # production build → frontend/build
 
 ### Backend (προαιρετικό)
 
-Χρειάζεται μόνο για auth, sync προόδου, υποβολή προσανατολισμού, leaderboard και AI endpoints.
+Δεν κρατάει πια τη σύνδεση ούτε την πρόοδο. Αυτά είναι στο Supabase. Το API μένει για ό,τι δεν έχει κλείσει με 410.
 
 ```bash
 cd backend

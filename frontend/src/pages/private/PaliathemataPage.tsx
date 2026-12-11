@@ -24,7 +24,8 @@ type ExamMode =
   | 'eimaste-mesa-b'
   | 'eimaste-mesa-c'
   | 'trapeza-thema-b'
-  | 'trapeza-thema-d';
+  | 'trapeza-thema-d'
+  | 'askiseis-panellinies';
 
 interface ExamItem {
   id: string;
@@ -145,6 +146,24 @@ const numberedTrapezaItems = (count: number): ExamItem[] =>
 const TRAPEZA_THEMA_B = numberedTrapezaItems(75);
 const TRAPEZA_THEMA_D = numberedTrapezaItems(80);
 
+const ASKISEIS_PANELLINIES: ExamItem[] = [
+  {
+    id: 'thema-a',
+    label: 'Θέμα Α',
+    path: '/pdfs/askiseis-panellinies/thema-a.pdf',
+  },
+  {
+    id: 'thema-g',
+    label: 'Θέμα Γ',
+    path: '/pdfs/askiseis-panellinies/thema-g.pdf',
+  },
+  {
+    id: 'thema-d',
+    label: 'Θέμα Δ',
+    path: '/pdfs/askiseis-panellinies/thema-d.pdf',
+  },
+];
+
 const MODE_ITEMS: Record<ExamMode, ExamItem[]> = {
   kanonikes: KANONIKES_ITEMS,
   epanaliptikes: EPANALIPTIKES_ITEMS,
@@ -155,6 +174,7 @@ const MODE_ITEMS: Record<ExamMode, ExamItem[]> = {
   'eimaste-mesa-c': EIMASTE_MESA_C,
   'trapeza-thema-b': TRAPEZA_THEMA_B,
   'trapeza-thema-d': TRAPEZA_THEMA_D,
+  'askiseis-panellinies': ASKISEIS_PANELLINIES,
 };
 
 const MODE_TABS: ModeTabConfig[] = [
@@ -196,6 +216,12 @@ const MODE_TABS: ModeTabConfig[] = [
     label: 'Τράπεζα Θεμάτων · Δ',
     mobileLabel: 'Τράπεζα · Δ',
     count: TRAPEZA_THEMA_D.length,
+  },
+  {
+    mode: 'askiseis-panellinies',
+    label: 'Ασκήσεις από Πανελλήνιες',
+    mobileLabel: 'Ασκήσεις',
+    count: ASKISEIS_PANELLINIES.length,
   },
 ];
 
@@ -378,9 +404,10 @@ const PaliathemataPage: React.FC = () => {
     }
   };
 
+  const isTopicMode = mode.startsWith('trapeza') || mode === 'askiseis-panellinies';
   const searchPlaceholder = mode.startsWith('eimaste-mesa')
     ? 'Αναζήτηση περιόδου...'
-    : mode.startsWith('trapeza')
+    : isTopicMode
       ? 'Αναζήτηση θέματος...'
       : 'Αναζήτηση έτους...';
 
@@ -388,7 +415,7 @@ const PaliathemataPage: React.FC = () => {
     ? filteredItems.length === 1
       ? 'περίοδος'
       : 'περίοδοι'
-    : mode.startsWith('trapeza')
+    : isTopicMode
       ? filteredItems.length === 1
         ? 'θέμα'
         : 'θέματα'
@@ -471,6 +498,11 @@ const PaliathemataPage: React.FC = () => {
                             <span className="block">
                               {tab.mode === 'trapeza-thema-b' ? 'Θέμα Β' : 'Θέμα Δ'}
                             </span>
+                          </span>
+                        ) : tab.mode === 'askiseis-panellinies' ? (
+                          <span className="sm:hidden text-center text-[10px] leading-snug">
+                            <span className="block">Ασκήσεις από</span>
+                            <span className="block">Πανελλήνιες</span>
                           </span>
                         ) : (
                           <span className="sm:hidden">{tab.mobileLabel}</span>

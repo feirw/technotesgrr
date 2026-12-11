@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import type { StructureKind, StructureState } from '../types';
-import { createInitialStructure } from '../utils/defaults';
+import { createInitialStructure, sampleStructure } from '../utils/defaults';
 import { deepClone } from '../utils/clone';
 import { STRUCTURE_LABELS } from '../types';
 
@@ -31,19 +31,23 @@ function sameStructure(a: StructureState, b: StructureState): boolean {
   return JSON.stringify(a) === JSON.stringify(b);
 }
 
+function exampleMessage(kind: StructureKind): string {
+  return `Έτοιμο παράδειγμα: ${STRUCTURE_LABELS[kind]}. Μπορείς να το αλλάξεις ή να το σβήσεις.`;
+}
+
 export const useDsvStore = create<DsvState>((set, get) => ({
-  structure: createInitialStructure('bst'),
+  structure: sampleStructure('bst'),
   selectedNodeId: null,
   selectedEdgeId: null,
-  message: 'Ξεκίνα από την αρχή: πρόσθεσε κόμβους για να φτιάξεις τη δομή.',
+  message: exampleMessage('bst'),
   messageType: 'info',
 
   setKind: (kind) => {
     set({
-      structure: createInitialStructure(kind),
+      structure: sampleStructure(kind),
       selectedNodeId: null,
       selectedEdgeId: null,
-      message: `Κενό ${STRUCTURE_LABELS[kind]}. Φτιάξε τη δική σου δομή.`,
+      message: exampleMessage(kind),
       messageType: 'info',
     });
   },

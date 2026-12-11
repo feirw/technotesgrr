@@ -8,25 +8,17 @@ import {
 } from '@/lib/progressSync';
 import {
   STUDY_TIMER_STORAGE_KEY,
-  applyPreset,
   dailyGoalProgress,
   formatCountdown,
   formatElapsed,
+  liveRunMs,
+  liveTodayMs,
   migrateTimerState,
-  patchSettings,
-  phaseLabel,
-  remainingMs,
   resetDay,
-  resetSession,
-  sessionProgress,
+  resetRun,
   setDailyGoal,
-  skip as skipPhase,
   tick,
   toggleRunning,
-  updateCustomDurations,
-  type Phase,
-  type PomodoroPresetId,
-  type PomodoroSettings,
   type StudyTimerState,
 } from '@/utils/studyTimer';
 
@@ -34,47 +26,6 @@ const TITLE_BASE = 'Χρονόμετρο Μελέτης | Technotes';
 
 function readStored(userId: string | null): StudyTimerState {
   return migrateTimerState(readProgressLocal(userId, STUDY_TIMER_STORAGE_KEY, null));
-}
-
-function playBeep(volume: number) {
-  if (volume <= 0) return;
-  const AudioCtx = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-  if (!AudioCtx) return;
-  const ctx = new AudioCtx();
-  const osc = ctx.createOscillator();
-  const gain = ctx.createGain();
-  osc.type = 'sine';
-  osc.frequency.value = 880;
-  gain.gain.value = volume * 0.2;
-  osc.connect(gain);
-  gain.connect(ctx.destination);
-  osc.start();
-  osc.stop(ctx.currentTime + 0.18);
-  osc.onended = () => {
-    void ctx.close();
-  };
-}
-
-function notifyPhaseEnd(ended: Phase) {
-  if (typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
-  const title = ended === 'focus' ? 'Η εστίαση τελείωσε' : 'Το διάλειμμα τελείωσε';
-  const body =
-    ended === 'focus' ? 'Ώρα για διάλειμμα.' : 'Ώρα να συνεχίσεις την εστίαση.';
-  try {
-    new Notification(title, { body, silent: true });
-  } catch {
-    // unsupported in this context
-  }
-}
-
-async function requestNotificationPermission() {
-  if (typeof Notification === 'undefined') return;
-  if (Notification.permission !== 'default') return;
-  try {
-    await Notification.requestPermission();
-  } catch {
-    // ignored
-  }
 }
 
 export function useStudyTimer() {
@@ -89,39 +40,13 @@ export function useStudyTimer() {
 
   const announce = (message: string) => setLiveMessage(message);
 
-  const applyTick = useCallback((updater: (prev: StudyTimerState) => ReturnType<typeof tick>) => {
-    setState((prev) => {
-      const { state: next, phaseJustEnded } = updater(prev);
-      if (phaseJustEnded) {
-        if (!next.settings.muted) playBeep(next.settings.volume);
-        notifyPhaseEnd(phaseJustEnded);
-        announce(
-          phaseJustEnded === 'focus'
-            ? `Η εστίαση τελείωσε. Ακολουθεί ${phaseLabel(next.phase)}.`
-            : `Το διάλειμμα τελείωσε. Ακολουθεί ${phaseLabel(next.phase)}.`,
-        );
-      }
-      return next;
-    });
-  }, []);
-
   useEffect(() => {
     const id = window.setInterval(() => {
       const now = new Date();
       setNowMs(now.getTime());
       setState((prev) => {
-        if (!prev.isRunning) return prev;
-        const { state: next, phaseJustEnded } = tick(prev, now);
-        if (phaseJustEnded) {
-          if (!next.settings.muted) playBeep(next.settings.volume);
-          notifyPhaseEnd(phaseJustEnded);
-          announce(
-            phaseJustEnded === 'focus'
-              ? `Η εστίαση τελείωσε. Ακολουθεί ${phaseLabel(next.phase)}.`
-              : `Το διάλειμμα τελείωσε. Ακολουθεί ${phaseLabel(next.phase)}.`,
-          );
-        }
-        return next;
+        const next = tick(prev, now);
+        return next === prev ? prev : next;
       });
     }, 250);
     return () => window.clearInterval(id);
@@ -131,7 +56,7 @@ export function useStudyTimer() {
     const onVis = () => {
       const now = new Date();
       setNowMs(now.getTime());
-      setState((prev) => tick(prev, now).state);
+      setState((prev) => tick(prev, now));
     };
     document.addEventListener('visibilitychange', onVis);
     window.addEventListener('focus', onVis);
@@ -177,7 +102,7 @@ export function useStudyTimer() {
           void saveUserProgress(STUDY_TIMER_STORAGE_KEY, local).catch(() => {});
         } else {
           setState((current) => {
-            if (current.isRunning && current.endsAt && current.endsAt > Date.now()) return current;
+            if (current.isRunning && current.startedAt) return current;
             skipNextPushRef.current = true;
             return migrateTimerState(remote);
           });
@@ -208,11 +133,12 @@ export function useStudyTimer() {
     return () => window.clearTimeout(timer);
   }, [state, userId, progressReady]);
 
+  const elapsed = liveRunMs(state, nowMs);
+
   useEffect(() => {
     if (originalTitleRef.current == null) originalTitleRef.current = document.title;
-    const rem = remainingMs(state, nowMs);
-    document.title = `${formatCountdown(rem)} · ${phaseLabel(state.phase)} · ${TITLE_BASE}`;
-  }, [state, nowMs]);
+    document.title = `${formatCountdown(elapsed)} · ${TITLE_BASE}`;
+  }, [elapsed]);
 
   useEffect(() => {
     return () => {
@@ -221,29 +147,23 @@ export function useStudyTimer() {
     };
   }, []);
 
-  const remaining = remainingMs(state, nowMs);
-  const ringProgress = sessionProgress(state, nowMs);
-  const goalProgress = dailyGoalProgress(state);
-  const studiedMin = Math.floor(state.focusElapsedMs / 60_000);
+  const todayMs = liveTodayMs(state, nowMs);
+  const goalProgress = dailyGoalProgress(state, nowMs);
+  const studiedMin = Math.floor(todayMs / 60_000);
   const goalReached = goalProgress >= 100;
 
   const onStartPause = useCallback(() => {
-    void requestNotificationPermission();
     setState((prev) => {
       const next = toggleRunning(prev);
-      announce(next.isRunning ? `Έναρξη: ${phaseLabel(next.phase)}` : 'Παύση');
+      announce(next.isRunning ? 'Έναρξη' : 'Παύση');
       return next;
     });
   }, []);
 
-  const onSkip = useCallback(() => {
-    applyTick((prev) => skipPhase(prev));
-  }, [applyTick]);
-
-  const onResetSession = useCallback(() => {
+  const onReset = useCallback(() => {
     setState((prev) => {
-      const next = resetSession(prev);
-      announce(`Η συνεδρία μηδενίστηκε. ${phaseLabel(next.phase)}`);
+      const next = resetRun(prev);
+      announce('Το χρονόμετρο μηδενίστηκε.');
       return next;
     });
   }, []);
@@ -256,24 +176,6 @@ export function useStudyTimer() {
       return next;
     });
   }, []);
-
-  const onPreset = useCallback((id: PomodoroPresetId) => {
-    setState((prev) => applyPreset(prev, id));
-  }, []);
-
-  const onCustom = useCallback(
-    (patch: Partial<Pick<PomodoroSettings, 'focusMin' | 'shortBreakMin' | 'longBreakMin' | 'longBreakEvery'>>) => {
-      setState((prev) => updateCustomDurations(prev, patch));
-    },
-    [],
-  );
-
-  const onSettings = useCallback(
-    (patch: Partial<Pick<PomodoroSettings, 'autoStart' | 'muted' | 'volume'>>) => {
-      setState((prev) => patchSettings(prev, patch));
-    },
-    [],
-  );
 
   const onGoal = useCallback((minutes: number) => {
     setState((prev) => setDailyGoal(prev, minutes));
@@ -293,30 +195,23 @@ export function useStudyTimer() {
       }
       if (event.key === 'r' || event.key === 'R') {
         event.preventDefault();
-        onResetSession();
-        return;
-      }
-      if (event.key === 's' || event.key === 'S') {
-        event.preventDefault();
-        onSkip();
+        onReset();
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [onStartPause, onResetSession, onSkip]);
+  }, [onStartPause, onReset]);
 
   const derived = useMemo(
     () => ({
-      remaining,
-      countdown: formatCountdown(remaining),
-      todayElapsed: formatElapsed(state.focusElapsedMs),
-      ringProgress,
+      elapsed,
+      countdown: formatCountdown(elapsed),
+      todayElapsed: formatElapsed(todayMs),
       goalProgress,
       studiedMin,
       goalReached,
-      phaseName: phaseLabel(state.phase),
     }),
-    [remaining, state.focusElapsedMs, ringProgress, goalProgress, studiedMin, goalReached, state.phase],
+    [elapsed, todayMs, goalProgress, studiedMin, goalReached],
   );
 
   return {
@@ -324,12 +219,8 @@ export function useStudyTimer() {
     ...derived,
     liveMessage,
     onStartPause,
-    onSkip,
-    onResetSession,
+    onReset,
     onResetDay,
-    onPreset,
-    onCustom,
-    onSettings,
     onGoal,
   };
 }

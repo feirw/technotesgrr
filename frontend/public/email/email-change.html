@@ -9,11 +9,11 @@
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;display=swap" rel="stylesheet" />
     <style>
       @media (prefers-color-scheme: dark) {
-        .page { background:#1a1028 !important; }
-        .card { background:#3a2658 !important; }
-        .text, .heading { color:#fff5f8 !important; }
+        .page { background:#2d1c48 !important; }
+        .card { background:#3a2658 !important; border-color:#f07f97 !important; }
+        .text, .heading { color:#faf5ef !important; }
         .muted { color:#ffc4d6 !important; }
-        .otp { background:#2d1c48 !important; color:#fff5f8 !important; }
+        .otp { background:#2d1c48 !important; color:#fff5f8 !important; border-color:#f07f97 !important; }
       }
     </style>
   </head>
@@ -22,23 +22,9 @@
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="page" style="background:#fff5f8;">
       <tr>
         <td align="center" style="padding:24px 12px;">
-          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="card" style="max-width:600px;background:#ffffff;border:4px solid #2d1c48;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="card" style="max-width:600px;background:#ffffff;border:2px solid #f07f97;border-radius:24px;">
             <tr>
-              <td style="padding:20px 24px 8px 24px;">
-                <table role="presentation" cellpadding="0" cellspacing="0">
-                  <tr>
-                    <td style="padding-right:12px;">
-                      <img src="./logo.png" width="64" height="64" alt="Λογότυπο technotesgr" style="display:block;width:64px;height:64px;border:0;" />
-                    </td>
-                    <td class="heading" style="font-family:Arial,Helvetica,sans-serif;font-size:22px;font-weight:800;color:#e06d88;">technotesgr</td>
-                  </tr>
-                </table>
-              </td>
-            </tr>
-            <tr>
-              <td style="padding:8px 24px 0 24px;">
-                <img src="./banner.gif" width="576" alt="Η Νότα περπατά σε ροζ πλατφόρμα" style="display:block;width:100%;max-width:576px;height:auto;border:0;image-rendering:pixelated;" />
-              </td>
+              <td style="padding:18px 24px;background:#ff97b2;border-radius:22px 22px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:20px;font-weight:800;color:#2d1c48;">technotesgr</td>
             </tr>
             <tr>
               <td style="padding:20px 24px 8px 24px;">
@@ -46,7 +32,7 @@
                 <p class="text" style="margin:0 0 16px 0;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.6;color:#2d1c48;">Ζητήθηκε αλλαγή από <strong>{{ .Email }}</strong> σε <strong>{{ .NewEmail }}</strong>. Η αλλαγή ολοκληρώνεται όταν πατηθεί ο σύνδεσμος και στα δύο email. Ισχύει για 1 ώρα.</p>
                 
 <p class="text" style="margin:0 0 8px 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#2d1c48;">Κωδικός</p>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>{{ if gt (len .Token) 0 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 0 1 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 1 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 1 2 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 2 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 2 3 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 3 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 3 4 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 4 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 4 5 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 5 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 5 6 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 6 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 6 7 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 7 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #2d1c48;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 7 8 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}</tr></table>
+<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>{{ if gt (len .Token) 0 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #f07f97;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 0 1 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 1 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #f07f97;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 1 2 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 2 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #f07f97;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 2 3 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 3 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #f07f97;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 3 4 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 4 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #f07f97;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 4 5 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 5 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #f07f97;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 5 6 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 6 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #f07f97;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 6 7 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}{{ if gt (len .Token) 7 }}<td class="otp" bgcolor="#fff5f8" align="center" width="40" height="48" style="width:40px;height:48px;background:#fff5f8;border:3px solid #f07f97;font-family:'Press Start 2P',Courier New,Courier,monospace;font-size:16px;line-height:48px;color:#2d1c48;text-align:center;">{{ slice .Token 7 8 }}</td><td width="8" style="font-size:0;line-height:0;">&nbsp;</td>{{ end }}</tr></table>
 <p class="text" style="margin:12px 0 0 0;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#2d1c48;">Για αντιγραφή: <span class="otp" style="font-family:Courier New,Courier,monospace;font-size:20px;font-weight:700;letter-spacing:2px;">{{ .Token }}</span></p>
                 
               </td>
@@ -54,14 +40,9 @@
             <tr><td style="padding:8px 24px 8px 24px;">
 <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0;">
   <tr>
-    <td bgcolor="#e06d88" style="background:#e06d88;border:3px solid #2d1c48;">
-      <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 26px;font-family:'Press Start 2P',Courier New,monospace;font-size:13px;line-height:1.4;color:#ffffff;text-decoration:none;">Επιβεβαίωση αλλαγής</a>
+    <td bgcolor="#f07f97" style="background:#f07f97;border-radius:16px;">
+      <a href="{{ .ConfirmationURL }}" style="display:inline-block;padding:14px 28px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:800;line-height:1.2;color:#ffffff;text-decoration:none;border-radius:16px;">Επιβεβαίωση αλλαγής</a>
     </td>
-    <td width="6" bgcolor="#2d1c48" style="background:#2d1c48;font-size:0;line-height:0;">&nbsp;</td>
-  </tr>
-  <tr>
-    <td height="6" bgcolor="#2d1c48" style="background:#2d1c48;font-size:0;line-height:0;">&nbsp;</td>
-    <td height="6" bgcolor="#2d1c48" style="background:#2d1c48;font-size:0;line-height:0;">&nbsp;</td>
   </tr>
 </table></td></tr>
             <tr><td class="muted" style="padding:8px 24px 0 24px;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:1.6;color:#6b7280;">Αν το κουμπί δεν ανοίγει, αντίγραψε αυτόν τον σύνδεσμο:<br /><a href="{{ .ConfirmationURL }}" style="color:#e06d88;word-break:break-all;">{{ .ConfirmationURL }}</a></td></tr>

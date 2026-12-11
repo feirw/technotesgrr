@@ -112,7 +112,6 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     includeCourseSchema: true,
     breadcrumbs: [
       { name: 'Αρχική', path: '/' },
-      { name: 'Προετοιμασία', path: '/proetoimasia' },
       { name: 'Μάθε ΓΛΩΣΣΑ', path: '/learn-glossa' },
     ],
   },
@@ -260,7 +259,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     slug: 'study-timer',
     title: 'Χρονόμετρο Μελέτης | Technotes',
     description:
-      'Pomodoro χρονόμετρο για οργανωμένη μελέτη Πληροφορικής Πανελληνίων. Προγραμμάτισε διαλείμματα και κράτα σταθερό ρυθμό προετοιμασίας.',
+      'Χρονόμετρο μελέτης για τις Πανελλήνιες Πληροφορικής. Ξεκινάει από το 0 και κρατάει τον σημερινό χρόνο διαβάσματος.',
     ogImage: og('study-timer'),
     breadcrumbs: [
       { name: 'Αρχική', path: '/' },

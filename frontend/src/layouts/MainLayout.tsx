@@ -75,9 +75,6 @@ type MenuLinkItem = {
 };
 
 const PREP_MENU_ITEMS: MenuLinkItem[] = PREP_TOOLS.map((item) => {
-  if (item.to === '/gloglossa') {
-    return { ...item, onPrefetch: loadGloglossaPage };
-  }
   if (item.to === '/vivlia') {
     return {
       ...item,
@@ -116,17 +113,31 @@ const JUNIOR_MENU_ITEMS: MenuLinkItem[] = [
   { to: '/for-juniors/lykeio', label: 'Λύκειο' },
 ];
 
-const NavDropdown: React.FC<{ title: string; items: MenuLinkItem[]; to?: string }> = ({
-  title,
-  items,
-  to,
-}) => {
+const PROJECT_MENU_ITEMS: MenuLinkItem[] = [
+  { to: '/learn-glossa', label: 'Μάθε ΓΛΩΣΣΑ', iconSrc: MENU_ICONS.learnGlossa },
+  {
+    to: '/gloglossa',
+    label: 'Διερμηνευτής ΓΛΩΣΣΑΣ',
+    iconSrc: MENU_ICONS.gloglossa,
+    onPrefetch: loadGloglossaPage,
+  },
+];
+
+const NavDropdown: React.FC<{
+  title: string;
+  items: MenuLinkItem[];
+  to?: string;
+  activeFromItems?: boolean;
+}> = ({ title, items, to, activeFromItems = false }) => {
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
-  const sectionActive = Boolean(
-    to && (location.pathname === to || location.pathname.startsWith(`${to}/`))
-  );
+  const sectionActive =
+    Boolean(to && (location.pathname === to || location.pathname.startsWith(`${to}/`))) ||
+    (activeFromItems &&
+      items.some(
+        (item) => location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)
+      ));
 
   const triggerClass = `py-2 px-3 rounded-xl font-semibold text-sm xl:text-base inline-flex items-center gap-1 ${
     sectionActive
@@ -276,7 +287,8 @@ const ThemeToggleButton: React.FC<{
 }> = ({ isDark, onToggle, className = '' }) => (
   <button
     type="button"
-    aria-label="Theme toggle"
+    aria-label={isDark ? 'Εναλλαγή σε φωτεινό θέμα' : 'Εναλλαγή σε σκοτεινό θέμα'}
+    aria-pressed={isDark}
     onClick={onToggle}
     className={`min-h-11 min-w-11 p-1.5 rounded-xl border border-coral-accent/35 text-coral-accent hover:bg-coral-wash transition-colors touch-manipulation inline-flex items-center justify-center ${className}`}
     title={isDark ? 'Φωτεινό θέμα' : 'Σκοτεινό θέμα'}
@@ -416,6 +428,12 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             : 'bg-coral-wash dark:bg-gradient-to-br dark:from-[#2d1c48] dark:via-[#2d1c48] dark:to-[#1a1028]'
       }`}
     >
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-xl focus:bg-white focus:px-4 focus:py-3 focus:text-base focus:font-bold focus:text-[#e06d88] focus:shadow-lg"
+      >
+        Μετάβαση στο περιεχόμενο
+      </a>
       {/* Navbar Container */}
       <motion.div
         initial={false}
@@ -458,6 +476,12 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                   <NavDropdown title="Προετοιμασία" items={PREP_MENU_ITEMS} to="/proetoimasia" />
                   <NavDropdown title="Σχολές" items={SCHOOLS_MENU_ITEMS} />
                   <NavDropdown title="For Juniors" items={JUNIOR_MENU_ITEMS} to="/for-juniors" />
+                  <NavDropdown
+                    title="Projects"
+                    items={PROJECT_MENU_ITEMS}
+                    to="/learn-glossa"
+                    activeFromItems
+                  />
                 </>
               )}
               <NavButton to="/community">Community</NavButton>
@@ -638,6 +662,18 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                           {item.label}
                         </MobileNavButton>
                       ))}
+
+                      <MobileMenuSectionTitle>Projects</MobileMenuSectionTitle>
+                      {PROJECT_MENU_ITEMS.map((item) => (
+                        <MobileNavButton
+                          key={item.to}
+                          to={item.to}
+                          iconSrc={item.iconSrc}
+                          onClick={closeMenu}
+                        >
+                          {item.label}
+                        </MobileNavButton>
+                      ))}
                     </>
                   )}
 
@@ -673,7 +709,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main className="flex-grow relative z-10 pb-[env(safe-area-inset-bottom,0px)] pt-20">
+      <main id="main-content" tabIndex={-1} className="flex-grow relative z-10 pb-[env(safe-area-inset-bottom,0px)] pt-20 outline-none">
         {children}
       </main>
 

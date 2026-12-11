@@ -2,6 +2,11 @@ import { METATROFES_DOMON_EPANALIPSIS_EXAMPLES } from './metatrofesDomonEpanalip
 
 /** Μεθοδολογίες σε ΓΛΩΣΣΑ — ανά κατηγορία. */
 export const METHODOLOGY_TOPICS = [
+  {
+    id: 'apo-erotima',
+    menuLabel: 'Από το ερώτημα',
+    title: 'Από το ερώτημα στη μεθοδολογία',
+  },
   { id: 'oso', menuLabel: 'Όσο', title: 'Όσο … επανάλαβε' },
   { id: 'pinakes_1d', menuLabel: 'Πίνακες 1Δ', title: 'Μονοδιάστατοι πίνακες' },
   { id: 'pinakes_2d', menuLabel: 'Πίνακες 2Δ', title: 'Δισδιάστατοι πίνακες' },
@@ -40,6 +45,7 @@ export type MethodologyTopicContent = {
   description: string;
   theoryTitle: string;
   examples: OsoExample[];
+  pdfPath?: string;
 };
 
 const OSO_EXAMPLES_BASIC: OsoExample[] = [
@@ -1999,5 +2005,12 @@ export const METHODOLOGY_BY_TOPIC: Record<MethodologyTopicId, MethodologyTopicCo
       'Λειτουργίες ουράς — εισαγωγή, εξαγωγή, εισαγωγή/εξαγωγή πολλών στοιχείων και έλεγχος γεμάτης/άδειας ουράς.',
     theoryTitle: 'Ουρά',
     examples: OURA_EXAMPLES,
+  },
+  'apo-erotima': {
+    description:
+      'Πώς περνάς από τη διατύπωση ενός ερωτήματος Γ ή Δ στη μεθοδολογία που θα γράψεις.',
+    theoryTitle: 'Από το ερώτημα στη μεθοδολογία',
+    examples: [],
+    pdfPath: '/pdfs/methodologies/apo-erotima-sti-methodologia.pdf',
   },
 };
