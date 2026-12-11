@@ -333,8 +333,25 @@ const FAQItem: React.FC<FAQItemProps> = ({ question, answer, index }) => {
 
 // ---------- Main Component ----------
 
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(
+    () => typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  return isMobile;
+}
+
 const HomePage: React.FC = () => {
   const { user } = useAuth();
+  const isMobile = useIsMobile();
   const [reviewIndex, setReviewIndex] = useState(0);
   const [reviewDirection, setReviewDirection] = useState(1);
 
@@ -349,10 +366,10 @@ const HomePage: React.FC = () => {
   }, [reviewCount]);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MotionConfig reducedMotion={isMobile ? 'always' : 'user'}>
       <div className="min-h-screen transition-colors duration-500 bg-[#fe89b4] dark:bg-[#41245c]">
         {/* 🚀 HERO SECTION 🚀 */}
-        <section className="relative flex min-h-[calc(100dvh-5rem)] w-full items-center justify-center overflow-hidden">
+        <section className="relative flex min-h-[calc(100svh-5rem)] w-full items-center justify-center overflow-hidden md:min-h-[calc(100dvh-5rem)]">
           <HeroBackground />
           <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center py-16 sm:py-20 -translate-y-16 sm:-translate-y-24 md:-translate-y-28">
             <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black mb-4 sm:mb-6 text-[#2d1c48] dark:text-[#f07f97] drop-shadow-lg leading-tight tracking-tight">
@@ -380,15 +397,13 @@ const HomePage: React.FC = () => {
           </div>
         </section>
 
-        {user && (
-          <Section id="features" title="Τι προσφέρουμε:">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
-              {featureCategoriesData.map((category) => (
-                <CategoryCard key={category.title} {...category} />
-              ))}
-            </div>
-          </Section>
-        )}
+        <Section id="features" title="Τι προσφέρουμε:">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 max-w-5xl mx-auto">
+            {featureCategoriesData.map((category) => (
+              <CategoryCard key={category.title} {...category} />
+            ))}
+          </div>
+        </Section>
 
         {/* Reviews Section */}
         <Section id="reviews" title="Τι λένε οι μαθητές μας;">
