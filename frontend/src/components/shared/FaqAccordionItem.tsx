@@ -18,7 +18,7 @@ export const FaqAccordionItem: React.FC<{
         className="w-full flex items-center justify-between gap-4 px-4 sm:px-5 py-4 text-left hover:bg-[#f07f97]/5 dark:hover:bg-white/5 transition-colors"
         aria-expanded={open}
       >
-        <span className="font-semibold text-gray-900 dark:text-white text-sm sm:text-base leading-snug">
+        <span className="font-semibold text-gray-900 dark:text-white text-base leading-snug">
           {question}
         </span>
         <ChevronDown
@@ -27,7 +27,7 @@ export const FaqAccordionItem: React.FC<{
         />
       </button>
       {open && (
-        <div className="px-4 sm:px-5 pb-4 pt-0 text-sm sm:text-base text-gray-700 dark:text-gray-200 leading-relaxed border-t border-[#f07f97]/15 dark:border-white/10">
+        <div className="px-4 sm:px-5 pb-4 pt-0 text-base text-gray-700 dark:text-gray-200 leading-relaxed border-t border-[#f07f97]/15 dark:border-white/10">
           <p className="pt-3">{answer}</p>
           {link ? (
             link.startsWith('/') ? (

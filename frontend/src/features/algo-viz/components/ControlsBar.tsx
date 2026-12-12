@@ -4,9 +4,9 @@ import type { SortOrder } from '../types';
 import { cn } from '@/lib/utils';
 
 const btn =
-  'inline-flex items-center gap-1.5 rounded-lg bg-[#ff97b2] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#ff80a3] disabled:opacity-40';
+  'inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#ff97b2] px-3 text-sm font-semibold text-white transition hover:bg-[#ff80a3] disabled:opacity-40 lg:min-h-0 lg:py-1.5 lg:text-xs';
 const btnGhost =
-  'inline-flex items-center gap-1.5 rounded-lg border border-[#ff97b2]/40 px-3 py-1.5 text-xs font-semibold text-[#f07f97] hover:bg-[#ff97b2]/10 disabled:opacity-40 dark:border-white/20 dark:text-[#ffc4d6]';
+  'inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-[#ff97b2]/40 px-3 text-sm font-semibold text-[#f07f97] hover:bg-[#ff97b2]/10 disabled:opacity-40 dark:border-white/20 dark:text-[#ffc4d6] lg:min-h-0 lg:py-1.5 lg:text-xs';
 const field =
   'h-9 rounded-lg border border-slate-200 bg-white px-2 text-sm dark:border-white/15 dark:bg-[#1a1028] dark:text-white';
 
@@ -55,7 +55,7 @@ export const ControlsBar: React.FC<Props> = ({
   showOrder,
   onOrder,
 }) => (
-  <div className="flex flex-col gap-3">
+  <div className="flex max-w-full flex-col gap-3 overflow-x-auto">
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" className={btn} onClick={playing ? onPause : onPlay} disabled={!canStep && !playing}>
         {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
@@ -84,7 +84,7 @@ export const ControlsBar: React.FC<Props> = ({
     </div>
 
     <div className="flex flex-wrap items-end gap-2">
-      <label className="flex min-w-[220px] flex-1 flex-col gap-1 text-xs font-semibold text-slate-600 dark:text-slate-300">
+      <label className="flex w-full min-w-0 flex-1 flex-col gap-1 text-sm font-semibold text-slate-600 dark:text-slate-300 sm:min-w-[220px] lg:text-xs">
         Προκαθορισμένος πίνακας (κενοί)
         <input className={field} value={arrayText} onChange={(e) => onArrayText(e.target.value)} placeholder="π.χ. 44 12 87 23 65" />
       </label>

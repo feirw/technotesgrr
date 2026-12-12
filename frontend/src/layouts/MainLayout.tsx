@@ -90,11 +90,6 @@ const SCHOOLS_MENU_ITEMS: MenuLinkItem[] = [
   { to: '/sxoles', label: 'Σχολές', iconSrc: MENU_ICONS.schools },
   { to: '/syntelestes-sxolon', label: 'Συντελεστές Σχολών', iconSrc: MENU_ICONS.syntelestesSxolon },
   { to: '/prosanatolismos', label: 'Προσανατολισμός', iconSrc: MENU_ICONS.prosanatolismos },
-  {
-    to: '/prosanatolismos-pliroforikis',
-    label: 'Προσανατολισμός Πληροφορικής',
-    iconSrc: MENU_ICONS.prosanatolismosPliroforikis,
-  },
   { to: '/ypologismos-morion', label: 'Υπολογισμός Μορίων', iconSrc: MENU_ICONS.ypologismosMorion },
   { to: '/mixanografiko', label: 'Μηχανογραφικό (Πρόβα)', iconSrc: MENU_ICONS.mixanografiko },
   { to: '/antistoixies-sxolon', label: 'Αντιστοιχίες Σχολών', iconSrc: MENU_ICONS.antistixia },
@@ -120,6 +115,11 @@ const PROJECT_MENU_ITEMS: MenuLinkItem[] = [
     label: 'Διερμηνευτής ΓΛΩΣΣΑΣ',
     iconSrc: MENU_ICONS.gloglossa,
     onPrefetch: loadGloglossaPage,
+  },
+  {
+    to: '/prosanatolismos-pliroforikis',
+    label: 'Προσανατολισμός Πληροφορικής',
+    iconSrc: MENU_ICONS.prosanatolismosPliroforikis,
   },
 ];
 
@@ -642,13 +642,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                       ))}
 
                       <MobileMenuSectionTitle>For Juniors</MobileMenuSectionTitle>
-                      <MobileNavButton
-                        to="/for-juniors"
-                        onClick={closeMenu}
-                        isActiveOverride={location.pathname === '/for-juniors'}
-                      >
-                        Επισκόπηση
-                      </MobileNavButton>
                       {JUNIOR_MENU_ITEMS.map((item) => (
                         <MobileNavButton
                           key={item.to}
@@ -718,14 +711,20 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         <div className="relative container mx-auto px-4 sm:px-6 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 items-start w-full max-w-[100vw]">
           <motion.div {...fadeIn} className="text-center md:text-left md:pr-6">
             <h3 className="text-lg font-extrabold text-black dark:text-gray-100 mb-3">Νομικά</h3>
-            <div className="flex flex-col gap-2 text-black dark:text-gray-100 text-sm md:items-start md:mx-0 mx-auto max-w-xs md:max-w-none">
-              <NavLink to="/privacy-policy" className="min-h-6 hover:opacity-80 transition-opacity">
+            <div className="flex flex-col gap-2 text-black dark:text-gray-100 text-base lg:text-sm md:items-start md:mx-0 mx-auto max-w-xs md:max-w-none">
+              <NavLink
+                to="/privacy-policy"
+                className="inline-flex min-h-11 items-center justify-center hover:opacity-80 transition-opacity lg:min-h-6 md:justify-start"
+              >
                 Όροι Χρήσης & Πολιτική Απορρήτου
               </NavLink>
-              <NavLink to="/data" className="min-h-6 hover:opacity-80 transition-opacity">
+              <NavLink
+                to="/data"
+                className="inline-flex min-h-11 items-center justify-center hover:opacity-80 transition-opacity lg:min-h-6 md:justify-start"
+              >
                 Προστασία Προσωπικών Δεδομένων
               </NavLink>
-              <span className="text-xs text-black dark:text-gray-100">
+              <span className="text-base text-black dark:text-gray-100 lg:text-xs">
                 Τελευταία ενημέρωση: {TERMS_LAST_UPDATED}
               </span>
             </div>
@@ -739,12 +738,12 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             <h3 className="text-lg font-extrabold text-black dark:text-gray-100 mb-3 w-full">
               Socials
             </h3>
-            <div className="flex flex-col gap-2 text-black dark:text-gray-100 text-sm items-center">
+            <div className="flex flex-col gap-2 text-base text-black dark:text-gray-100 lg:text-sm items-center">
               <a
                 href="https://instagram.com/technotesgr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-6 items-center gap-2 hover:opacity-80 transition-opacity justify-center"
+                className="inline-flex min-h-11 items-center gap-2 hover:opacity-80 transition-opacity justify-center lg:min-h-6"
               >
                 <Instagram className="w-4 h-4" /> <span>Instagram</span>
               </a>
@@ -752,7 +751,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 href="https://tiktok.com/@technotesgr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-6 items-center gap-2 hover:opacity-80 transition-opacity justify-center"
+                className="inline-flex min-h-11 items-center gap-2 hover:opacity-80 transition-opacity justify-center lg:min-h-6"
               >
                 <Music2 className="w-4 h-4" /> <span>TikTok</span>
               </a>
@@ -760,7 +759,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 href="https://www.linkedin.com/company/technotesgr/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-6 items-center gap-2 hover:opacity-80 transition-opacity justify-center"
+                className="inline-flex min-h-11 items-center gap-2 hover:opacity-80 transition-opacity justify-center lg:min-h-6"
               >
                 <Linkedin className="w-4 h-4" /> <span>LinkedIn</span>
               </a>
@@ -768,7 +767,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 href="https://www.youtube.com/@technotesgr-elenizafeiri"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-6 items-center gap-2 hover:opacity-80 transition-opacity justify-center"
+                className="inline-flex min-h-11 items-center gap-2 hover:opacity-80 transition-opacity justify-center lg:min-h-6"
               >
                 <Youtube className="w-4 h-4" /> <span>YouTube</span>
               </a>
@@ -776,7 +775,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 href={DISCORD_INVITE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-6 items-center gap-2 hover:opacity-80 transition-opacity justify-center"
+                className="inline-flex min-h-11 items-center gap-2 hover:opacity-80 transition-opacity justify-center lg:min-h-6"
               >
                 <FaDiscord className="w-4 h-4" /> <span>Discord</span>
               </a>
@@ -791,10 +790,10 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             <h3 className="text-lg font-extrabold text-black dark:text-gray-100 mb-3 w-full md:w-auto">
               Τοποθεσία
             </h3>
-            <div className="flex flex-col gap-2 text-black dark:text-gray-100 text-sm items-center md:items-end">
+            <div className="flex flex-col gap-2 text-base text-black dark:text-gray-100 lg:text-sm items-center md:items-end">
               <NavLink
                 to="/about"
-                className="min-h-6 hover:opacity-80 transition-opacity"
+                className="inline-flex min-h-11 items-center justify-center hover:opacity-80 transition-opacity lg:min-h-6"
               >
                 Σχετικά με εμένα
               </NavLink>
@@ -804,7 +803,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 </span>
                 <span>Αθήνα, Ελλάδα</span>
               </div>
-              <p className="text-xs text-black/80 dark:text-gray-200 max-w-xs">
+              <p className="text-base text-black/80 dark:text-gray-200 max-w-xs lg:text-xs">
                 Απάντηση σε μηνύματα εντός <strong className="font-semibold">48 ωρών</strong>{' '}
                 (εργάσιμες).
               </p>
@@ -813,7 +812,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         </div>
 
         <div className="relative z-10 py-4">
-          <div className="container mx-auto px-6 text-center text-xs text-gray-600 dark:text-gray-700">
+          <div className="container mx-auto px-6 text-center text-base text-gray-600 dark:text-gray-700 lg:text-xs">
             <span>All Rights Reserved © technotesgr • {currentYear}</span>
           </div>
         </div>

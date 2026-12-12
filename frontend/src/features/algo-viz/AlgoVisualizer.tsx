@@ -117,7 +117,7 @@ export const AlgoVisualizer: React.FC = () => {
     <div className="mx-auto flex w-full max-w-[1200px] flex-col gap-3">
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start">
         <select
-          className="h-10 min-w-[260px] shrink-0 rounded-xl border border-[#ff97b2]/30 bg-white px-3 text-sm font-semibold dark:border-white/15 dark:bg-[#1a1028]"
+          className="h-11 w-full max-w-full rounded-xl border border-[#ff97b2]/30 bg-white px-3 text-base font-semibold dark:border-white/15 dark:bg-[#1a1028] sm:w-auto sm:min-w-[260px] lg:h-10 lg:text-sm"
           value={algoId}
           aria-label="Επιλογή αλγορίθμου"
           onChange={(e) => setAlgoId(e.target.value as AlgoId)}

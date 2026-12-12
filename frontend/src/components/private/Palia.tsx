@@ -330,7 +330,7 @@ const Palia: React.FC<PaliaProps> = ({
             <motion.button
               type="button"
               onClick={handleOpenNew}
-              className="flex touch-manipulation items-center justify-center gap-1.5 rounded-lg px-2 py-2.5 text-xs font-semibold text-gray-900 shadow-lg sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
+              className="flex touch-manipulation items-center justify-center gap-1.5 rounded-lg px-2 min-h-11 py-2.5 text-sm font-semibold text-gray-900 shadow-lg sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
               style={{ background: `linear-gradient(135deg, ${BRAND}, ${BRAND_DARK})` }}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -342,7 +342,7 @@ const Palia: React.FC<PaliaProps> = ({
             <motion.button
               type="button"
               onClick={handleDownload}
-              className="flex touch-manipulation items-center justify-center gap-1.5 rounded-lg border-2 border-[#fea2bb]/45 bg-white px-2 py-2.5 text-xs font-semibold text-gray-800 shadow-lg hover:border-[#fea2bb] sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
+              className="flex touch-manipulation items-center justify-center gap-1.5 rounded-lg border-2 border-[#fea2bb]/45 bg-white px-2 min-h-11 py-2.5 text-sm font-semibold text-gray-800 shadow-lg hover:border-[#fea2bb] sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -353,7 +353,7 @@ const Palia: React.FC<PaliaProps> = ({
             <motion.button
               type="button"
               onClick={handlePrint}
-              className="flex touch-manipulation items-center justify-center gap-1.5 rounded-lg border-2 border-[#fea2bb]/45 bg-white px-2 py-2.5 text-xs font-semibold text-gray-800 shadow-lg hover:border-[#fea2bb] sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
+              className="flex touch-manipulation items-center justify-center gap-1.5 rounded-lg border-2 border-[#fea2bb]/45 bg-white px-2 min-h-11 py-2.5 text-sm font-semibold text-gray-800 shadow-lg hover:border-[#fea2bb] sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -364,7 +364,7 @@ const Palia: React.FC<PaliaProps> = ({
             <motion.button
               type="button"
               onClick={() => void handleFullscreen()}
-              className="flex touch-manipulation items-center justify-center gap-1.5 rounded-lg border-2 border-[#fea2bb]/45 bg-white px-2 py-2.5 text-xs font-semibold text-gray-800 shadow-lg hover:border-[#fea2bb] sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
+              className="flex touch-manipulation items-center justify-center gap-1.5 rounded-lg border-2 border-[#fea2bb]/45 bg-white px-2 min-h-11 py-2.5 text-sm font-semibold text-gray-800 shadow-lg hover:border-[#fea2bb] sm:rounded-xl sm:px-4 sm:py-3 sm:text-base"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >

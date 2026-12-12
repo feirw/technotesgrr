@@ -36,7 +36,7 @@ const CommunityPage: React.FC = () => (
               href={SUIHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#ff97b2]/20 dark:bg-white/10 px-3 py-1.5 text-sm font-bold text-[#e06d88] dark:text-coral-light hover:bg-[#ff97b2]/30"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-[#ff97b2]/20 px-4 text-base font-bold text-[#e06d88] hover:bg-[#ff97b2]/30 dark:bg-white/10 dark:text-coral-light lg:min-h-0 lg:px-3 lg:py-1.5 lg:text-sm"
             >
               <MapPin className="w-4 h-4 shrink-0" aria-hidden />
               Sui Hub Athens
@@ -47,7 +47,7 @@ const CommunityPage: React.FC = () => (
             Εσύ θα είσαι στο 1ο Technotes Meetup; 🩷
           </h2>
 
-          <div className="mt-5 space-y-4 text-sm sm:text-base leading-relaxed text-gray-700 dark:text-gray-300">
+          <div className="mt-5 space-y-4 text-base leading-relaxed text-gray-700 dark:text-gray-300">
             <p>
               Δίνεις Πανελλήνιες ή είσαι φοιτητής/φοιτήτρια; Έλα να γνωρίσεις νέους ανθρώπους, να
               μιλήσουμε για στόχους, όνειρα και όλα όσα σε απασχολούν για την καριέρα σου!
@@ -80,7 +80,7 @@ const CommunityPage: React.FC = () => (
               Δήλωσε συμμετοχή
               <ExternalLink className="w-5 h-5 shrink-0" aria-hidden />
             </a>
-            <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+            <p className="mt-3 text-sm text-gray-500 dark:text-gray-400 lg:text-xs">
               luma.com · ανοίγει σε νέα καρτέλα
             </p>
           </div>

@@ -197,7 +197,7 @@ const CategoryCard: React.FC<FeatureCategory> = ({ title, desc, items }) => (
             className="flex flex-col items-center gap-2 rounded-2xl border border-[#f07f97]/25 dark:border-white/10 bg-coral-wash/60 dark:bg-white/5 hover:bg-[#f07f97]/15 dark:hover:bg-[#f07f97]/15 hover:border-[#f07f97] px-3 py-4 text-center transition-colors"
           >
             <MenuIconImg src={item.iconSrc} className="w-10 h-10 sm:w-12 sm:h-12" loading="lazy" fetchPriority="low" />
-            <span className="text-xs sm:text-sm font-bold text-gray-800 dark:text-gray-100 leading-tight">
+            <span className="text-base lg:text-sm font-bold text-gray-800 dark:text-gray-100 leading-tight">
               {item.label}
             </span>
           </Link>

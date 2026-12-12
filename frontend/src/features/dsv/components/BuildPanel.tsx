@@ -7,11 +7,11 @@ import * as GR from '../algorithms/graph';
 import * as GT from '../algorithms/generalTree';
 import { formatNodeLabel } from '../utils/formatLabel';
 const field =
-  'h-9 rounded-lg border border-slate-200 bg-white px-2 text-sm dark:border-white/15 dark:bg-[#1a1028] dark:text-white';
+  'h-11 rounded-lg border border-slate-200 bg-white px-2 text-base dark:border-white/15 dark:bg-[#1a1028] dark:text-white lg:h-9 lg:text-sm';
 const btn =
-  'rounded-lg bg-[#ff97b2] px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-[#ff80a3] disabled:opacity-40';
+  'inline-flex min-h-11 items-center justify-center rounded-lg bg-[#ff97b2] px-3 text-sm font-semibold text-white transition hover:bg-[#ff80a3] disabled:opacity-40 lg:min-h-0 lg:py-1.5 lg:text-xs';
 const btnGhost =
-  'rounded-lg border border-[#ff97b2]/40 px-3 py-1.5 text-xs font-semibold text-[#f07f97] hover:bg-[#ff97b2]/10 disabled:opacity-40 dark:border-white/20 dark:text-[#ffc4d6]';
+  'inline-flex min-h-11 items-center justify-center rounded-lg border border-[#ff97b2]/40 px-3 text-sm font-semibold text-[#f07f97] hover:bg-[#ff97b2]/10 disabled:opacity-40 dark:border-white/20 dark:text-[#ffc4d6] lg:min-h-0 lg:py-1.5 lg:text-xs';
 
 export const BuildPanel: React.FC = () => {
   const structure = useDsvStore((s) => s.structure);

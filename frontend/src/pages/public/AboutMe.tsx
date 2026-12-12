@@ -291,7 +291,7 @@ const AboutPage: React.FC = () => {
                     className="relative pl-6 sm:pl-8 pb-4 border-l-2 border-[#f07f97]/30 dark:border-[#ff97b2]/30"
                   >
                     <span className="absolute -left-[7px] sm:-left-[9px] top-1 w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-[#f07f97] dark:bg-[#ff97b2]" />
-                    <p className="text-sm font-bold text-[#f07f97] dark:text-[#ff97b2] mb-1">
+                    <p className="mb-1 text-base font-bold text-[#f07f97] dark:text-[#ff97b2] lg:text-sm">
                       {item.period}
                     </p>
                     <h3 className="text-lg font-bold text-gray-900 dark:text-white">{item.title}</h3>

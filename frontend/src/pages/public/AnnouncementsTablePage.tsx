@@ -35,7 +35,7 @@ function AnnouncementLink({ row }: { row: Announcement }) {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 font-medium text-[#f07f97] underline underline-offset-2 hover:text-[#e06d88] dark:hover:text-[#ffc4d6] break-all"
+      className="inline-flex min-h-11 items-center gap-1.5 font-medium text-[#f07f97] underline underline-offset-2 hover:text-[#e06d88] dark:hover:text-[#ffc4d6] break-all sm:min-h-0"
     >
       <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" aria-hidden />
       {label}
@@ -121,13 +121,13 @@ const AnnouncementsTablePage: React.FC = () => {
                   key={row.id}
                   className="rounded-2xl border border-[#f07f97]/25 dark:border-white/15 bg-white dark:bg-[#3a2658] p-4 shadow-md"
                 >
-                  <p className="text-xs font-semibold text-[#f07f97] tabular-nums">{row.date}</p>
+                  <p className="text-sm font-semibold text-[#f07f97] tabular-nums">{row.date}</p>
                   <h2 className="mt-1 text-lg font-bold text-gray-900 dark:text-white">{row.title}</h2>
-                  <p className="mt-2 text-sm text-gray-700 dark:text-gray-200 whitespace-pre-wrap leading-relaxed">
+                  <p className="mt-2 text-base text-gray-700 dark:text-gray-200 whitespace-pre-wrap leading-relaxed">
                     {row.body}
                   </p>
                   {row.link?.trim() ? (
-                    <p className="mt-3 text-sm">
+                    <p className="mt-3 text-base">
                       <AnnouncementLink row={row} />
                     </p>
                   ) : null}

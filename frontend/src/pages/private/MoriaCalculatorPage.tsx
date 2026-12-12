@@ -287,7 +287,7 @@ const MoriaCalculatorPage: React.FC = () => {
           <h1 className="text-3xl sm:text-4xl font-black text-gray-900 dark:text-[#faf5ef] tracking-tight">
             Υπολογισμός Μορίων
           </h1>
-          <p className="mt-2 text-sm sm:text-base text-gray-600 dark:text-gray-300 max-w-xl mx-auto leading-relaxed">
+          <p className="mt-2 text-base text-gray-600 dark:text-gray-300 max-w-xl mx-auto leading-relaxed">
             {FIELD_4_TITLE}, Πανελλήνιες {COEFFICIENTS_YEAR}
           </p>
         </div>
@@ -301,7 +301,8 @@ const MoriaCalculatorPage: React.FC = () => {
                 <Calculator className="w-4 h-4 text-[#f07f97]" aria-hidden />
                 <h2 className="font-black text-gray-900 dark:text-white">Βαθμολογία</h2>
               </div>
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto">
+              <table className="w-full min-w-[18rem] text-base lg:text-sm">
                 <tbody>
                   {CORE_EXAM_SUBJECTS.map((subject) => (
                     <tr key={subject} className="border-t border-[#f07f97]/10 dark:border-white/10">
@@ -315,7 +316,7 @@ const MoriaCalculatorPage: React.FC = () => {
                           value={grades[subject] ?? ''}
                           onChange={(e) => setGrade(subject, e.target.value)}
                           placeholder="0–20"
-                          className={`w-full px-2 py-1.5 rounded-lg border bg-white dark:bg-[#2d1c48] text-right tabular-nums outline-none ${
+                          className={`min-h-11 w-full px-2 py-2 rounded-lg lg:min-h-0 lg:py-1.5 border bg-white dark:bg-[#2d1c48] text-right tabular-nums outline-none ${
                             gradeAboveMax(grades[subject] ?? '')
                               ? 'border-red-500 text-red-700 focus:border-red-500 dark:border-red-400 dark:text-red-300'
                               : 'border-[#f07f97]/25 dark:border-white/15 focus:border-[#f07f97]'
@@ -328,9 +329,11 @@ const MoriaCalculatorPage: React.FC = () => {
                   ))}
                 </tbody>
               </table>
+              </div>
               <div className="mt-4 pt-4 border-t border-[#f07f97]/10 dark:border-white/10">
                 <h3 className="text-sm font-black text-gray-900 dark:text-white mb-3">Ειδικά Μαθήματα</h3>
-                <table className="w-full text-sm">
+                <div className="overflow-x-auto">
+                <table className="w-full min-w-[18rem] text-base lg:text-sm">
                   <tbody>
                     {SPECIAL_EXAM_SUBJECTS.map(({ key, label }) => (
                       <tr key={key} className="border-t border-[#f07f97]/10 dark:border-white/10">
@@ -342,7 +345,7 @@ const MoriaCalculatorPage: React.FC = () => {
                             value={grades[key] ?? ''}
                             onChange={(e) => setGrade(key, e.target.value)}
                             placeholder="0–20"
-                            className={`w-full px-2 py-1.5 rounded-lg border bg-white dark:bg-[#2d1c48] text-right tabular-nums outline-none ${
+                            className={`min-h-11 w-full px-2 py-2 rounded-lg lg:min-h-0 lg:py-1.5 border bg-white dark:bg-[#2d1c48] text-right tabular-nums outline-none ${
                               gradeAboveMax(grades[key] ?? '')
                                 ? 'border-red-500 text-red-700 focus:border-red-500 dark:border-red-400 dark:text-red-300'
                                 : 'border-[#f07f97]/25 dark:border-white/15 focus:border-[#f07f97]'
@@ -355,15 +358,17 @@ const MoriaCalculatorPage: React.FC = () => {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
             </div>
 
             <div className="rounded-2xl border border-[#f07f97]/20 dark:border-white/10 bg-[#fff5f8]/70 dark:bg-[#2d1c48]/50 p-4">
               <h2 className="font-black text-gray-900 dark:text-white mb-3">Συνοπτικά αποτελέσματα</h2>
-              <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+              <p className="text-sm text-gray-500 dark:text-gray-400 mb-3 lg:text-xs">
                 Για {coreOnlyCount} σχολές χωρίς ειδικά μαθήματα
               </p>
-              <table className="w-full text-sm">
+              <div className="overflow-x-auto">
+              <table className="w-full min-w-[18rem] text-base lg:text-sm">
                 <tbody>
                   <tr className="border-t border-[#f07f97]/10 dark:border-white/10">
                     <td className="py-2 text-gray-700 dark:text-gray-200">Μέσος όρος (Μ.Ο.)</td>
@@ -385,13 +390,14 @@ const MoriaCalculatorPage: React.FC = () => {
                   </tr>
                 </tbody>
               </table>
+              </div>
               {coreComplete ? (
-                <p className="mt-3 text-xs text-gray-600 dark:text-gray-300">
+                <p className="mt-3 text-sm text-gray-600 dark:text-gray-300 lg:text-xs">
                   Υπολογισμένα μόρια για{' '}
                   <span className="font-bold text-[#f07f97]">{calculableCount}</span> σχολές
                 </p>
               ) : (
-                <p className="mt-3 text-xs text-gray-500 dark:text-gray-400">
+                <p className="mt-3 text-sm text-gray-500 dark:text-gray-400 lg:text-xs">
                   {hasInvalidGrades
                     ? 'Διόρθωσε τους μη έγκυρους βαθμούς για να εμφανιστούν αποτελέσματα.'
                     : 'Συμπλήρωσε τους 4 βαθμούς για άμεσο υπολογισμό.'}

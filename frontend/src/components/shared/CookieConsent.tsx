@@ -69,7 +69,7 @@ const CookieConsent: React.FC = () => {
                 </h2>
                 <p
                   id="cookie-consent-desc"
-                  className="mt-1.5 text-sm text-gray-600 dark:text-gray-300 leading-relaxed"
+                  className="mt-1.5 text-base text-gray-600 dark:text-gray-300 leading-relaxed lg:text-sm"
                 >
                   Η σύνδεση, το θέμα και η πρόοδος μελέτης μένουν στη συσκευή σας και με «Μόνο
                   απαραίτητα». Με «Αποδοχή» ενεργοποιείται και ανώνυμη στατιστική (Google
@@ -86,14 +86,14 @@ const CookieConsent: React.FC = () => {
                   <button
                     type="button"
                     onClick={accept}
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-[#ff6b7a] hover:bg-[#e85563] text-white font-bold text-sm shadow-md transition-colors"
+                    className="w-full sm:w-auto min-h-11 px-5 py-2.5 rounded-xl bg-[#ff6b7a] hover:bg-[#e85563] text-white font-bold text-base lg:text-sm shadow-md transition-colors"
                   >
                     Αποδοχή
                   </button>
                   <button
                     type="button"
                     onClick={essentialOnly}
-                    className="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-[#ff8f8e]/45 dark:border-white/15 bg-white/80 dark:bg-[#2d1c48]/80 text-gray-800 dark:text-gray-100 font-semibold text-sm hover:bg-[#fff5f4] dark:hover:bg-white/10 transition-colors"
+                    className="w-full sm:w-auto min-h-11 px-5 py-2.5 rounded-xl border border-[#ff8f8e]/45 dark:border-white/15 bg-white/80 dark:bg-[#2d1c48]/80 text-gray-800 dark:text-gray-100 font-semibold text-base lg:text-sm hover:bg-[#fff5f4] dark:hover:bg-white/10 transition-colors"
                   >
                     Μόνο απαραίτητα
                   </button>
