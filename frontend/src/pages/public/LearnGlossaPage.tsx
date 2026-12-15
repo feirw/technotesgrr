@@ -27,7 +27,7 @@ const LearnGlossaPage: React.FC = () => (
           className="mt-6 block overflow-hidden rounded-2xl border border-[#f07f97]/25 dark:border-white/10 shadow-lg hover:opacity-95 transition-opacity"
         >
           <img
-            src="/images/learn-glossa-home.webp"
+            src="/images/learn-glossa/learn-glossa-home.webp"
             alt="Η αρχική σελίδα του Learn Glossa"
             width={1024}
             height={457}

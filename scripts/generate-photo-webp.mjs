@@ -14,14 +14,14 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const PUBLIC = join(__dirname, '..', 'frontend', 'public');
 
 const PHOTOS = [
-  { rel: 'images/eg1.jpg', max: 900 },
-  { rel: 'images/eg2.jpg', max: 900 },
-  { rel: 'images/eg3.jpg', max: 900 },
-  { rel: 'images/eg4.jpg', max: 900 },
-  { rel: 'images/eg5.jpg', max: 900 },
-  { rel: 'images/eg6.jpg', max: 900 },
-  { rel: 'images/c2.png', max: 1100 },
-  { rel: 'images/c3.png', max: 1100 },
+  { rel: 'images/photos/eg1.jpg', max: 900 },
+  { rel: 'images/photos/eg2.jpg', max: 900 },
+  { rel: 'images/photos/eg3.jpg', max: 900 },
+  { rel: 'images/photos/eg4.jpg', max: 900 },
+  { rel: 'images/photos/eg5.jpg', max: 900 },
+  { rel: 'images/photos/eg6.jpg', max: 900 },
+  { rel: 'images/photos/c2.png', max: 1100 },
+  { rel: 'images/photos/c3.png', max: 1100 },
   { rel: 'images/home page/stars-removebg-preview.png', max: 160 },
   { rel: 'images/home page/starr.png', max: 96 },
   { rel: 'images/home page/sun.png', max: 96 },

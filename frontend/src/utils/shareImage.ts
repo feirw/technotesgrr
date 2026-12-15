@@ -15,7 +15,7 @@ const SIZES: Record<ShareFormat, { width: number; height: number }> = {
   square: { width: 1080, height: 1080 },
 };
 
-const LOGO_SRC = '/images/logo-80.webp';
+const LOGO_SRC = '/images/brand/logo-80.webp';
 
 export function shareSiteHost(): string {
   const origin = resolveSiteOrigin();

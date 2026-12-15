@@ -31,6 +31,8 @@ export const MENU_ICONS = {
   onlineLessons: `${HP}/18.png`,
   learnGlossa: `${HP}/14.png`,
   askiseis: `${HP}/19.png`,
+  gymnasio: `${HP}/57.png`,
+  lykeio: `${HP}/58.png`,
 } as const;
 
 /** Εικονίδια σημειώσεων στη σελίδα Σχολών. */
@@ -216,6 +218,8 @@ const PAGE_MENU_ICON_LABELS: Record<MenuIconKey, string> = {
   onlineLessons: 'Online Μαθήματα',
   learnGlossa: 'Μάθε ΓΛΩΣΣΑ',
   askiseis: 'Ασκήσεις',
+  gymnasio: 'Γυμνάσιο',
+  lykeio: 'Λύκειο',
 };
 
 export const PageMenuIcon: React.FC<{

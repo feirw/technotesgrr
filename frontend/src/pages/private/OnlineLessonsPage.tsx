@@ -8,7 +8,7 @@ import {
 } from '@/data/onlineLessons';
 import { PageMenuIcon } from '@/data/menuIcons';
 
-const COURSE_THUMB = '/images/Technotesgr.png';
+const COURSE_THUMB = '/images/brand/Technotesgr.png';
 
 function LockedPlayer({ lesson }: { lesson: OnlineLesson }) {
   return (

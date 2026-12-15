@@ -103,15 +103,15 @@ const timelineData: TimelineItem[] = [
 ];
 
 const achievementImages: { src: string; objectPosition?: string }[] = [
-  { src: '/images/eg1.jpg' },
-  { src: '/images/eg2.jpg' },
-  { src: '/images/eg3.jpg', objectPosition: '50% 18%' },
-  { src: '/images/eg4.jpg' },
-  { src: '/images/eg5.jpg?v=20260608' },
-  { src: '/images/eg6.jpg' },
+  { src: '/images/photos/eg1.jpg' },
+  { src: '/images/photos/eg2.jpg' },
+  { src: '/images/photos/eg3.jpg', objectPosition: '50% 18%' },
+  { src: '/images/photos/eg4.jpg' },
+  { src: '/images/photos/eg5.jpg?v=20260608' },
+  { src: '/images/photos/eg6.jpg' },
 ];
 
-const personalCardImages = ['/images/c2.png', '/images/c3.png'];
+const personalCardImages = ['/images/photos/c2.png', '/images/photos/c3.png'];
 const marqueeStrip = [...achievementImages, ...achievementImages];
 const marqueeImages = [...marqueeStrip, ...marqueeStrip];
 

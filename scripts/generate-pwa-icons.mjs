@@ -11,7 +11,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FRONTEND = path.join(ROOT, 'frontend');
 const require = createRequire(import.meta.url);
 const sharp = require(path.join(FRONTEND, 'node_modules/sharp'));
-const SRC = path.join(FRONTEND, 'public/images/logo.png');
+const SRC = path.join(FRONTEND, 'public/images/brand/logo.png');
 const OUT = path.join(FRONTEND, 'public/icons');
 
 const CORAL = { r: 0xff, g: 0x97, b: 0xb2, alpha: 1 }; // #ff97b2

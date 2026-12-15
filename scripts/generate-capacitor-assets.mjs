@@ -12,7 +12,7 @@ import { createRequire } from 'node:module';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FRONTEND = path.join(ROOT, 'frontend');
 const OUT = path.join(FRONTEND, 'assets');
-const SRC = path.join(FRONTEND, 'public/images/logo.png');
+const SRC = path.join(FRONTEND, 'public/images/brand/logo.png');
 
 const require = createRequire(import.meta.url);
 const sharp = require(path.join(FRONTEND, 'node_modules/sharp'));

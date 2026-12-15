@@ -18,7 +18,7 @@ const CommunityPage: React.FC = () => (
       <article className="overflow-hidden rounded-3xl border-2 border-[#f07f97]/25 dark:border-white/15 bg-white dark:bg-[#3a2658] shadow-xl">
         <div className="bg-white flex items-center justify-center px-6 sm:px-10 py-8 sm:py-12">
           <img
-            src="/images/technotes-meetup.png"
+            src="/images/photos/technotes-meetup.png"
             alt="Technotes Meetup — pixel καρδιά με σκούφο"
             width={490}
             height={119}

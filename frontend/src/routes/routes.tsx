@@ -23,6 +23,7 @@ const PrepPage = lazy(() => import('@/pages/public/PrepPage'));
 const LearnGlossaPage = lazy(() => import('@/pages/public/LearnGlossaPage'));
 const AskiseisPage = lazy(() => import('@/pages/public/AskiseisPage'));
 const CommunityPage = lazy(() => import('@/pages/public/CommunityPage'));
+const TechnotesJumpPage = lazy(() => import('@/pages/public/TechnotesJumpPage'));
 
 // User Pages (Protected)
 const loadQuizPage = () => import('@/pages/private/QuizPage');
@@ -129,6 +130,10 @@ const routes: RouteConfig[] = [
   {
     path: '/community',
     element: <CommunityPage />,
+  },
+  {
+    path: '/technotes-jump',
+    element: <TechnotesJumpPage />,
   },
   {
     path: '/proetoimasia',

@@ -104,8 +104,8 @@ const MobileMenuSectionTitle: React.FC<{ children: React.ReactNode }> = ({ child
 );
 
 const JUNIOR_MENU_ITEMS: MenuLinkItem[] = [
-  { to: '/for-juniors/gymnasio', label: 'Γυμνάσιο' },
-  { to: '/for-juniors/lykeio', label: 'Λύκειο' },
+  { to: '/for-juniors/gymnasio', label: 'Γυμνάσιο', iconSrc: MENU_ICONS.gymnasio },
+  { to: '/for-juniors/lykeio', label: 'Λύκειο', iconSrc: MENU_ICONS.lykeio },
 ];
 
 const PROJECT_MENU_ITEMS: MenuLinkItem[] = [
@@ -451,7 +451,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             <div className="flex items-center gap-3">
               <NavLink to="/" className="flex items-center gap-3 group shrink-0">
                 <motion.img
-                  src="/images/logo-80.webp"
+                  src="/images/brand/logo-80.webp"
                   alt="Λογότυπο Technotes, Πληροφορική Πανελλήνιες"
                   width={40}
                   height={40}
@@ -484,6 +484,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                   />
                 </>
               )}
+              <NavButton to="/technotes-jump">technotes jump</NavButton>
               <NavButton to="/community">Community</NavButton>
               <NavButton
                 to="/announcements"
@@ -591,9 +592,12 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                   </MobileNavButton>
 
                   <MobileMenuSectionTitle>Extras</MobileMenuSectionTitle>
+                  <MobileNavButton to="/technotes-jump" onClick={closeMenu}>
+                    technotes jump
+                  </MobileNavButton>
                   <MobileNavButton
                     to="/community"
-                    iconSrc="/images/logo-80.webp"
+                    iconSrc="/images/brand/logo-80.webp"
                     iconLabel="Community"
                     onClick={closeMenu}
                   >

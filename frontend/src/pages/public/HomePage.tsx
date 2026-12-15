@@ -3,8 +3,8 @@ import { Link } from 'react-router-dom';
 import { motion, MotionConfig, AnimatePresence } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { MENU_ICONS, MenuIconImg } from '@/data/menuIcons';
-import { getPreferredTheme } from '@/utils/theme';
 import { OptimizedImg } from '@/components/shared/OptimizedImg';
+import { getPreferredTheme } from '@/utils/theme';
 import { HOME_FAQ } from '@/data/homeFaq';
 import { useAuth } from '@/context/AuthContext';
 
@@ -218,15 +218,12 @@ const HeroBackground: React.FC = () => {
     return () => obs.disconnect();
   }, []);
 
-  const src = isDark ? HERO_DARK_SRC : HERO_LIGHT_SRC;
-  const srcSet = isDark ? HERO_DARK_SRCSET : HERO_LIGHT_SRCSET;
-
   return (
     <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden>
       <img
         key={isDark ? 'dark' : 'light'}
-        src={src}
-        srcSet={srcSet}
+        src={isDark ? HERO_DARK_SRC : HERO_LIGHT_SRC}
+        srcSet={isDark ? HERO_DARK_SRCSET : HERO_LIGHT_SRCSET}
         sizes="100vw"
         width={1920}
         height={1080}

@@ -16,10 +16,10 @@ const ROOT = join(__dirname, '..');
 const PUBLIC = join(ROOT, 'frontend', 'public');
 const OUT_DIR = join(PUBLIC, 'og', 'pages');
 const DEFAULT_OUT = join(PUBLIC, 'og', 'default.png');
-const CUSTOM_DEFAULT = join(ROOT, 'scripts', 'Untitled Design.png');
+const CUSTOM_DEFAULT = join(ROOT, 'assets', 'images', 'og', 'Untitled Design.png');
 
 const LOGO_CANDIDATES = [
-  join(PUBLIC, 'images', 'logo.png'),
+  join(PUBLIC, 'images', 'brand', 'logo.png'),
   join(PUBLIC, 'favicon.png'),
 ];
 

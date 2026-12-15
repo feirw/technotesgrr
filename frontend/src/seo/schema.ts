@@ -139,7 +139,7 @@ export function buildStructuredData(page: PageSeo, pathname: string): object[] {
       startDate: '2026-12-07',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       eventStatus: 'https://schema.org/EventScheduled',
-      image: absoluteUrl('/images/technotes-meetup.png'),
+      image: absoluteUrl('/images/photos/technotes-meetup.png'),
       url: 'https://luma.com/ot03om4c',
       sameAs: [pageUrl, 'https://luma.com/ot03om4c'],
       organizer: {

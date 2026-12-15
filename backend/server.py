@@ -26,8 +26,8 @@ load_dotenv()
 
 IS_DEV = os.getenv("ENV", "").lower() in {"dev", "development", "local"}
 
-# Repo layout: backend/server.py and frontend/public/images/logo.png are siblings.
-LOGO_PATH = Path(__file__).resolve().parent.parent / "frontend" / "public" / "images" / "logo.png"
+# Repo layout: backend/server.py and frontend/public/images/brand/logo.png are siblings.
+LOGO_PATH = Path(__file__).resolve().parent.parent / "frontend" / "public" / "images" / "brand" / "logo.png"
 
 # Console output includes emoji (✅/❌/👋); on Windows the default stdout/stderr encoding
 # is the system codepage (e.g. cp1253 for Greek locale), which can't encode them and
