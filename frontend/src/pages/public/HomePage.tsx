@@ -30,12 +30,8 @@ interface FeatureCategory {
 
 // ---------- MOCK DATA ----------
 
-const HERO_LIGHT_SRC = '/images/home%20page/hero-scene-light.webp';
-const HERO_DARK_SRC = '/images/home%20page/hero-scene-dark.webp';
-const HERO_LIGHT_SRCSET =
-  '/images/home%20page/hero-scene-light-1920.webp 1920w, /images/home%20page/hero-scene-light.webp 3840w';
-const HERO_DARK_SRCSET =
-  '/images/home%20page/hero-scene-dark-1920.webp 1920w, /images/home%20page/hero-scene-dark.webp 3840w';
+const HERO_LIGHT_SRC = '/images/home%20page/pixel-bg-light-4k.png';
+const HERO_DARK_SRC = '/images/home%20page/pixel-bg-dark-4k.png';
 
 const reviewsData: Review[] = [
   {
@@ -223,10 +219,8 @@ const HeroBackground: React.FC = () => {
       <img
         key={isDark ? 'dark' : 'light'}
         src={isDark ? HERO_DARK_SRC : HERO_LIGHT_SRC}
-        srcSet={isDark ? HERO_DARK_SRCSET : HERO_LIGHT_SRCSET}
-        sizes="100vw"
-        width={1920}
-        height={1080}
+        width={3840}
+        height={2160}
         alt=""
         className="h-full w-full object-cover object-bottom"
         decoding="async"

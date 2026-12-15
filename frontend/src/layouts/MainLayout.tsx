@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { FaDiscord } from 'react-icons/fa';
 import { toggleTheme, getPreferredTheme, THEME_EVENT, type Theme } from '@/utils/theme';
-import { prefetchCriticalPrivateRoutes, loadGloglossaPage } from '@/routes/routes';
+import { prefetchCriticalPrivateRoutes } from '@/routes/routes';
 import { getBackendUrlCandidates } from '@/utils/backendUrl';
 import CookieConsent from '@/components/shared/CookieConsent';
 import { MENU_ICONS, MenuNavIcon, prefetchAllMenuIcons, prefetchMenuIcons } from '@/data/menuIcons';
@@ -109,18 +109,18 @@ const JUNIOR_MENU_ITEMS: MenuLinkItem[] = [
 ];
 
 const PROJECT_MENU_ITEMS: MenuLinkItem[] = [
-  { to: '/learn-glossa', label: 'Μάθε ΓΛΩΣΣΑ', iconSrc: MENU_ICONS.learnGlossa },
+  { to: 'https://www.learnglossa.gr/', label: 'Μάθε ΓΛΩΣΣΑ', iconSrc: MENU_ICONS.learnGlossa },
   {
-    to: '/gloglossa',
+    to: 'https://www.didactics.gr/glossa',
     label: 'Διερμηνευτής ΓΛΩΣΣΑΣ',
     iconSrc: MENU_ICONS.gloglossa,
-    onPrefetch: loadGloglossaPage,
   },
   {
-    to: '/prosanatolismos-pliroforikis',
+    to: 'https://cscareerpath.vercel.app/',
     label: 'Προσανατολισμός Πληροφορικής',
     iconSrc: MENU_ICONS.prosanatolismosPliroforikis,
   },
+  { to: 'https://aeppmax.gr/', label: 'AEPP Max', iconSrc: MENU_ICONS.aeppMax },
 ];
 
 const NavDropdown: React.FC<{
@@ -136,7 +136,9 @@ const NavDropdown: React.FC<{
     Boolean(to && (location.pathname === to || location.pathname.startsWith(`${to}/`))) ||
     (activeFromItems &&
       items.some(
-        (item) => location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)
+        (item) =>
+          item.to.startsWith('/') &&
+          (location.pathname === item.to || location.pathname.startsWith(`${item.to}/`))
       ));
 
   const triggerClass = `py-2 px-3 rounded-xl font-semibold text-sm xl:text-base inline-flex items-center gap-1 ${
@@ -145,17 +147,33 @@ const NavDropdown: React.FC<{
       : 'text-gray-700 dark:text-gray-200 hover:text-coral-accent dark:hover:text-coral-light'
   }`;
 
-  const LinkItem: React.FC<MenuLinkItem> = ({ to: itemTo, label, iconSrc, onPrefetch }) => (
-    <button
-      type="button"
-      onClick={() => navigate(itemTo)}
-      onMouseEnter={() => onPrefetch?.()}
-      className="flex w-full min-h-11 items-center gap-3 px-3 py-2 rounded-lg hover:bg-coral-wash dark:hover:bg-[#2d1c48] text-sm text-gray-700 dark:text-gray-200 text-left"
-    >
-      {iconSrc ? <MenuNavIcon src={iconSrc} /> : null}
-      <span className="font-semibold leading-tight">{label}</span>
-    </button>
-  );
+  const LinkItem: React.FC<MenuLinkItem> = ({ to: itemTo, label, iconSrc, onPrefetch }) => {
+    const className =
+      'flex w-full min-h-11 items-center gap-3 px-3 py-2 rounded-lg hover:bg-coral-wash dark:hover:bg-[#2d1c48] text-sm text-gray-700 dark:text-gray-200 text-left';
+    const content = (
+      <>
+        {iconSrc ? <MenuNavIcon src={iconSrc} /> : null}
+        <span className="font-semibold leading-tight">{label}</span>
+      </>
+    );
+    if (itemTo.startsWith('http')) {
+      return (
+        <a href={itemTo} target="_blank" rel="noopener noreferrer" className={className}>
+          {content}
+        </a>
+      );
+    }
+    return (
+      <button
+        type="button"
+        onClick={() => navigate(itemTo)}
+        onMouseEnter={() => onPrefetch?.()}
+        className={className}
+      >
+        {content}
+      </button>
+    );
+  };
 
   return (
     <div
@@ -476,26 +494,13 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                   <NavDropdown title="Προετοιμασία" items={PREP_MENU_ITEMS} to="/proetoimasia" />
                   <NavDropdown title="Σχολές" items={SCHOOLS_MENU_ITEMS} />
                   <NavDropdown title="For Juniors" items={JUNIOR_MENU_ITEMS} to="/for-juniors" />
-                  <NavDropdown
-                    title="Projects"
-                    items={PROJECT_MENU_ITEMS}
-                    to="/learn-glossa"
-                    activeFromItems
-                  />
+                  <NavDropdown title="Projects" items={PROJECT_MENU_ITEMS} />
                 </>
               )}
               <NavButton to="/technotes-jump">technotes jump</NavButton>
               <NavButton to="/community">Community</NavButton>
-              <NavButton
-                to="/announcements"
-                iconSrc={MENU_ICONS.announcements}
-                iconLabel="Ανακοινώσεις"
-              >
-                Ανακοινώσεις
-              </NavButton>
-              <NavButton to="/faq" iconSrc={MENU_ICONS.faq} iconLabel="FAQ">
-                FAQ
-              </NavButton>
+              <NavButton to="/announcements">Ανακοινώσεις</NavButton>
+              <NavButton to="/faq">FAQ</NavButton>
               <ThemeToggleButton
                 isDark={isDark}
                 onToggle={() => setIsDark(toggleTheme() === 'dark')}
@@ -595,22 +600,13 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                   <MobileNavButton to="/technotes-jump" onClick={closeMenu}>
                     technotes jump
                   </MobileNavButton>
-                  <MobileNavButton
-                    to="/community"
-                    iconSrc="/images/brand/logo-80.webp"
-                    iconLabel="Community"
-                    onClick={closeMenu}
-                  >
+                  <MobileNavButton to="/community" onClick={closeMenu}>
                     Community
                   </MobileNavButton>
-                  <MobileNavButton
-                    to="/announcements"
-                    iconSrc={MENU_ICONS.announcements}
-                    onClick={closeMenu}
-                  >
+                  <MobileNavButton to="/announcements" onClick={closeMenu}>
                     Ανακοινώσεις
                   </MobileNavButton>
-                  <MobileNavButton to="/faq" iconSrc={MENU_ICONS.faq} onClick={closeMenu}>
+                  <MobileNavButton to="/faq" onClick={closeMenu}>
                     FAQ
                   </MobileNavButton>
 
@@ -661,16 +657,32 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                       ))}
 
                       <MobileMenuSectionTitle>Projects</MobileMenuSectionTitle>
-                      {PROJECT_MENU_ITEMS.map((item) => (
-                        <MobileNavButton
-                          key={item.to}
-                          to={item.to}
-                          iconSrc={item.iconSrc}
-                          onClick={closeMenu}
-                        >
-                          {item.label}
-                        </MobileNavButton>
-                      ))}
+                      {PROJECT_MENU_ITEMS.map((item) =>
+                        item.to.startsWith('http') ? (
+                          <a
+                            key={item.to}
+                            href={item.to}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={closeMenu}
+                            className="relative block w-full text-left min-h-11 py-3.5 px-4 rounded-xl transition-all touch-manipulation border border-transparent text-gray-700 dark:text-gray-200 hover:bg-rose-50/90 dark:hover:bg-[#2d1c48]/90"
+                          >
+                            <div className="flex items-center gap-3 relative z-10">
+                              {item.iconSrc ? <MenuNavIcon src={item.iconSrc} /> : null}
+                              <span className="font-semibold leading-tight">{item.label}</span>
+                            </div>
+                          </a>
+                        ) : (
+                          <MobileNavButton
+                            key={item.to}
+                            to={item.to}
+                            iconSrc={item.iconSrc}
+                            onClick={closeMenu}
+                          >
+                            {item.label}
+                          </MobileNavButton>
+                        )
+                      )}
                     </>
                   )}
 

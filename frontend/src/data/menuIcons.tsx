@@ -33,6 +33,7 @@ export const MENU_ICONS = {
   askiseis: `${HP}/19.png`,
   gymnasio: `${HP}/57.png`,
   lykeio: `${HP}/58.png`,
+  aeppMax: '/images/aepp-max.png',
 } as const;
 
 /** Εικονίδια σημειώσεων στη σελίδα Σχολών. */
@@ -220,6 +221,7 @@ const PAGE_MENU_ICON_LABELS: Record<MenuIconKey, string> = {
   askiseis: 'Ασκήσεις',
   gymnasio: 'Γυμνάσιο',
   lykeio: 'Λύκειο',
+  aeppMax: 'AEPP Max',
 };
 
 export const PageMenuIcon: React.FC<{
