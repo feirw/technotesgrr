@@ -1,7 +1,7 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
 
-const GAME_URL = 'https://technotesjump.lovable.app/';
+const GAME_URL = 'https://technotesjump.technotes.gr/';
 
 const TechnotesJumpPage: React.FC = () => (
   <div className="min-h-screen bg-gradient-to-br from-coral-wash via-white to-coral-wash dark:from-[#2d1c48] dark:via-[#2d1c48] dark:to-[#1a1028]">
