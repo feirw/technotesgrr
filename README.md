@@ -4,7 +4,7 @@
 
 Δωρεάν πλατφόρμα προετοιμασίας για τις **Πανελλήνιες Πληροφορικής** (ΑΕΠΠ / Γ΄ Λυκείου). Η προετοιμασία, οι σχολές και το For Juniors ανοίγουν μόνο με λογαριασμό. Αρχική, FAQ, ανακοινώσεις και κοινότητα μένουν δημόσιες.
 
-**Stack:** React + Vite + TypeScript + Tailwind + Framer Motion. Το frontend είναι PWA (στατικό site στο Netlify). Σύνδεση και πρόοδος λογαριασμού: Supabase. Προαιρετικό FastAPI backend για ό,τι έχει μείνει στο `/api`.
+**Stack:** React + Vite + TypeScript + Tailwind + Framer Motion. Το frontend είναι PWA (στατικό site στο Vercel). Σύνδεση και πρόοδος λογαριασμού: Supabase. Προαιρετικό FastAPI backend για ό,τι έχει μείνει στο `/api`.
 
 ## Πώς δουλεύει το site
 
