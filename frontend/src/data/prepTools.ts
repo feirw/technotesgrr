@@ -17,5 +17,6 @@ export const PREP_TOOLS: PrepTool[] = [
   { to: '/algorithms', label: 'Αλγόριθμοι', iconSrc: MENU_ICONS.algorithms },
   { to: '/progress-tracker', label: 'Παρακολούθηση ύλης', iconSrc: MENU_ICONS.progressTracker },
   { to: '/study-timer', label: 'Χρονόμετρο μελέτης', iconSrc: MENU_ICONS.studyTimer },
+  { to: '/planner-2027', label: 'Planner 2027', iconSrc: MENU_ICONS.planner2027 },
   { to: '/vivlia', label: 'Σχολικά βιβλία', iconSrc: MENU_ICONS.vivlia },
 ];

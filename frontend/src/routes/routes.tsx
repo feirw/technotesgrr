@@ -39,6 +39,7 @@ const DataStructuresPage = lazy(() => import('@/pages/private/DataStructuresPage
 const PaliathemataPage = lazy(() => import('@/pages/private/PaliathemataPage'));
 const ProsanatolismosPage = lazy(loadProsanatolismosPage);
 const StudyTimerPage = lazy(() => import('@/pages/private/StudyTimerPage'));
+const Planner2027Page = lazy(() => import('@/pages/private/Planner2027Page'));
 const NotFound = lazy(() => import('@/pages/public/NotFound'));
 
 const SchoolsPage = lazy(() => import('@/pages/private/SchoolsPage'));
@@ -174,6 +175,10 @@ const routes: RouteConfig[] = [
   {
     path: '/study-timer',
     element: protect(<StudyTimerPage />),
+  },
+  {
+    path: '/planner-2027',
+    element: protect(<Planner2027Page />),
   },
   {
     path: '/sxoles',
