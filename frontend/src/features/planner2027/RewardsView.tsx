@@ -35,18 +35,18 @@ const RewardsView: React.FC = () => {
     <div className="space-y-6">
       <div className="pp-card grid grid-cols-1 items-center gap-6 p-5 sm:p-7 md:grid-cols-[auto_1fr]">
         <div className="pp-card-soft mx-auto flex h-48 w-48 items-center justify-center sm:h-56 sm:w-56">
-          <PixelCat size={170} equipped={equipped} title={`Το γατάκι ${habits.cat.name}`} />
+          <PixelCat size={170} equipped={equipped} title={`Η μαθήτρια ${habits.cat.name}`} />
         </div>
         <div>
           <label
             htmlFor="pp-cat-name"
             className="block text-xs font-black uppercase tracking-[0.2em] text-[color:var(--pp-pink-3)]"
           >
-            Το γατάκι σου
+            Η μαθήτριά σου
           </label>
           <input
             id="pp-cat-name"
-            className="mt-1 w-full max-w-xs border-b-4 border-dashed border-[color:var(--pp-pink-1)] bg-transparent text-3xl font-black outline-none focus:border-[color:var(--pp-pink-3)]"
+            className="mt-1 w-full max-w-xs rounded-xl border border-[color:var(--pp-pink-3)]/40 bg-[color:var(--pp-surface)] px-3 py-2 text-2xl font-black text-[color:var(--pp-ink)] outline-none focus:border-[color:var(--pp-pink-3)]"
             value={habits.cat.name}
             maxLength={20}
             onChange={(e) =>
@@ -76,7 +76,7 @@ const RewardsView: React.FC = () => {
         </div>
       </div>
 
-      <Card title="Rewards για το γατάκι" emoji="🎁" id="pp-rewards">
+      <Card title="Rewards για τη μαθήτρια" emoji="🎁" id="pp-rewards">
         <p className="mb-4 text-sm text-[color:var(--pp-muted)]">
           Κάθε δώρο ξεκλειδώνει όταν μαζέψεις τα XP του. Πάτα σε όποιο έχεις ξεκλειδώσει για να το
           φορέσει ή να το βγάλει.
@@ -157,7 +157,7 @@ const RewardsView: React.FC = () => {
           {XP_RULES.map((rule) => (
             <li
               key={rule.label}
-              className="flex items-center justify-between border-b-2 border-dashed border-[color:var(--pp-pink-1)] py-1.5"
+              className="flex items-center justify-between border-b border-[color:var(--pp-pink-1)]/70 py-1.5"
             >
               <span>{rule.label}</span>
               <span className="pp-digits font-black text-[color:var(--pp-pink-3)]">

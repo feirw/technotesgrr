@@ -1,16 +1,7 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import type { RewardId } from './data';
-import {
-  ACCESSORIES,
-  CAT,
-  CAT_BLINK,
-  GOLDEN_SWAP,
-  PLANNER_PALETTE,
-  SPARKLE,
-  STAR,
-  type PlannerSprite,
-} from './sprites';
+import { ACCESSORIES, PLANNER_PALETTE, SPARKLE, STAR, type PlannerSprite } from './sprites';
 
 type Run = { x: number; y: number; w: number; color: string };
 
@@ -87,7 +78,9 @@ type PixelCatProps = {
   title?: string;
 };
 
-/** Το γατάκι του planner με τα αξεσουάρ που έχει φορέσει ο χρήστης. */
+const MASCOT_SRC = '/images/planner/mascot.png';
+
+/** Η μαθήτρια του planner, με τα αξεσουάρ που έχει φορέσει ο χρήστης. */
 export const PixelCat: React.FC<PixelCatProps> = ({
   size = 120,
   equipped = [],
@@ -96,24 +89,10 @@ export const PixelCat: React.FC<PixelCatProps> = ({
   title,
 }) => {
   const reduceMotion = useReducedMotion();
-  const [blink, setBlink] = useState(false);
-
-  useEffect(() => {
-    if (reduceMotion) return;
-    let timeout: number;
-    const interval = window.setInterval(() => {
-      setBlink(true);
-      timeout = window.setTimeout(() => setBlink(false), 160);
-    }, 3800);
-    return () => {
-      window.clearInterval(interval);
-      window.clearTimeout(timeout);
-    };
-  }, [reduceMotion]);
-
   const golden = equipped.includes('golden');
   const stars = equipped.includes('stars');
-  const swap = golden ? GOLDEN_SWAP : undefined;
+  const worn = LAYER_ORDER.filter((id) => equipped.includes(id));
+  const badge = Math.min(46, Math.round(size * 0.34));
 
   return (
     <motion.div
@@ -125,36 +104,39 @@ export const PixelCat: React.FC<PixelCatProps> = ({
           ? { duration: 0.9, ease: 'easeOut' }
           : { duration: 2.4, repeat: Infinity, ease: 'easeInOut' }
       }
-      role="img"
-      aria-label={title ?? 'Pixel γατάκι'}
     >
       {stars && (
         <>
           <PixelSprite
             sprite={STAR}
             size={size * 0.16}
-            className="pp-twinkle absolute -left-[6%] top-[18%]"
+            className="pp-twinkle absolute -left-[6%] top-[8%] z-10"
           />
           <PixelSprite
             sprite={SPARKLE}
             size={size * 0.14}
-            className="pp-twinkle pp-delay-1 absolute right-[-4%] top-[52%]"
+            className="pp-twinkle pp-delay-1 absolute right-[-2%] top-[46%] z-10"
           />
           <PixelSprite
             sprite={STAR}
             size={size * 0.12}
-            className="pp-twinkle pp-delay-2 absolute left-[10%] bottom-[2%]"
+            className="pp-twinkle pp-delay-2 absolute left-[8%] bottom-[4%] z-10"
           />
         </>
       )}
-      <PixelSprite
-        sprite={blink ? CAT_BLINK : CAT}
-        size={size}
-        swap={swap}
-        className="absolute inset-0"
+      <img
+        src={MASCOT_SRC}
+        alt={title ?? 'Μαθήτρια'}
+        width={610}
+        height={826}
+        draggable={false}
+        className="h-full w-full object-contain"
+        style={golden ? { filter: 'sepia(0.55) saturate(1.5)' } : undefined}
       />
-      {LAYER_ORDER.filter((id) => equipped.includes(id)).map((id) => (
-        <PixelSprite key={id} sprite={ACCESSORIES[id]} size={size} className="absolute inset-0" />
+      {worn.map((id, index) => (
+        <span key={id} className="absolute z-10" style={{ top: 2 + index * badge * 0.7, right: 0 }}>
+          <PixelSprite sprite={ACCESSORIES[id]} size={badge} />
+        </span>
       ))}
     </motion.div>
   );

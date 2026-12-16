@@ -107,7 +107,7 @@ export function prepPhase(daysLeft: number | null): PrepPhase {
       messages: [
         'Λύσε θέματα με χρονόμετρο, σαν να είσαι στην αίθουσα.',
         'Τα λάθη σου τώρα είναι δώρα: δείχνουν τι να επαναλάβεις.',
-        'Κράτα διαλείμματα. Το γατάκι σου το απαιτεί.',
+        'Κράτα διαλείμματα. Η μαθήτριά σου το απαιτεί.',
       ],
     };
   }
@@ -183,7 +183,7 @@ export const REWARDS: Reward[] = [
     description: 'Ο στόχος φαίνεται πια στον ορίζοντα.',
     xp: 650,
   },
-  { id: 'stars', title: 'Αστερόσκονη', description: 'Το γατάκι σου λάμπει σαν κι εσένα.', xp: 900 },
+  { id: 'stars', title: 'Αστερόσκονη', description: 'Η μαθήτριά σου λάμπει σαν κι εσένα.', xp: 900 },
   {
     id: 'crown',
     title: 'Στεφανάκι',
@@ -192,7 +192,7 @@ export const REWARDS: Reward[] = [
   },
   {
     id: 'golden',
-    title: 'Χρυσό γατάκι',
+    title: 'Χρυσή εμφάνιση',
     description: 'Legendary skin. Ελάχιστοι φτάνουν ως εδώ.',
     xp: 1600,
   },

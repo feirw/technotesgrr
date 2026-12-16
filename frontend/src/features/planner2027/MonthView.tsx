@@ -352,7 +352,7 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
               </ul>
             )}
             {month.events.length > 0 && (
-              <div className="mt-3 border-t-2 border-dashed border-[color:var(--pp-pink-1)] pt-3">
+              <div className="mt-3 border-t border-[color:var(--pp-pink-1)]/70 pt-3">
                 <p className="mb-1 text-xs font-black uppercase text-[color:var(--pp-muted)]">
                   Δικές σου ημερομηνίες
                 </p>
@@ -521,10 +521,10 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
         {month.study.length === 0 ? (
           <p className="mt-4 text-sm text-[color:var(--pp-muted)]">
             Μοίρασε την ύλη σε μικρά κομμάτια μέσα στον μήνα. Κάθε ολοκληρωμένο block δίνει XP στο
-            γατάκι σου.
+            μαθήτριά σου.
           </p>
         ) : (
-          <ul className="mt-4 divide-y-2 divide-dashed divide-[color:var(--pp-pink-1)]">
+          <ul className="mt-4 divide-y divide-[color:var(--pp-pink-1)]/70">
             {month.study.map((b) => (
               <li key={b.id} className="flex items-center gap-3 py-2">
                 <input

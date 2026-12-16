@@ -22,7 +22,7 @@ const YearView: React.FC<Props> = ({ onOpenMonth }) => {
             key={name}
             type="button"
             onClick={() => onOpenMonth(m)}
-            className="pp-card group p-4 text-left transition-transform hover:-translate-y-1 focus-visible:outline-dashed focus-visible:outline-[3px] focus-visible:outline-offset-4 focus-visible:outline-[color:var(--pp-pink-3)]"
+            className="pp-card group p-4 text-left transition-transform hover:-translate-y-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--pp-pink-3)]"
             aria-label={`Άνοιγμα ${name} ${PLANNER_YEAR}`}
           >
             <div className="mb-2 flex items-center justify-between">
@@ -62,7 +62,7 @@ const YearView: React.FC<Props> = ({ onOpenMonth }) => {
                             : cell.weekday >= 5
                               ? 'bg-[color:var(--pp-surface-2)]'
                               : ''
-                      } ${cell.key === realToday ? 'outline outline-2 outline-dashed outline-[color:var(--pp-ink)]' : ''}`}
+                      } ${cell.key === realToday ? 'rounded-md ring-2 ring-[color:var(--pp-ink)]' : ''}`}
                     >
                       {cell.day}
                       {custom && (

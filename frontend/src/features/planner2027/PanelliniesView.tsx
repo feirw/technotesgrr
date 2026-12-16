@@ -629,7 +629,7 @@ const ExamsCard: React.FC = () => {
             </thead>
             <tbody>
               {pan.exams.map((x) => (
-                <tr key={x.id} className="border-t-2 border-dashed border-[color:var(--pp-pink-1)]">
+                <tr key={x.id} className="border-t border-[color:var(--pp-pink-1)]/70">
                   <td className="pp-digits py-1.5 pr-2">
                     {x.date ? x.date.split('-').reverse().join('/') : '-'}
                   </td>

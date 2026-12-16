@@ -1,67 +1,43 @@
-/* TechNotesGR Annual Planner 2027: pixel / retro gaming στυλ με ροζ παλέτα. */
-
-@font-face {
-  font-family: 'PixelPurl';
-  src: url('../../assets/fonts/PixelPurl.woff') format('woff');
-  font-display: swap;
-  size-adjust: 135%;
-}
+/* TechNotesGR Annual Planner 2027. Ίδια παλέτα και στρογγυλά σχήματα με το υπόλοιπο site. */
 
 .pp-root {
-  --pp-pink-1: #feabab;
-  --pp-pink-2: #fda8a9;
-  --pp-pink-3: #ec4899;
-  --pp-pink-deep: #be185d;
-  --pp-ink: #3b2550;
-  --pp-surface: #ffffff;
-  --pp-surface-2: #fff4f6;
-  --pp-muted: #7a6280;
-  --pp-shadow: #feabab;
-  --pp-grid: rgba(236, 72, 153, 0.07);
+  --pp-pink-1: #ffc4d6;
+  --pp-pink-2: #ff97b2;
+  --pp-pink-3: #f07f97;
+  --pp-pink-deep: #e06d88;
+  --pp-ink: #2d1c48;
+  --pp-surface: rgba(255, 255, 255, 0.92);
+  --pp-surface-2: #fff5f8;
+  --pp-muted: #6d5a7a;
   color: var(--pp-ink);
-  background-color: #fff7f8;
-  background-image:
-    linear-gradient(var(--pp-grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--pp-grid) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-color: #ff97b2;
 }
 
 .dark .pp-root {
-  --pp-ink: #ffd6e2;
-  --pp-surface: #2d1c48;
-  --pp-surface-2: #3a2658;
-  --pp-muted: #cbb5d6;
-  --pp-shadow: #ec4899;
-  --pp-grid: rgba(254, 171, 171, 0.06);
-  background-color: #1a1028;
+  --pp-ink: #faf5ef;
+  --pp-surface: rgba(58, 38, 88, 0.92);
+  --pp-surface-2: #2d1c48;
+  --pp-muted: #d4c4e0;
+  background-color: #2d1c48;
 }
 
 .pp-digits {
-  font-family: 'PixelPurl', ui-monospace, monospace;
-  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Κάρτα με «σκαλωτές» pixel γωνίες. */
 .pp-card {
   position: relative;
   background: var(--pp-surface);
-  margin: 3px;
-  box-shadow:
-    0 -3px 0 0 var(--pp-ink),
-    0 3px 0 0 var(--pp-ink),
-    -3px 0 0 0 var(--pp-ink),
-    3px 0 0 0 var(--pp-ink),
-    6px 6px 0 0 var(--pp-shadow);
+  border: 1px solid rgba(240, 127, 151, 0.28);
+  border-radius: 1rem;
+  box-shadow: 0 16px 40px -18px rgba(45, 28, 72, 0.28);
+  backdrop-filter: blur(10px);
 }
 
 .pp-card-soft {
   background: var(--pp-surface-2);
-  box-shadow:
-    0 -2px 0 0 rgba(236, 72, 153, 0.35),
-    0 2px 0 0 rgba(236, 72, 153, 0.35),
-    -2px 0 0 0 rgba(236, 72, 153, 0.35),
-    2px 0 0 0 rgba(236, 72, 153, 0.35);
-  margin: 2px;
+  border: 1px solid rgba(240, 127, 151, 0.22);
+  border-radius: 1rem;
 }
 
 .pp-btn {
@@ -69,27 +45,23 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  min-height: 2.5rem;
-  padding: 0.45rem 0.9rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.1rem;
   font-weight: 800;
   color: #fff;
   background: var(--pp-pink-3);
-  box-shadow:
-    0 -2px 0 0 var(--pp-pink-deep),
-    -2px 0 0 0 var(--pp-pink-deep),
-    2px 0 0 0 var(--pp-pink-deep),
-    0 4px 0 0 var(--pp-pink-deep);
-  margin: 2px 2px 4px;
+  border-radius: 9999px;
+  box-shadow: 0 8px 18px -10px rgba(224, 109, 136, 0.9);
   transition:
-    transform 0.08s ease,
-    filter 0.15s ease;
+    background 0.15s ease,
+    transform 0.08s ease;
   user-select: none;
 }
 .pp-btn:hover {
-  filter: brightness(1.06);
+  background: var(--pp-pink-deep);
 }
 .pp-btn:active {
-  transform: translateY(2px);
+  transform: translateY(1px);
 }
 .pp-btn:disabled {
   opacity: 0.5;
@@ -99,8 +71,8 @@
 .pp-ghost:focus-visible,
 .pp-chip:focus-visible,
 .pp-day:focus-visible {
-  outline: 3px dashed var(--pp-pink-3);
-  outline-offset: 3px;
+  outline: 2px solid var(--pp-pink-deep);
+  outline-offset: 2px;
 }
 
 .pp-ghost {
@@ -108,18 +80,14 @@
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
-  min-height: 2.5rem;
-  min-width: 2.5rem;
-  padding: 0.35rem 0.7rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: 0.4rem 0.85rem;
   font-weight: 700;
   color: var(--pp-ink);
   background: var(--pp-surface);
-  box-shadow:
-    0 -2px 0 0 var(--pp-ink),
-    0 2px 0 0 var(--pp-ink),
-    -2px 0 0 0 var(--pp-ink),
-    2px 0 0 0 var(--pp-ink);
-  margin: 2px;
+  border: 1px solid rgba(240, 127, 151, 0.35);
+  border-radius: 0.85rem;
   transition: background 0.15s ease;
 }
 .pp-ghost:hover {
@@ -134,39 +102,42 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.4rem 0.75rem;
+  padding: 0.45rem 0.9rem;
   font-weight: 800;
   font-size: 0.85rem;
   white-space: nowrap;
   color: var(--pp-ink);
   background: var(--pp-surface);
-  box-shadow:
-    0 -2px 0 0 var(--pp-ink),
-    0 2px 0 0 var(--pp-ink),
-    -2px 0 0 0 var(--pp-ink),
-    2px 0 0 0 var(--pp-ink);
-  margin: 2px;
+  border: 1px solid rgba(240, 127, 151, 0.28);
+  border-radius: 9999px;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.pp-chip:hover {
+  background: var(--pp-surface-2);
 }
 .pp-chip[aria-pressed='true'],
 .pp-chip[aria-selected='true'] {
   color: #fff;
   background: var(--pp-pink-3);
+  border-color: var(--pp-pink-3);
 }
 
 .pp-input {
   width: 100%;
-  min-height: 2.5rem;
-  padding: 0.45rem 0.65rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.8rem;
   color: var(--pp-ink);
   background: var(--pp-surface);
-  border: 2px solid rgba(236, 72, 153, 0.45);
-  border-radius: 0;
+  border: 1px solid rgba(240, 127, 151, 0.4);
+  border-radius: 0.85rem;
   font-size: 16px; /* χωρίς zoom στο iOS */
 }
 .pp-input:focus {
   outline: none;
   border-color: var(--pp-pink-3);
-  box-shadow: 3px 3px 0 0 var(--pp-pink-1);
+  box-shadow: 0 0 0 3px rgba(255, 151, 178, 0.35);
 }
 .pp-input::placeholder {
   color: var(--pp-muted);
@@ -175,13 +146,6 @@
 textarea.pp-input {
   resize: vertical;
   line-height: 1.5;
-  background-image: repeating-linear-gradient(
-    transparent,
-    transparent calc(1.5em - 1px),
-    rgba(236, 72, 153, 0.15) calc(1.5em - 1px),
-    rgba(236, 72, 153, 0.15) 1.5em
-  );
-  background-attachment: local;
 }
 
 .pp-check {
@@ -190,7 +154,8 @@ textarea.pp-input {
   width: 1.35rem;
   height: 1.35rem;
   background: var(--pp-surface);
-  border: 2px solid var(--pp-ink);
+  border: 2px solid var(--pp-pink-3);
+  border-radius: 0.4rem;
   display: inline-grid;
   place-content: center;
   cursor: pointer;
@@ -199,6 +164,7 @@ textarea.pp-input {
   content: '';
   width: 0.65rem;
   height: 0.65rem;
+  border-radius: 0.2rem;
   background: var(--pp-pink-3);
   transform: scale(0);
   transition: transform 0.12s ease;
@@ -207,31 +173,20 @@ textarea.pp-input {
   transform: scale(1);
 }
 .pp-check:focus-visible {
-  outline: 3px dashed var(--pp-pink-3);
+  outline: 2px solid var(--pp-pink-deep);
   outline-offset: 2px;
 }
 
-/* Μπάρα προόδου σε κουτάκια. */
 .pp-bar {
-  height: 1.1rem;
-  padding: 2px;
-  background: var(--pp-surface);
-  box-shadow:
-    0 -2px 0 0 var(--pp-ink),
-    0 2px 0 0 var(--pp-ink),
-    -2px 0 0 0 var(--pp-ink),
-    2px 0 0 0 var(--pp-ink);
-  margin: 2px;
+  height: 0.7rem;
+  overflow: hidden;
+  background: rgba(255, 151, 178, 0.28);
+  border-radius: 9999px;
 }
 .pp-bar-fill {
   height: 100%;
-  background-image: repeating-linear-gradient(
-    90deg,
-    var(--pp-pink-3) 0,
-    var(--pp-pink-3) 8px,
-    var(--pp-pink-1) 8px,
-    var(--pp-pink-1) 10px
-  );
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--pp-pink-2), var(--pp-pink-deep));
   transition: width 0.45s ease;
 }
 
@@ -245,7 +200,8 @@ textarea.pp-input {
   justify-content: space-between;
   padding: 0.3rem;
   background: var(--pp-surface);
-  border: 2px solid rgba(236, 72, 153, 0.18);
+  border: 1px solid rgba(240, 127, 151, 0.22);
+  border-radius: 0.75rem;
   transition:
     background 0.12s ease,
     border-color 0.12s ease;
@@ -261,17 +217,17 @@ textarea.pp-input {
   border-color: var(--pp-pink-3);
 }
 .pp-day[data-out='true'] {
-  opacity: 0.35;
+  opacity: 0.4;
 }
 .pp-day[data-weekend='true'] {
   background: var(--pp-surface-2);
 }
 .pp-day[data-holiday='true'] .pp-day-num {
-  color: var(--pp-pink-3);
+  color: var(--pp-pink-deep);
 }
 .pp-day[data-today='true'] {
   border-color: var(--pp-ink);
-  border-style: dashed;
+  box-shadow: inset 0 0 0 1px var(--pp-ink);
 }
 .pp-day[aria-pressed='true'] {
   background: var(--pp-pink-3);
@@ -289,12 +245,12 @@ textarea.pp-input {
     transform: scale(1);
   }
   50% {
-    opacity: 0.35;
-    transform: scale(0.7);
+    opacity: 0.45;
+    transform: scale(0.85);
   }
 }
 .pp-twinkle {
-  animation: pp-twinkle 1.8s steps(4) infinite;
+  animation: pp-twinkle 2.4s ease-in-out infinite;
 }
 .pp-delay-1 {
   animation-delay: 0.6s;

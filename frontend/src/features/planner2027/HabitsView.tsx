@@ -155,9 +155,9 @@ const HabitTracker: React.FC<{ monthIndex: number; onChangeMonth: (m: number) =>
                           onClick={() => toggle(h.id, d)}
                           aria-pressed={on}
                           aria-label={`${h.name}, ${formatDateKey(d)}`}
-                          className={`block h-6 w-6 border-2 transition-transform active:scale-90 ${
+                          className={`block h-6 w-6 rounded-md border-2 transition-transform active:scale-90 ${
                             d === realToday
-                              ? 'border-dashed border-[color:var(--pp-ink)]'
+                              ? 'border-[color:var(--pp-ink)]'
                               : 'border-[color:var(--pp-pink-1)]'
                           }`}
                           style={{ background: on ? h.color : 'transparent' }}

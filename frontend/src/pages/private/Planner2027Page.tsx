@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CalendarDays, CalendarRange, GraduationCap, Sprout, Gift, X } from 'lucide-react';
+import { CalendarDays, CalendarRange, GraduationCap, Sprout, X } from 'lucide-react';
 import { useSyncedStorage } from '@/utils/useSyncedStorage';
 import { SYLLABUS_STORAGE_KEY, type ProgressMap } from '@/data/syllabusLessons';
 import {
@@ -44,11 +44,10 @@ const TABS: { id: Tab; label: string; icon: React.ElementType }[] = [
   { id: 'year', label: 'Έτος', icon: CalendarRange },
   { id: 'panellinies', label: 'Πανελλήνιες 2027', icon: GraduationCap },
   { id: 'habits', label: 'Habits & Tasks', icon: Sprout },
-  { id: 'rewards', label: 'Γατάκι & Rewards', icon: Gift },
 ];
 
 function isTab(value: string | null): value is Tab {
-  return TABS.some((t) => t.id === value);
+  return value === 'rewards' || TABS.some((t) => t.id === value);
 }
 
 /** Μετατρέπει έναν setter που δέχεται raw τιμή σε setter με «καθαρή» (normalized) τιμή. */
@@ -225,7 +224,7 @@ const Planner2027Page: React.FC = () => {
                   size={104}
                   equipped={habits.cat.equipped}
                   celebrate={!!toast}
-                  title={`Το γατάκι ${habits.cat.name}`}
+                  title={`Η μαθήτρια ${habits.cat.name}`}
                 />
               </div>
               <div className="flex-1">
@@ -238,7 +237,7 @@ const Planner2027Page: React.FC = () => {
                 </h1>
                 <p className="mt-2 max-w-xl text-sm font-semibold text-[color:var(--pp-muted)] sm:text-base">
                   Στόχοι, μελέτη, habits και Πανελλήνιες σε ένα σημείο. Κάθε βήμα σου ταΐζει το
-                  pixel γατάκι με XP.
+                  μαθήτρια με XP.
                 </p>
               </div>
               <button
@@ -257,7 +256,7 @@ const Planner2027Page: React.FC = () => {
 
           {/* Καρτέλες */}
           <nav
-            className="pp-no-print sticky top-0 z-20 -mx-3 mb-4 overflow-x-auto bg-[color:var(--pp-surface-2)]/90 px-3 py-2 backdrop-blur sm:mx-0 sm:px-2"
+            className="pp-no-print sticky top-20 z-20 -mx-3 mb-4 overflow-x-auto rounded-2xl bg-[color:var(--pp-surface)]/90 px-3 py-2 shadow-sm backdrop-blur sm:mx-0 sm:px-2"
             aria-label="Ενότητες planner"
           >
             <div className="flex gap-1.5" role="tablist">
@@ -293,7 +292,7 @@ const Planner2027Page: React.FC = () => {
                   >
                     {name}
                     {m === focusMonth && realToday.startsWith(String(PLANNER_YEAR)) && (
-                      <span className="block h-1.5 w-1.5 bg-current" aria-label="τρέχων μήνας" />
+                      <span className="block h-1.5 w-1.5 rounded-full bg-current" aria-label="τρέχων μήνας" />
                     )}
                   </button>
                 ))}
