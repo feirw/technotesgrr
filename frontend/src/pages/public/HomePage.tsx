@@ -80,6 +80,7 @@ const featureCategoriesData: FeatureCategory[] = [
       { label: 'Διερμηνευτής ΓΛΩΣΣΑΣ', path: '/gloglossa', iconSrc: MENU_ICONS.gloglossa },
       { label: 'Σχολικά βιβλία', path: '/vivlia', iconSrc: MENU_ICONS.vivlia },
       { label: 'Χρονόμετρο μελέτης', path: '/study-timer', iconSrc: MENU_ICONS.studyTimer },
+      { label: 'Planner 2027', path: '/planner-2027', iconSrc: MENU_ICONS.planner2027 },
       { label: 'Παρακολούθηση ύλης', path: '/progress-tracker', iconSrc: MENU_ICONS.progressTracker },
     ],
   },

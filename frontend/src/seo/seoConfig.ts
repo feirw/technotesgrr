@@ -266,6 +266,18 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       { name: 'Χρονόμετρο Μελέτης', path: '/study-timer' },
     ],
   },
+  '/planner-2027': {
+    path: '/planner-2027',
+    slug: 'planner-2027',
+    title: 'Annual Planner 2027 | Technotes',
+    description:
+      'Ψηφιακό planner για το 2027 με στόχους, study planner, habit tracker και ειδική ενότητα για τις Πανελλήνιες 2027.',
+    ogImage: DEFAULT_OG_IMAGE_PATH,
+    breadcrumbs: [
+      { name: 'Αρχική', path: '/' },
+      { name: 'Planner 2027', path: '/planner-2027' },
+    ],
+  },
   '/sxoles': {
     path: '/sxoles',
     slug: 'sxoles',
@@ -495,6 +507,7 @@ const LOGIN_ONLY_PATHS = [
   '/prosanatolismos',
   '/prosanatolismos-pliroforikis',
   '/study-timer',
+  '/planner-2027',
   '/sxoles',
   '/progress-tracker',
   '/online-mathimata',
