@@ -160,12 +160,6 @@ export type Reward = {
 export const REWARDS: Reward[] = [
   { id: 'bow', title: 'Ροζ φιόγκος', description: 'Ο πρώτος σου στόχος ολοκληρώθηκε!', xp: 30 },
   {
-    id: 'glasses',
-    title: 'Γυαλάκια μελέτης',
-    description: 'Για τις μεγάλες ώρες διαβάσματος.',
-    xp: 120,
-  },
-  {
     id: 'scarf',
     title: 'Πλεκτό κασκόλ',
     description: 'Ζεστασιά για τις χειμωνιάτικες επαναλήψεις.',

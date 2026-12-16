@@ -60,9 +60,8 @@ export const PixelSprite: React.FC<PixelSpriteProps> = ({
   );
 };
 
-const LAYER_ORDER: Exclude<RewardId, 'stars' | 'golden'>[] = [
+const LAYER_ORDER: Exclude<RewardId, 'stars' | 'golden' | 'glasses'>[] = [
   'scarf',
-  'glasses',
   'bow',
   'gradcap',
   'crown',
