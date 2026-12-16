@@ -1,5 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, Plus, Trash2, BookOpenCheck, CalendarHeart, Clock } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Plus,
+  Trash2,
+  BookOpenCheck,
+  CalendarHeart,
+  Clock,
+} from 'lucide-react';
 import {
   MONTH_NAMES,
   MONTH_NAMES_GENITIVE,
@@ -18,7 +26,10 @@ import { PixelSprite } from './PixelArt';
 import { emptyMonth, newId, type CheckItem, type MonthData, type StudyBlock } from './state';
 import { Card, CheckList, FieldLabel, ProgressBar, usePlanner } from './ui';
 
-export type DayMark = { title: string; kind: 'holiday' | 'school' | 'observance' | 'event' | 'exam' | 'reminder' };
+export type DayMark = {
+  title: string;
+  kind: 'holiday' | 'school' | 'observance' | 'event' | 'exam' | 'reminder';
+};
 
 /** Όλες οι σημαντικές ημερομηνίες του έτους, ανά ημέρα. */
 export function useDayMarks(): Record<string, DayMark[]> {
@@ -30,12 +41,18 @@ export function useDayMarks(): Record<string, DayMark[]> {
       (marks[date] ??= []).push(mark);
     };
     for (const d of greekDates(PLANNER_YEAR)) push(d.date, { title: d.title, kind: d.kind });
-    for (const m of Object.values(months.months)) for (const e of m.events) push(e.date, { title: e.title, kind: 'event' });
+    for (const m of Object.values(months.months))
+      for (const e of m.events) push(e.date, { title: e.title, kind: 'event' });
     if (pan.startDate) push(pan.startDate, { title: 'Έναρξη Πανελληνίων 2027', kind: 'exam' });
     for (const s of pan.subjects) {
-      if (s.date) push(s.date, { title: `Πανελλήνιες: ${s.name}${s.time ? ` (${s.time})` : ''}`, kind: 'exam' });
+      if (s.date)
+        push(s.date, {
+          title: `Πανελλήνιες: ${s.name}${s.time ? ` (${s.time})` : ''}`,
+          kind: 'exam',
+        });
     }
-    for (const r of pan.reminders) if (!r.done) push(r.date, { title: `Υπενθύμιση: ${r.text}`, kind: 'reminder' });
+    for (const r of pan.reminders)
+      if (!r.done) push(r.date, { title: `Υπενθύμιση: ${r.text}`, kind: 'reminder' });
     return marks;
   }, [months, pan]);
 }
@@ -72,7 +89,9 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
 
   const defaultDay = useMemo(() => {
     const parsed = parseDateKey(focusDate);
-    return parsed && parsed.monthIndex === monthIndex ? focusDate : dateKey(PLANNER_YEAR, monthIndex, 1);
+    return parsed && parsed.monthIndex === monthIndex
+      ? focusDate
+      : dateKey(PLANNER_YEAR, monthIndex, 1);
   }, [focusDate, monthIndex]);
   const [selected, setSelected] = useState(defaultDay);
   useEffect(() => setSelected(defaultDay), [defaultDay]);
@@ -107,7 +126,9 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
   const totalSum = parts.reduce((s, p) => s + p.total, 0);
   const overall = totalSum ? Math.round((doneSum / totalSum) * 100) : 0;
   const studyPlanned = month.study.reduce((s, b) => s + (Number(b.minutes) || 0), 0);
-  const studyDoneMin = month.study.filter((b) => b.done).reduce((s, b) => s + (Number(b.minutes) || 0), 0);
+  const studyDoneMin = month.study
+    .filter((b) => b.done)
+    .reduce((s, b) => s + (Number(b.minutes) || 0), 0);
 
   const monthMarks = monthDays.flatMap((d) => (marks[d] ?? []).map((m) => ({ date: d, ...m })));
   const selectedMarks = marks[selected] ?? [];
@@ -140,7 +161,10 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
       minutes: Math.max(5, Math.min(600, Number(blockMinutes) || 0)),
       done: false,
     };
-    updateMonth((m) => ({ ...m, study: [...m.study, block].sort((a, b) => a.date.localeCompare(b.date)) }));
+    updateMonth((m) => ({
+      ...m,
+      study: [...m.study, block].sort((a, b) => a.date.localeCompare(b.date)),
+    }));
     setBlockTopic('');
   };
 
@@ -181,7 +205,9 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
         </div>
         <figure className="pp-card-soft mx-auto mt-4 flex max-w-2xl items-center gap-3 p-3 sm:p-4">
           <PixelSprite sprite={HEART} size={26} className="shrink-0" />
-          <blockquote className="text-sm font-semibold italic sm:text-base">«{MONTH_QUOTES[monthIndex]}»</blockquote>
+          <blockquote className="text-sm font-semibold italic sm:text-base">
+            «{MONTH_QUOTES[monthIndex]}»
+          </blockquote>
         </figure>
       </div>
 
@@ -196,10 +222,14 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
                 </div>
               ))}
             </div>
-            <div className="mt-1 grid grid-cols-7 gap-1" role="grid" aria-label={`${MONTH_NAMES[monthIndex]} ${PLANNER_YEAR}`}>
+            <div
+              className="mt-1 grid grid-cols-7 gap-1"
+              role="grid"
+              aria-label={`${MONTH_NAMES[monthIndex]} ${PLANNER_YEAR}`}
+            >
               {weeks.flat().map((cell) => {
-                const dayMarks = cell.inMonth ? marks[cell.key] ?? [] : [];
-                const tasks = cell.inMonth ? habits.daily[cell.key] ?? [] : [];
+                const dayMarks = cell.inMonth ? (marks[cell.key] ?? []) : [];
+                const tasks = cell.inMonth ? (habits.daily[cell.key] ?? []) : [];
                 const isHoliday = dayMarks.some((m) => m.kind === 'holiday');
                 return (
                   <button
@@ -216,10 +246,16 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
                     onClick={() => setSelected(cell.key)}
                     aria-label={`${formatDateKey(cell.key, true)}${dayMarks.length ? `, ${dayMarks.map((m) => m.title).join(', ')}` : ''}`}
                   >
-                    <span className="pp-day-num pp-digits text-sm font-black sm:text-base">{cell.day}</span>
+                    <span className="pp-day-num pp-digits text-sm font-black sm:text-base">
+                      {cell.day}
+                    </span>
                     <span className="flex flex-wrap gap-0.5" aria-hidden>
                       {dayMarks.slice(0, 3).map((m, i) => (
-                        <span key={i} className="block h-1.5 w-1.5 sm:h-2 sm:w-2" style={{ background: MARK_COLORS[m.kind] }} />
+                        <span
+                          key={i}
+                          className="block h-1.5 w-1.5 sm:h-2 sm:w-2"
+                          style={{ background: MARK_COLORS[m.kind] }}
+                        />
                       ))}
                       {tasks.length > 0 && (
                         <span className="hidden text-[9px] font-black leading-none sm:inline">
@@ -234,7 +270,11 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
             <ul className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-bold text-[color:var(--pp-muted)]">
               {(Object.keys(MARK_LABEL) as DayMark['kind'][]).map((k) => (
                 <li key={k} className="flex items-center gap-1">
-                  <span className="block h-2 w-2" style={{ background: MARK_COLORS[k] }} aria-hidden />
+                  <span
+                    className="block h-2 w-2"
+                    style={{ background: MARK_COLORS[k] }}
+                    aria-hidden
+                  />
                   {MARK_LABEL[k]}
                 </li>
               ))}
@@ -246,13 +286,19 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
               <ul className="mb-3 space-y-1">
                 {selectedMarks.map((m, i) => (
                   <li key={i} className="flex items-center gap-2 text-sm font-semibold">
-                    <span className="block h-2.5 w-2.5 shrink-0" style={{ background: MARK_COLORS[m.kind] }} aria-hidden />
+                    <span
+                      className="block h-2.5 w-2.5 shrink-0"
+                      style={{ background: MARK_COLORS[m.kind] }}
+                      aria-hidden
+                    />
                     {m.title}
                   </li>
                 ))}
               </ul>
             )}
-            <p className="mb-2 text-xs font-black uppercase tracking-wide text-[color:var(--pp-muted)]">Daily tasks</p>
+            <p className="mb-2 text-xs font-black uppercase tracking-wide text-[color:var(--pp-muted)]">
+              Daily tasks
+            </p>
             <CheckList
               label="Εργασίες ημέρας"
               items={habits.daily[selected] ?? []}
@@ -267,8 +313,12 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
         <div className="space-y-6 lg:col-span-5">
           <Card title="Progress tracker" emoji="📈" id="pp-progress">
             <div className="mb-4 flex items-end justify-between">
-              <p className="text-sm font-semibold text-[color:var(--pp-muted)]">Συνολική πρόοδος μήνα</p>
-              <p className="pp-digits text-4xl font-black text-[color:var(--pp-pink-3)]">{overall}%</p>
+              <p className="text-sm font-semibold text-[color:var(--pp-muted)]">
+                Συνολική πρόοδος μήνα
+              </p>
+              <p className="pp-digits text-4xl font-black text-[color:var(--pp-pink-3)]">
+                {overall}%
+              </p>
             </div>
             <div className="space-y-3">
               <ProgressBar label="Monthly goals" value={parts[0].done} max={parts[0].total} />
@@ -281,7 +331,9 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
 
           <Card title="Σημαντικές ημερομηνίες" emoji="📌" id="pp-dates">
             {monthMarks.length === 0 ? (
-              <p className="text-sm text-[color:var(--pp-muted)]">Δεν υπάρχουν ακόμα σημαντικές ημερομηνίες αυτόν τον μήνα.</p>
+              <p className="text-sm text-[color:var(--pp-muted)]">
+                Δεν υπάρχουν ακόμα σημαντικές ημερομηνίες αυτόν τον μήνα.
+              </p>
             ) : (
               <ul className="space-y-1.5">
                 {monthMarks.map((m, i) => (
@@ -289,7 +341,11 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
                     <span className="pp-digits mt-0.5 w-7 shrink-0 text-right font-black text-[color:var(--pp-pink-3)]">
                       {parseDateKey(m.date)?.day}
                     </span>
-                    <span className="mt-1.5 block h-2 w-2 shrink-0" style={{ background: MARK_COLORS[m.kind] }} aria-hidden />
+                    <span
+                      className="mt-1.5 block h-2 w-2 shrink-0"
+                      style={{ background: MARK_COLORS[m.kind] }}
+                      aria-hidden
+                    />
                     <span className="flex-1">{m.title}</span>
                   </li>
                 ))}
@@ -297,7 +353,9 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
             )}
             {month.events.length > 0 && (
               <div className="mt-3 border-t-2 border-dashed border-[color:var(--pp-pink-1)] pt-3">
-                <p className="mb-1 text-xs font-black uppercase text-[color:var(--pp-muted)]">Δικές σου ημερομηνίες</p>
+                <p className="mb-1 text-xs font-black uppercase text-[color:var(--pp-muted)]">
+                  Δικές σου ημερομηνίες
+                </p>
                 <ul className="space-y-1">
                   {month.events.map((ev) => (
                     <li key={ev.id} className="flex items-center gap-2 text-sm">
@@ -307,7 +365,12 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
                       <button
                         type="button"
                         className="p-1 text-[color:var(--pp-muted)] hover:text-[color:var(--pp-pink-3)]"
-                        onClick={() => updateMonth((mm) => ({ ...mm, events: mm.events.filter((x) => x.id !== ev.id) }))}
+                        onClick={() =>
+                          updateMonth((mm) => ({
+                            ...mm,
+                            events: mm.events.filter((x) => x.id !== ev.id),
+                          }))
+                        }
                         aria-label={`Διαγραφή: ${ev.title}`}
                       >
                         <Trash2 className="h-4 w-4" aria-hidden />
@@ -338,7 +401,12 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
                 placeholder="π.χ. Γενέθλια, διαγώνισμα φροντιστηρίου"
                 aria-label="Τίτλος ημερομηνίας"
               />
-              <button type="submit" className="pp-btn" disabled={!eventTitle.trim()} aria-label="Προσθήκη ημερομηνίας">
+              <button
+                type="submit"
+                className="pp-btn"
+                disabled={!eventTitle.trim()}
+                aria-label="Προσθήκη ημερομηνίας"
+              >
                 <CalendarHeart className="h-4 w-4" aria-hidden />
               </button>
             </form>
@@ -374,7 +442,8 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
         action={
           <span className="text-sm font-black text-[color:var(--pp-muted)]">
             <span className="pp-digits">
-              {Math.round((studyDoneMin / 60) * 10) / 10}/{Math.round((studyPlanned / 60) * 10) / 10}
+              {Math.round((studyDoneMin / 60) * 10) / 10}/
+              {Math.round((studyPlanned / 60) * 10) / 10}
             </span>{' '}
             ώρες
           </span>
@@ -383,7 +452,12 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
         <form onSubmit={addBlock} className="grid grid-cols-2 gap-2 sm:grid-cols-12">
           <div className="sm:col-span-2">
             <FieldLabel htmlFor="pp-block-day">Ημέρα</FieldLabel>
-            <select id="pp-block-day" className="pp-input" value={blockDay} onChange={(e) => setBlockDay(Number(e.target.value))}>
+            <select
+              id="pp-block-day"
+              className="pp-input"
+              value={blockDay}
+              onChange={(e) => setBlockDay(Number(e.target.value))}
+            >
               {dayOptions.map((d) => (
                 <option key={d} value={d}>
                   {d} {MONTH_NAMES_GENITIVE[monthIndex].slice(0, 3)}
@@ -433,7 +507,12 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
             />
           </div>
           <div className="col-span-2 flex items-end sm:col-span-1">
-            <button type="submit" className="pp-btn w-full" disabled={!blockSubject.trim()} aria-label="Προσθήκη study block">
+            <button
+              type="submit"
+              className="pp-btn w-full"
+              disabled={!blockSubject.trim()}
+              aria-label="Προσθήκη study block"
+            >
               <Plus className="h-4 w-4" aria-hidden />
             </button>
           </div>
@@ -441,7 +520,8 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
 
         {month.study.length === 0 ? (
           <p className="mt-4 text-sm text-[color:var(--pp-muted)]">
-            Μοίρασε την ύλη σε μικρά κομμάτια μέσα στον μήνα. Κάθε ολοκληρωμένο block δίνει XP στο γατάκι σου.
+            Μοίρασε την ύλη σε μικρά κομμάτια μέσα στον μήνα. Κάθε ολοκληρωμένο block δίνει XP στο
+            γατάκι σου.
           </p>
         ) : (
           <ul className="mt-4 divide-y-2 divide-dashed divide-[color:var(--pp-pink-1)]">
@@ -452,14 +532,19 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
                   className="pp-check"
                   checked={b.done}
                   onChange={() =>
-                    updateMonth((m) => ({ ...m, study: m.study.map((x) => (x.id === b.id ? { ...x, done: !x.done } : x)) }))
+                    updateMonth((m) => ({
+                      ...m,
+                      study: m.study.map((x) => (x.id === b.id ? { ...x, done: !x.done } : x)),
+                    }))
                   }
                   aria-label={`Ολοκληρώθηκε: ${b.subject} ${b.topic}`}
                 />
                 <span className="pp-digits w-10 shrink-0 text-center text-sm font-black text-[color:var(--pp-pink-3)]">
                   {parseDateKey(b.date)?.day}/{monthIndex + 1}
                 </span>
-                <span className={`min-w-0 flex-1 text-sm ${b.done ? 'line-through opacity-60' : ''}`}>
+                <span
+                  className={`min-w-0 flex-1 text-sm ${b.done ? 'line-through opacity-60' : ''}`}
+                >
                   <strong>{b.subject}</strong>
                   {b.topic && <span className="text-[color:var(--pp-muted)]"> · {b.topic}</span>}
                 </span>
@@ -470,7 +555,9 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
                 <button
                   type="button"
                   className="p-1 text-[color:var(--pp-muted)] hover:text-[color:var(--pp-pink-3)]"
-                  onClick={() => updateMonth((m) => ({ ...m, study: m.study.filter((x) => x.id !== b.id) }))}
+                  onClick={() =>
+                    updateMonth((m) => ({ ...m, study: m.study.filter((x) => x.id !== b.id) }))
+                  }
                   aria-label={`Διαγραφή: ${b.subject}`}
                 >
                   <Trash2 className="h-4 w-4" aria-hidden />

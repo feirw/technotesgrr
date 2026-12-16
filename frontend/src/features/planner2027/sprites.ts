@@ -29,7 +29,8 @@ function sprite(name: string, art: string): PlannerSprite {
     .split('\n')
     .map((r) => r.trim());
   const width = rows[0]?.length ?? 0;
-  if (!width || rows.some((r) => r.length !== width)) throw new Error(`Sprite ${name} has uneven rows`);
+  if (!width || rows.some((r) => r.length !== width))
+    throw new Error(`Sprite ${name} has uneven rows`);
   for (const row of rows) {
     for (const cell of row) {
       if (!(cell in PLANNER_PALETTE)) throw new Error(`Sprite ${name} has unknown color "${cell}"`);

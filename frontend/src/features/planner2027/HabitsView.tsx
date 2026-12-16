@@ -33,7 +33,10 @@ function currentStreak(log: Record<string, boolean> | undefined, today: string):
   return count;
 }
 
-const HabitTracker: React.FC<{ monthIndex: number; onChangeMonth: (m: number) => void }> = ({ monthIndex, onChangeMonth }) => {
+const HabitTracker: React.FC<{ monthIndex: number; onChangeMonth: (m: number) => void }> = ({
+  monthIndex,
+  onChangeMonth,
+}) => {
   const { habits, setHabits, realToday } = usePlanner();
   const [name, setName] = useState('');
   const [color, setColor] = useState(HABIT_COLORS[0]);
@@ -67,7 +70,9 @@ const HabitTracker: React.FC<{ monthIndex: number; onChangeMonth: (m: number) =>
           >
             <ChevronLeft className="h-4 w-4" aria-hidden />
           </button>
-          <span className="min-w-[6.5rem] text-center text-sm font-black">{MONTH_NAMES[monthIndex]}</span>
+          <span className="min-w-[6.5rem] text-center text-sm font-black">
+            {MONTH_NAMES[monthIndex]}
+          </span>
           <button
             type="button"
             className="pp-ghost !min-h-9 !min-w-9 !p-1"
@@ -94,7 +99,9 @@ const HabitTracker: React.FC<{ monthIndex: number; onChangeMonth: (m: number) =>
                     key={d}
                     className={`w-6 text-center font-black ${wd >= 5 ? 'text-[color:var(--pp-pink-3)]' : 'text-[color:var(--pp-muted)]'}`}
                   >
-                    <span className="block text-[9px] leading-none">{WEEKDAY_SHORT[wd].slice(0, 2)}</span>
+                    <span className="block text-[9px] leading-none">
+                      {WEEKDAY_SHORT[wd].slice(0, 2)}
+                    </span>
                     <span className="pp-digits">{i + 1}</span>
                   </th>
                 );
@@ -110,7 +117,11 @@ const HabitTracker: React.FC<{ monthIndex: number; onChangeMonth: (m: number) =>
                 <tr key={h.id}>
                   <th className="sticky left-0 z-10 max-w-[11rem] bg-[color:var(--pp-surface)] pr-2 text-left align-middle">
                     <span className="flex items-center gap-1.5">
-                      <span className="block h-3 w-3 shrink-0" style={{ background: h.color }} aria-hidden />
+                      <span
+                        className="block h-3 w-3 shrink-0"
+                        style={{ background: h.color }}
+                        aria-hidden
+                      />
                       <span className="truncate text-[13px] font-bold" title={h.name}>
                         {h.name}
                       </span>
@@ -122,7 +133,11 @@ const HabitTracker: React.FC<{ monthIndex: number; onChangeMonth: (m: number) =>
                           setHabits((prev) => {
                             const log2 = { ...prev.log };
                             delete log2[h.id];
-                            return { ...prev, habits: prev.habits.filter((x) => x.id !== h.id), log: log2 };
+                            return {
+                              ...prev,
+                              habits: prev.habits.filter((x) => x.id !== h.id),
+                              log: log2,
+                            };
                           });
                         }}
                         aria-label={`Διαγραφή habit ${h.name}`}
@@ -141,7 +156,9 @@ const HabitTracker: React.FC<{ monthIndex: number; onChangeMonth: (m: number) =>
                           aria-pressed={on}
                           aria-label={`${h.name}, ${formatDateKey(d)}`}
                           className={`block h-6 w-6 border-2 transition-transform active:scale-90 ${
-                            d === realToday ? 'border-dashed border-[color:var(--pp-ink)]' : 'border-[color:var(--pp-pink-1)]'
+                            d === realToday
+                              ? 'border-dashed border-[color:var(--pp-ink)]'
+                              : 'border-[color:var(--pp-pink-1)]'
                           }`}
                           style={{ background: on ? h.color : 'transparent' }}
                         />
@@ -167,7 +184,10 @@ const HabitTracker: React.FC<{ monthIndex: number; onChangeMonth: (m: number) =>
         onSubmit={(e) => {
           e.preventDefault();
           if (!name.trim()) return;
-          setHabits((prev) => ({ ...prev, habits: [...prev.habits, { id: newId(), name: name.trim(), color }] }));
+          setHabits((prev) => ({
+            ...prev,
+            habits: [...prev.habits, { id: newId(), name: name.trim(), color }],
+          }));
           setName('');
         }}
       >
@@ -217,7 +237,12 @@ const DailyTasks: React.FC = () => {
   return (
     <Card title="Daily tasks" emoji="☀️" id="pp-daily">
       <div className="mb-3 flex items-center gap-1">
-        <button type="button" className="pp-ghost !min-h-10 !min-w-10 !p-1" onClick={() => shift(-1)} aria-label="Προηγούμενη ημέρα">
+        <button
+          type="button"
+          className="pp-ghost !min-h-10 !min-w-10 !p-1"
+          onClick={() => shift(-1)}
+          aria-label="Προηγούμενη ημέρα"
+        >
           <ChevronLeft className="h-4 w-4" aria-hidden />
         </button>
         <input
@@ -229,16 +254,25 @@ const DailyTasks: React.FC = () => {
           onChange={(e) => e.target.value && setDate(clampToPlannerYear(e.target.value))}
           aria-label="Ημέρα"
         />
-        <button type="button" className="pp-ghost !min-h-10 !min-w-10 !p-1" onClick={() => shift(1)} aria-label="Επόμενη ημέρα">
+        <button
+          type="button"
+          className="pp-ghost !min-h-10 !min-w-10 !p-1"
+          onClick={() => shift(1)}
+          aria-label="Επόμενη ημέρα"
+        >
           <ChevronRight className="h-4 w-4" aria-hidden />
         </button>
       </div>
-      <p className="mb-3 text-sm font-black text-[color:var(--pp-pink-3)]">{valid ? formatDateKey(date, true) : ''}</p>
+      <p className="mb-3 text-sm font-black text-[color:var(--pp-pink-3)]">
+        {valid ? formatDateKey(date, true) : ''}
+      </p>
       {valid && (
         <CheckList
           label="Εργασίες ημέρας"
           items={habits.daily[date] ?? []}
-          onChange={(items) => setHabits((prev) => ({ ...prev, daily: { ...prev.daily, [date]: items } }))}
+          onChange={(items) =>
+            setHabits((prev) => ({ ...prev, daily: { ...prev.daily, [date]: items } }))
+          }
           placeholder="Τι θα κάνεις σήμερα;"
           emptyText="Τρία μικρά tasks την ημέρα είναι ήδη μεγάλη νίκη."
         />
@@ -286,7 +320,9 @@ const WeeklyGoals: React.FC = () => {
       <CheckList
         label="Στόχοι εβδομάδας"
         items={habits.weekly[index] ?? []}
-        onChange={(items) => setHabits((prev) => ({ ...prev, weekly: { ...prev.weekly, [index]: items } }))}
+        onChange={(items) =>
+          setHabits((prev) => ({ ...prev, weekly: { ...prev.weekly, [index]: items } }))
+        }
         placeholder="Στόχος για αυτή την εβδομάδα"
         emptyText="Όταν ολοκληρώνεις όλους τους στόχους μιας εβδομάδας, κερδίζεις achievement."
       />
@@ -294,7 +330,10 @@ const WeeklyGoals: React.FC = () => {
   );
 };
 
-const HabitsView: React.FC<{ monthIndex: number; onChangeMonth: (m: number) => void }> = ({ monthIndex, onChangeMonth }) => {
+const HabitsView: React.FC<{ monthIndex: number; onChangeMonth: (m: number) => void }> = ({
+  monthIndex,
+  onChangeMonth,
+}) => {
   const { stats } = usePlanner();
   return (
     <div className="space-y-6">
@@ -304,7 +343,10 @@ const HabitsView: React.FC<{ monthIndex: number; onChangeMonth: (m: number) => v
         <WeeklyGoals />
       </div>
       <p className="text-center text-sm font-semibold text-[color:var(--pp-muted)]">
-        Καλύτερο σερί habit μέχρι τώρα: <span className="pp-digits font-black text-[color:var(--pp-pink-3)]">{stats.bestHabitStreak}</span>{' '}
+        Καλύτερο σερί habit μέχρι τώρα:{' '}
+        <span className="pp-digits font-black text-[color:var(--pp-pink-3)]">
+          {stats.bestHabitStreak}
+        </span>{' '}
         ημέρες
       </p>
     </div>

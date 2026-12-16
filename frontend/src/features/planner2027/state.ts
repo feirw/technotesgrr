@@ -1,4 +1,10 @@
-import { DEFAULT_HABITS, DEFAULT_PAN_CHECKLIST, DEFAULT_PAN_SUBJECTS, XP, type RewardId } from './data';
+import {
+  DEFAULT_HABITS,
+  DEFAULT_PAN_CHECKLIST,
+  DEFAULT_PAN_SUBJECTS,
+  XP,
+  type RewardId,
+} from './data';
 import { LESSONS, withCurrentLessons, type ProgressMap } from '@/data/syllabusLessons';
 
 export const STORAGE_KEYS = {
@@ -324,19 +330,97 @@ export type Achievement = {
 export function computeAchievements(s: PlannerStats): Achievement[] {
   const syllabusPct = s.lessonsTotal ? s.lessonsDone / s.lessonsTotal : 0;
   return [
-    { id: 'first-step', emoji: '🐾', title: 'Πρώτο βήμα', description: 'Τσέκαρε το πρώτο σου βήμα στο planner.', unlocked: s.xp > 0 },
-    { id: 'tasks-25', emoji: '📝', title: 'Μηχανή των tasks', description: '25 ολοκληρωμένα tasks.', unlocked: s.tasksDone >= 25 },
-    { id: 'tasks-100', emoji: '💯', title: 'Εκατοστάρα', description: '100 ολοκληρωμένα tasks.', unlocked: s.tasksDone >= 100 },
-    { id: 'habit-7', emoji: '🔥', title: 'Σερί 7 ημερών', description: 'Ένα habit για 7 συνεχόμενες ημέρες.', unlocked: s.bestHabitStreak >= 7 },
-    { id: 'habit-30', emoji: '🌈', title: 'Σερί 30 ημερών', description: 'Ένα habit για 30 συνεχόμενες ημέρες.', unlocked: s.bestHabitStreak >= 30 },
-    { id: 'week', emoji: '⭐', title: 'Τέλεια εβδομάδα', description: 'Όλοι οι στόχοι μιας εβδομάδας ολοκληρώθηκαν.', unlocked: s.completedWeeks >= 1 },
-    { id: 'month', emoji: '🌙', title: 'Τέλειος μήνας', description: 'Όλοι οι στόχοι ενός μήνα ολοκληρώθηκαν.', unlocked: s.completedMonths >= 1 },
-    { id: 'study-10h', emoji: '📚', title: '10 ώρες μελέτης', description: '600 λεπτά σε ολοκληρωμένα study blocks.', unlocked: s.studyMinutes >= 600 },
-    { id: 'syllabus-50', emoji: '🗺️', title: 'Μισή ύλη', description: 'Το 50% της ύλης Πληροφορικής.', unlocked: syllabusPct >= 0.5 },
-    { id: 'syllabus-100', emoji: '🏆', title: 'Όλη η ύλη', description: 'Ολοκλήρωσες όλη την ύλη Πληροφορικής.', unlocked: syllabusPct >= 1 },
-    { id: 'first-exam', emoji: '✏️', title: 'Πρώτο διαγώνισμα', description: 'Κατέγραψε τον πρώτο σου βαθμό.', unlocked: s.examsRecorded >= 1 },
-    { id: 'exam-90', emoji: '💎', title: 'Πάνω από 90%', description: 'Διαγώνισμα με βαθμό 90% και πάνω.', unlocked: (s.bestExamPercent ?? 0) >= 90 },
-    { id: 'ready', emoji: '🎒', title: 'Έτοιμη τσάντα', description: 'Όλη η checklist των Πανελληνίων τσεκαρισμένη.', unlocked: s.checklistTotal > 0 && s.checklistDone === s.checklistTotal },
+    {
+      id: 'first-step',
+      emoji: '🐾',
+      title: 'Πρώτο βήμα',
+      description: 'Τσέκαρε το πρώτο σου βήμα στο planner.',
+      unlocked: s.xp > 0,
+    },
+    {
+      id: 'tasks-25',
+      emoji: '📝',
+      title: 'Μηχανή των tasks',
+      description: '25 ολοκληρωμένα tasks.',
+      unlocked: s.tasksDone >= 25,
+    },
+    {
+      id: 'tasks-100',
+      emoji: '💯',
+      title: 'Εκατοστάρα',
+      description: '100 ολοκληρωμένα tasks.',
+      unlocked: s.tasksDone >= 100,
+    },
+    {
+      id: 'habit-7',
+      emoji: '🔥',
+      title: 'Σερί 7 ημερών',
+      description: 'Ένα habit για 7 συνεχόμενες ημέρες.',
+      unlocked: s.bestHabitStreak >= 7,
+    },
+    {
+      id: 'habit-30',
+      emoji: '🌈',
+      title: 'Σερί 30 ημερών',
+      description: 'Ένα habit για 30 συνεχόμενες ημέρες.',
+      unlocked: s.bestHabitStreak >= 30,
+    },
+    {
+      id: 'week',
+      emoji: '⭐',
+      title: 'Τέλεια εβδομάδα',
+      description: 'Όλοι οι στόχοι μιας εβδομάδας ολοκληρώθηκαν.',
+      unlocked: s.completedWeeks >= 1,
+    },
+    {
+      id: 'month',
+      emoji: '🌙',
+      title: 'Τέλειος μήνας',
+      description: 'Όλοι οι στόχοι ενός μήνα ολοκληρώθηκαν.',
+      unlocked: s.completedMonths >= 1,
+    },
+    {
+      id: 'study-10h',
+      emoji: '📚',
+      title: '10 ώρες μελέτης',
+      description: '600 λεπτά σε ολοκληρωμένα study blocks.',
+      unlocked: s.studyMinutes >= 600,
+    },
+    {
+      id: 'syllabus-50',
+      emoji: '🗺️',
+      title: 'Μισή ύλη',
+      description: 'Το 50% της ύλης Πληροφορικής.',
+      unlocked: syllabusPct >= 0.5,
+    },
+    {
+      id: 'syllabus-100',
+      emoji: '🏆',
+      title: 'Όλη η ύλη',
+      description: 'Ολοκλήρωσες όλη την ύλη Πληροφορικής.',
+      unlocked: syllabusPct >= 1,
+    },
+    {
+      id: 'first-exam',
+      emoji: '✏️',
+      title: 'Πρώτο διαγώνισμα',
+      description: 'Κατέγραψε τον πρώτο σου βαθμό.',
+      unlocked: s.examsRecorded >= 1,
+    },
+    {
+      id: 'exam-90',
+      emoji: '💎',
+      title: 'Πάνω από 90%',
+      description: 'Διαγώνισμα με βαθμό 90% και πάνω.',
+      unlocked: (s.bestExamPercent ?? 0) >= 90,
+    },
+    {
+      id: 'ready',
+      emoji: '🎒',
+      title: 'Έτοιμη τσάντα',
+      description: 'Όλη η checklist των Πανελληνίων τσεκαρισμένη.',
+      unlocked: s.checklistTotal > 0 && s.checklistDone === s.checklistTotal,
+    },
   ];
 }
 

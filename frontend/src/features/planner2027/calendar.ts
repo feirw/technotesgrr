@@ -83,13 +83,16 @@ export function dateKey(year: number, monthIndex: number, day: number): string {
   return `${year}-${String(monthIndex + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
 
-export function parseDateKey(key: string): { year: number; monthIndex: number; day: number } | null {
+export function parseDateKey(
+  key: string
+): { year: number; monthIndex: number; day: number } | null {
   const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
   if (!match) return null;
   const year = Number(match[1]);
   const monthIndex = Number(match[2]) - 1;
   const day = Number(match[3]);
-  if (monthIndex < 0 || monthIndex > 11 || day < 1 || day > daysInMonth(year, monthIndex)) return null;
+  if (monthIndex < 0 || monthIndex > 11 || day < 1 || day > daysInMonth(year, monthIndex))
+    return null;
   return { year, monthIndex, day };
 }
 

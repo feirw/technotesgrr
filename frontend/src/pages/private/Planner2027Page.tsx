@@ -73,7 +73,10 @@ const Planner2027Page: React.FC = () => {
 
   const tab: Tab = isTab(params.get('tab')) ? (params.get('tab') as Tab) : 'month';
   const monthParam = Number(params.get('m'));
-  const monthIndex = Number.isInteger(monthParam) && monthParam >= 1 && monthParam <= 12 ? monthParam - 1 : focusMonth;
+  const monthIndex =
+    Number.isInteger(monthParam) && monthParam >= 1 && monthParam <= 12
+      ? monthParam - 1
+      : focusMonth;
 
   const go = useCallback(
     (next: { tab?: Tab; month?: number }) => {
@@ -81,7 +84,8 @@ const Planner2027Page: React.FC = () => {
         (prev) => {
           const p = new URLSearchParams(prev);
           if (next.tab) p.set('tab', next.tab);
-          if (next.month !== undefined) p.set('m', String(Math.min(11, Math.max(0, next.month)) + 1));
+          if (next.month !== undefined)
+            p.set('m', String(Math.min(11, Math.max(0, next.month)) + 1));
           return p;
         },
         { replace: false }
@@ -90,9 +94,15 @@ const Planner2027Page: React.FC = () => {
     [setParams]
   );
 
-  const [rawMonths, setRawMonths, syncedMonths] = useSyncedStorage<unknown>(STORAGE_KEYS.months, DEFAULT_MONTHS);
+  const [rawMonths, setRawMonths, syncedMonths] = useSyncedStorage<unknown>(
+    STORAGE_KEYS.months,
+    DEFAULT_MONTHS
+  );
   const [rawPan, setRawPan, syncedPan] = useSyncedStorage<unknown>(STORAGE_KEYS.panellinies, null);
-  const [rawHabits, setRawHabits, syncedHabits] = useSyncedStorage<unknown>(STORAGE_KEYS.habits, null);
+  const [rawHabits, setRawHabits, syncedHabits] = useSyncedStorage<unknown>(
+    STORAGE_KEYS.habits,
+    null
+  );
   const [syllabus, setSyllabusRaw] = useSyncedStorage<ProgressMap>(SYLLABUS_STORAGE_KEY, {});
 
   const [months, setMonths] = useNormalized<MonthsState>(rawMonths, setRawMonths, normalizeMonths);
@@ -112,7 +122,10 @@ const Planner2027Page: React.FC = () => {
     [setSyllabusRaw]
   );
 
-  const stats = useMemo(() => computeStats(months, pan, habits, syllabus), [months, pan, habits, syllabus]);
+  const stats = useMemo(
+    () => computeStats(months, pan, habits, syllabus),
+    [months, pan, habits, syllabus]
+  );
   const { level } = levelFromXp(stats.xp);
 
   // --- Ξεκλείδωμα rewards & achievements ---
@@ -130,7 +143,9 @@ const Planner2027Page: React.FC = () => {
     if (!ready || rawHabits === null) return;
     const fresh = unlocked.filter((id) => !habits.cat.seen.includes(id));
     if (!fresh.length) return;
-    const newRewards = fresh.filter((id) => id.startsWith('reward:')).map((id) => id.slice(7) as RewardId);
+    const newRewards = fresh
+      .filter((id) => id.startsWith('reward:'))
+      .map((id) => id.slice(7) as RewardId);
     setHabits((prev) => ({
       ...prev,
       cat: {
@@ -153,7 +168,8 @@ const Planner2027Page: React.FC = () => {
     const achievements = computeAchievements(stats);
     return toast
       .map((id) => {
-        if (id.startsWith('reward:')) return `🎁 ${REWARDS.find((r) => `reward:${r.id}` === id)?.title ?? ''}`;
+        if (id.startsWith('reward:'))
+          return `🎁 ${REWARDS.find((r) => `reward:${r.id}` === id)?.title ?? ''}`;
         const a = achievements.find((x) => `ach:${x.id}` === id);
         return a ? `${a.emoji} ${a.title}` : '';
       })
@@ -182,22 +198,47 @@ const Planner2027Page: React.FC = () => {
           {/* Hero */}
           <header className="pp-card relative mb-6 overflow-hidden p-5 sm:p-8">
             <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
-              <PixelSprite sprite={STAR} size={18} className="pp-twinkle absolute left-[6%] top-[14%]" />
-              <PixelSprite sprite={SPARKLE} size={16} className="pp-twinkle pp-delay-1 absolute left-[42%] top-[8%]" />
-              <PixelSprite sprite={HEART} size={18} className="pp-twinkle pp-delay-2 absolute bottom-[12%] left-[30%]" />
-              <PixelSprite sprite={STAR} size={14} className="pp-twinkle pp-delay-1 absolute right-[30%] bottom-[16%]" />
+              <PixelSprite
+                sprite={STAR}
+                size={18}
+                className="pp-twinkle absolute left-[6%] top-[14%]"
+              />
+              <PixelSprite
+                sprite={SPARKLE}
+                size={16}
+                className="pp-twinkle pp-delay-1 absolute left-[42%] top-[8%]"
+              />
+              <PixelSprite
+                sprite={HEART}
+                size={18}
+                className="pp-twinkle pp-delay-2 absolute bottom-[12%] left-[30%]"
+              />
+              <PixelSprite
+                sprite={STAR}
+                size={14}
+                className="pp-twinkle pp-delay-1 absolute right-[30%] bottom-[16%]"
+              />
             </div>
             <div className="relative flex flex-col items-center gap-5 text-center sm:flex-row sm:text-left">
               <div className="pp-card-soft shrink-0 p-3">
-                <PixelCat size={104} equipped={habits.cat.equipped} celebrate={!!toast} title={`Το γατάκι ${habits.cat.name}`} />
+                <PixelCat
+                  size={104}
+                  equipped={habits.cat.equipped}
+                  celebrate={!!toast}
+                  title={`Το γατάκι ${habits.cat.name}`}
+                />
               </div>
               <div className="flex-1">
-                <p className="text-xs font-black uppercase tracking-[0.25em] text-[color:var(--pp-pink-3)]">TechNotesGR</p>
+                <p className="text-xs font-black uppercase tracking-[0.25em] text-[color:var(--pp-pink-3)]">
+                  TechNotesGR
+                </p>
                 <h1 className="mt-1 text-3xl font-black leading-tight sm:text-5xl">
-                  Annual Planner <span className="pp-digits text-[color:var(--pp-pink-3)]">{PLANNER_YEAR}</span>
+                  Annual Planner{' '}
+                  <span className="pp-digits text-[color:var(--pp-pink-3)]">{PLANNER_YEAR}</span>
                 </h1>
                 <p className="mt-2 max-w-xl text-sm font-semibold text-[color:var(--pp-muted)] sm:text-base">
-                  Στόχοι, μελέτη, habits και Πανελλήνιες σε ένα σημείο. Κάθε βήμα σου ταΐζει το pixel γατάκι με XP.
+                  Στόχοι, μελέτη, habits και Πανελλήνιες σε ένα σημείο. Κάθε βήμα σου ταΐζει το
+                  pixel γατάκι με XP.
                 </p>
               </div>
               <button
@@ -206,7 +247,9 @@ const Planner2027Page: React.FC = () => {
                 className="pp-card-soft flex shrink-0 flex-col items-center px-5 py-3 transition-transform hover:-translate-y-0.5"
                 aria-label={`Level ${level}, ${stats.xp} XP. Άνοιγμα rewards`}
               >
-                <span className="pp-digits text-3xl font-black text-[color:var(--pp-pink-3)]">LV {level}</span>
+                <span className="pp-digits text-3xl font-black text-[color:var(--pp-pink-3)]">
+                  LV {level}
+                </span>
                 <span className="pp-digits text-sm font-black">{stats.xp} XP</span>
               </button>
             </div>
@@ -267,9 +310,13 @@ const Planner2027Page: React.FC = () => {
               transition={{ duration: 0.18 }}
             >
               {tab === 'year' && <YearView onOpenMonth={(m) => go({ tab: 'month', month: m })} />}
-              {tab === 'month' && <MonthView monthIndex={monthIndex} onChangeMonth={(m) => go({ month: m })} />}
+              {tab === 'month' && (
+                <MonthView monthIndex={monthIndex} onChangeMonth={(m) => go({ month: m })} />
+              )}
               {tab === 'panellinies' && <PanelliniesView />}
-              {tab === 'habits' && <HabitsView monthIndex={monthIndex} onChangeMonth={(m) => go({ month: m })} />}
+              {tab === 'habits' && (
+                <HabitsView monthIndex={monthIndex} onChangeMonth={(m) => go({ month: m })} />
+              )}
               {tab === 'rewards' && <RewardsView />}
             </motion.div>
           </AnimatePresence>
@@ -290,10 +337,17 @@ const Planner2027Page: React.FC = () => {
             >
               <PixelCat size={56} equipped={habits.cat.equipped} celebrate />
               <div className="flex-1">
-                <p className="text-xs font-black uppercase tracking-wide text-[color:var(--pp-pink-3)]">Ξεκλείδωσες!</p>
+                <p className="text-xs font-black uppercase tracking-wide text-[color:var(--pp-pink-3)]">
+                  Ξεκλείδωσες!
+                </p>
                 <p className="text-sm font-bold">{toastText}</p>
               </div>
-              <button type="button" className="p-1" onClick={() => setToast(null)} aria-label="Κλείσιμο">
+              <button
+                type="button"
+                className="p-1"
+                onClick={() => setToast(null)}
+                aria-label="Κλείσιμο"
+              >
                 <X className="h-4 w-4" aria-hidden />
               </button>
             </motion.div>

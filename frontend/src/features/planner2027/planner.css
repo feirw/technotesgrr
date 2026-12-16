@@ -80,7 +80,9 @@
     2px 0 0 0 var(--pp-pink-deep),
     0 4px 0 0 var(--pp-pink-deep);
   margin: 2px 2px 4px;
-  transition: transform 0.08s ease, filter 0.15s ease;
+  transition:
+    transform 0.08s ease,
+    filter 0.15s ease;
   user-select: none;
 }
 .pp-btn:hover {
@@ -244,7 +246,9 @@ textarea.pp-input {
   padding: 0.3rem;
   background: var(--pp-surface);
   border: 2px solid rgba(236, 72, 153, 0.18);
-  transition: background 0.12s ease, border-color 0.12s ease;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease;
   text-align: left;
 }
 @media (min-width: 640px) {

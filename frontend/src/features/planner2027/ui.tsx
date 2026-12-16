@@ -1,7 +1,14 @@
 import React, { createContext, useContext, useState } from 'react';
 import { Pencil, Plus, Trash2, Check } from 'lucide-react';
 import type { ProgressMap } from '@/data/syllabusLessons';
-import { newId, type CheckItem, type HabitsState, type MonthsState, type PanState, type PlannerStats } from './state';
+import {
+  newId,
+  type CheckItem,
+  type HabitsState,
+  type MonthsState,
+  type PanState,
+  type PlannerStats,
+} from './state';
 
 type Setter<T> = (updater: (prev: T) => T) => void;
 
@@ -39,10 +46,24 @@ type CardProps = {
   id?: string;
 };
 
-export const Card: React.FC<CardProps> = ({ title, emoji, icon, action, className, children, id }) => (
-  <section className={`pp-card p-4 sm:p-5 ${className ?? ''}`} aria-labelledby={id ? `${id}-title` : undefined}>
+export const Card: React.FC<CardProps> = ({
+  title,
+  emoji,
+  icon,
+  action,
+  className,
+  children,
+  id,
+}) => (
+  <section
+    className={`pp-card p-4 sm:p-5 ${className ?? ''}`}
+    aria-labelledby={id ? `${id}-title` : undefined}
+  >
     <div className="mb-3 flex items-center justify-between gap-2">
-      <h3 id={id ? `${id}-title` : undefined} className="flex items-center gap-2 text-base font-black sm:text-lg">
+      <h3
+        id={id ? `${id}-title` : undefined}
+        className="flex items-center gap-2 text-base font-black sm:text-lg"
+      >
         {icon}
         {emoji && (
           <span aria-hidden className="text-lg">
@@ -59,7 +80,12 @@ export const Card: React.FC<CardProps> = ({ title, emoji, icon, action, classNam
 
 type ProgressBarProps = { value: number; max: number; label: string; showNumbers?: boolean };
 
-export const ProgressBar: React.FC<ProgressBarProps> = ({ value, max, label, showNumbers = true }) => {
+export const ProgressBar: React.FC<ProgressBarProps> = ({
+  value,
+  max,
+  label,
+  showNumbers = true,
+}) => {
   const pct = max > 0 ? Math.round((Math.min(value, max) / max) * 100) : 0;
   return (
     <div>
@@ -71,7 +97,14 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({ value, max, label, sho
           </span>
         )}
       </div>
-      <div className="pp-bar" role="progressbar" aria-label={label} aria-valuemin={0} aria-valuemax={100} aria-valuenow={pct}>
+      <div
+        className="pp-bar"
+        role="progressbar"
+        aria-label={label}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={pct}
+      >
         <div className="pp-bar-fill" style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -87,7 +120,13 @@ type CheckListProps = {
 };
 
 /** Λίστα με τσεκ, προσθήκη, επεξεργασία και διαγραφή. */
-export const CheckList: React.FC<CheckListProps> = ({ items, onChange, placeholder, emptyText, label }) => {
+export const CheckList: React.FC<CheckListProps> = ({
+  items,
+  onChange,
+  placeholder,
+  emptyText,
+  label,
+}) => {
   const [draft, setDraft] = useState('');
   const [editing, setEditing] = useState<string | null>(null);
   const [editText, setEditText] = useState('');
@@ -102,7 +141,9 @@ export const CheckList: React.FC<CheckListProps> = ({ items, onChange, placehold
 
   const saveEdit = (id: string) => {
     const text = editText.trim();
-    onChange(text ? items.map((i) => (i.id === id ? { ...i, text } : i)) : items.filter((i) => i.id !== id));
+    onChange(
+      text ? items.map((i) => (i.id === id ? { ...i, text } : i)) : items.filter((i) => i.id !== id)
+    );
     setEditing(null);
   };
 
@@ -118,7 +159,9 @@ export const CheckList: React.FC<CheckListProps> = ({ items, onChange, placehold
               type="checkbox"
               className="pp-check"
               checked={item.done}
-              onChange={() => onChange(items.map((i) => (i.id === item.id ? { ...i, done: !i.done } : i)))}
+              onChange={() =>
+                onChange(items.map((i) => (i.id === item.id ? { ...i, done: !i.done } : i)))
+              }
               aria-label={`Ολοκληρώθηκε: ${item.text}`}
             />
             {editing === item.id ? (
@@ -146,7 +189,9 @@ export const CheckList: React.FC<CheckListProps> = ({ items, onChange, placehold
               <>
                 <span
                   className={`flex-1 break-words text-sm sm:text-[15px] ${
-                    item.done ? 'text-[color:var(--pp-muted)] line-through decoration-[color:var(--pp-pink-3)] decoration-2' : ''
+                    item.done
+                      ? 'text-[color:var(--pp-muted)] line-through decoration-[color:var(--pp-pink-3)] decoration-2'
+                      : ''
                   }`}
                 >
                   {item.text}
@@ -186,7 +231,12 @@ export const CheckList: React.FC<CheckListProps> = ({ items, onChange, placehold
           placeholder={placeholder}
           aria-label={placeholder}
         />
-        <button type="submit" className="pp-btn shrink-0" aria-label="Προσθήκη" disabled={!draft.trim()}>
+        <button
+          type="submit"
+          className="pp-btn shrink-0"
+          aria-label="Προσθήκη"
+          disabled={!draft.trim()}
+        >
           <Plus className="h-4 w-4" aria-hidden />
         </button>
       </form>
@@ -194,8 +244,14 @@ export const CheckList: React.FC<CheckListProps> = ({ items, onChange, placehold
   );
 };
 
-export const FieldLabel: React.FC<{ children: React.ReactNode; htmlFor?: string }> = ({ children, htmlFor }) => (
-  <label htmlFor={htmlFor} className="mb-1 block text-xs font-black uppercase tracking-wide text-[color:var(--pp-muted)]">
+export const FieldLabel: React.FC<{ children: React.ReactNode; htmlFor?: string }> = ({
+  children,
+  htmlFor,
+}) => (
+  <label
+    htmlFor={htmlFor}
+    className="mb-1 block text-xs font-black uppercase tracking-wide text-[color:var(--pp-muted)]"
+  >
     {children}
   </label>
 );

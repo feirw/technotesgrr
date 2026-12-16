@@ -25,7 +25,15 @@ export const DEFAULT_HABITS: { name: string; color: string }[] = [
   { name: 'Λίγη κίνηση ή περπάτημα', color: '#34d399' },
 ];
 
-export const HABIT_COLORS = ['#ec4899', '#feabab', '#f472b6', '#60a5fa', '#a78bfa', '#34d399', '#f59e0b'];
+export const HABIT_COLORS = [
+  '#ec4899',
+  '#feabab',
+  '#f472b6',
+  '#60a5fa',
+  '#a78bfa',
+  '#34d399',
+  '#f59e0b',
+];
 
 export const DEFAULT_PAN_CHECKLIST: string[] = [
   'Έλεγξα το επίσημο πρόγραμμα εξετάσεων μόλις ανακοινώθηκε',
@@ -139,7 +147,8 @@ export const XP = {
   checklist: 3,
 } as const;
 
-export type RewardId = 'bow' | 'glasses' | 'scarf' | 'gradcap' | 'balloon' | 'crown' | 'stars' | 'golden';
+export type RewardId =
+  'bow' | 'glasses' | 'scarf' | 'gradcap' | 'balloon' | 'crown' | 'stars' | 'golden';
 
 export type Reward = {
   id: RewardId;
@@ -150,11 +159,41 @@ export type Reward = {
 
 export const REWARDS: Reward[] = [
   { id: 'bow', title: 'Ροζ φιόγκος', description: 'Ο πρώτος σου στόχος ολοκληρώθηκε!', xp: 30 },
-  { id: 'glasses', title: 'Γυαλάκια μελέτης', description: 'Για τις μεγάλες ώρες διαβάσματος.', xp: 120 },
-  { id: 'scarf', title: 'Πλεκτό κασκόλ', description: 'Ζεστασιά για τις χειμωνιάτικες επαναλήψεις.', xp: 250 },
-  { id: 'balloon', title: 'Μπαλόνι καρδούλα', description: 'Γιατί αξίζεις να γιορτάζεις κάθε βήμα.', xp: 420 },
-  { id: 'gradcap', title: 'Καπέλο αποφοίτησης', description: 'Ο στόχος φαίνεται πια στον ορίζοντα.', xp: 650 },
+  {
+    id: 'glasses',
+    title: 'Γυαλάκια μελέτης',
+    description: 'Για τις μεγάλες ώρες διαβάσματος.',
+    xp: 120,
+  },
+  {
+    id: 'scarf',
+    title: 'Πλεκτό κασκόλ',
+    description: 'Ζεστασιά για τις χειμωνιάτικες επαναλήψεις.',
+    xp: 250,
+  },
+  {
+    id: 'balloon',
+    title: 'Μπαλόνι καρδούλα',
+    description: 'Γιατί αξίζεις να γιορτάζεις κάθε βήμα.',
+    xp: 420,
+  },
+  {
+    id: 'gradcap',
+    title: 'Καπέλο αποφοίτησης',
+    description: 'Ο στόχος φαίνεται πια στον ορίζοντα.',
+    xp: 650,
+  },
   { id: 'stars', title: 'Αστερόσκονη', description: 'Το γατάκι σου λάμπει σαν κι εσένα.', xp: 900 },
-  { id: 'crown', title: 'Στεφανάκι', description: 'Βασίλισσα και βασιλιάς της συνέπειας.', xp: 1200 },
-  { id: 'golden', title: 'Χρυσό γατάκι', description: 'Legendary skin. Ελάχιστοι φτάνουν ως εδώ.', xp: 1600 },
+  {
+    id: 'crown',
+    title: 'Στεφανάκι',
+    description: 'Βασίλισσα και βασιλιάς της συνέπειας.',
+    xp: 1200,
+  },
+  {
+    id: 'golden',
+    title: 'Χρυσό γατάκι',
+    description: 'Legendary skin. Ελάχιστοι φτάνουν ως εδώ.',
+    xp: 1600,
+  },
 ];

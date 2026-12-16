@@ -42,7 +42,13 @@ type PixelSpriteProps = {
 };
 
 /** Ζωγραφίζει ένα sprite ως SVG με καθαρά pixel σε κάθε μέγεθος. */
-export const PixelSprite: React.FC<PixelSpriteProps> = ({ sprite, size = 32, className, title, swap }) => {
+export const PixelSprite: React.FC<PixelSpriteProps> = ({
+  sprite,
+  size = 32,
+  className,
+  title,
+  swap,
+}) => {
   const runs = useMemo(() => toRuns(sprite, swap), [sprite, swap]);
   const height = (size * sprite.height) / sprite.width;
   return (
@@ -63,7 +69,14 @@ export const PixelSprite: React.FC<PixelSpriteProps> = ({ sprite, size = 32, cla
   );
 };
 
-const LAYER_ORDER: Exclude<RewardId, 'stars' | 'golden'>[] = ['scarf', 'glasses', 'bow', 'gradcap', 'crown', 'balloon'];
+const LAYER_ORDER: Exclude<RewardId, 'stars' | 'golden'>[] = [
+  'scarf',
+  'glasses',
+  'bow',
+  'gradcap',
+  'crown',
+  'balloon',
+];
 
 type PixelCatProps = {
   size?: number;
@@ -75,7 +88,13 @@ type PixelCatProps = {
 };
 
 /** Το γατάκι του planner με τα αξεσουάρ που έχει φορέσει ο χρήστης. */
-export const PixelCat: React.FC<PixelCatProps> = ({ size = 120, equipped = [], className, celebrate, title }) => {
+export const PixelCat: React.FC<PixelCatProps> = ({
+  size = 120,
+  equipped = [],
+  className,
+  celebrate,
+  title,
+}) => {
   const reduceMotion = useReducedMotion();
   const [blink, setBlink] = useState(false);
 
@@ -100,13 +119,7 @@ export const PixelCat: React.FC<PixelCatProps> = ({ size = 120, equipped = [], c
     <motion.div
       className={`relative inline-block ${className ?? ''}`}
       style={{ width: size, height: size }}
-      animate={
-        reduceMotion
-          ? undefined
-          : celebrate
-            ? { y: [0, -18, 0, -8, 0] }
-            : { y: [0, -3, 0] }
-      }
+      animate={reduceMotion ? undefined : celebrate ? { y: [0, -18, 0, -8, 0] } : { y: [0, -3, 0] }}
       transition={
         celebrate
           ? { duration: 0.9, ease: 'easeOut' }
@@ -117,12 +130,29 @@ export const PixelCat: React.FC<PixelCatProps> = ({ size = 120, equipped = [], c
     >
       {stars && (
         <>
-          <PixelSprite sprite={STAR} size={size * 0.16} className="pp-twinkle absolute -left-[6%] top-[18%]" />
-          <PixelSprite sprite={SPARKLE} size={size * 0.14} className="pp-twinkle pp-delay-1 absolute right-[-4%] top-[52%]" />
-          <PixelSprite sprite={STAR} size={size * 0.12} className="pp-twinkle pp-delay-2 absolute left-[10%] bottom-[2%]" />
+          <PixelSprite
+            sprite={STAR}
+            size={size * 0.16}
+            className="pp-twinkle absolute -left-[6%] top-[18%]"
+          />
+          <PixelSprite
+            sprite={SPARKLE}
+            size={size * 0.14}
+            className="pp-twinkle pp-delay-1 absolute right-[-4%] top-[52%]"
+          />
+          <PixelSprite
+            sprite={STAR}
+            size={size * 0.12}
+            className="pp-twinkle pp-delay-2 absolute left-[10%] bottom-[2%]"
+          />
         </>
       )}
-      <PixelSprite sprite={blink ? CAT_BLINK : CAT} size={size} swap={swap} className="absolute inset-0" />
+      <PixelSprite
+        sprite={blink ? CAT_BLINK : CAT}
+        size={size}
+        swap={swap}
+        className="absolute inset-0"
+      />
       {LAYER_ORDER.filter((id) => equipped.includes(id)).map((id) => (
         <PixelSprite key={id} sprite={ACCESSORIES[id]} size={size} className="absolute inset-0" />
       ))}

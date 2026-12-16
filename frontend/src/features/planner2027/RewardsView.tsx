@@ -25,7 +25,9 @@ const RewardsView: React.FC = () => {
 
   const toggleEquip = (id: RewardId) =>
     setHabits((prev) => {
-      const list = prev.cat.equipped.includes(id) ? prev.cat.equipped.filter((x) => x !== id) : [...prev.cat.equipped, id];
+      const list = prev.cat.equipped.includes(id)
+        ? prev.cat.equipped.filter((x) => x !== id)
+        : [...prev.cat.equipped, id];
       return { ...prev, cat: { ...prev.cat, equipped: list } };
     });
 
@@ -36,7 +38,10 @@ const RewardsView: React.FC = () => {
           <PixelCat size={170} equipped={equipped} title={`Το γατάκι ${habits.cat.name}`} />
         </div>
         <div>
-          <label htmlFor="pp-cat-name" className="block text-xs font-black uppercase tracking-[0.2em] text-[color:var(--pp-pink-3)]">
+          <label
+            htmlFor="pp-cat-name"
+            className="block text-xs font-black uppercase tracking-[0.2em] text-[color:var(--pp-pink-3)]"
+          >
             Το γατάκι σου
           </label>
           <input
@@ -44,14 +49,21 @@ const RewardsView: React.FC = () => {
             className="mt-1 w-full max-w-xs border-b-4 border-dashed border-[color:var(--pp-pink-1)] bg-transparent text-3xl font-black outline-none focus:border-[color:var(--pp-pink-3)]"
             value={habits.cat.name}
             maxLength={20}
-            onChange={(e) => setHabits((prev) => ({ ...prev, cat: { ...prev.cat, name: e.target.value } }))}
+            onChange={(e) =>
+              setHabits((prev) => ({ ...prev, cat: { ...prev.cat, name: e.target.value } }))
+            }
             onBlur={(e) =>
-              !e.target.value.trim() && setHabits((prev) => ({ ...prev, cat: { ...prev.cat, name: 'Πίξελ' } }))
+              !e.target.value.trim() &&
+              setHabits((prev) => ({ ...prev, cat: { ...prev.cat, name: 'Πίξελ' } }))
             }
           />
           <p className="mt-3 flex items-baseline gap-3">
-            <span className="pp-digits text-4xl font-black text-[color:var(--pp-pink-3)]">LV {level}</span>
-            <span className="pp-digits text-lg font-black text-[color:var(--pp-muted)]">{stats.xp} XP</span>
+            <span className="pp-digits text-4xl font-black text-[color:var(--pp-pink-3)]">
+              LV {level}
+            </span>
+            <span className="pp-digits text-lg font-black text-[color:var(--pp-muted)]">
+              {stats.xp} XP
+            </span>
           </p>
           <div className="mt-3 max-w-md">
             <ProgressBar label="Μέχρι το επόμενο level" value={current} max={next} />
@@ -66,7 +78,8 @@ const RewardsView: React.FC = () => {
 
       <Card title="Rewards για το γατάκι" emoji="🎁" id="pp-rewards">
         <p className="mb-4 text-sm text-[color:var(--pp-muted)]">
-          Κάθε δώρο ξεκλειδώνει όταν μαζέψεις τα XP του. Πάτα σε όποιο έχεις ξεκλειδώσει για να το φορέσει ή να το βγάλει.
+          Κάθε δώρο ξεκλειδώνει όταν μαζέψεις τα XP του. Πάτα σε όποιο έχεις ξεκλειδώσει για να το
+          φορέσει ή να το βγάλει.
         </p>
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {REWARDS.map((r) => {
@@ -87,9 +100,17 @@ const RewardsView: React.FC = () => {
                     <PixelCat size={64} equipped={[r.id]} />
                   </div>
                   <span className="text-sm font-black">{r.title}</span>
-                  <span className="text-[11px] leading-tight text-[color:var(--pp-muted)]">{r.description}</span>
+                  <span className="text-[11px] leading-tight text-[color:var(--pp-muted)]">
+                    {r.description}
+                  </span>
                   <span className="mt-auto pt-1 text-xs font-black text-[color:var(--pp-pink-3)]">
-                    {unlocked ? (on ? 'Το φοράει' : 'Ξεκλειδώθηκε') : (
+                    {unlocked ? (
+                      on ? (
+                        'Το φοράει'
+                      ) : (
+                        'Ξεκλειδώθηκε'
+                      )
+                    ) : (
                       <span className="pp-digits inline-flex items-center gap-1">
                         <Lock className="h-3 w-3" aria-hidden /> {r.xp} XP
                       </span>
@@ -134,9 +155,14 @@ const RewardsView: React.FC = () => {
       <Card title="Πώς κερδίζεις XP" emoji="✨" id="pp-xp">
         <ul className="grid grid-cols-1 gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
           {XP_RULES.map((rule) => (
-            <li key={rule.label} className="flex items-center justify-between border-b-2 border-dashed border-[color:var(--pp-pink-1)] py-1.5">
+            <li
+              key={rule.label}
+              className="flex items-center justify-between border-b-2 border-dashed border-[color:var(--pp-pink-1)] py-1.5"
+            >
               <span>{rule.label}</span>
-              <span className="pp-digits font-black text-[color:var(--pp-pink-3)]">+{rule.xp} XP</span>
+              <span className="pp-digits font-black text-[color:var(--pp-pink-3)]">
+                +{rule.xp} XP
+              </span>
             </li>
           ))}
         </ul>
