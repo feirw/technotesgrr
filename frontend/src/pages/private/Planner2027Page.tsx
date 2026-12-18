@@ -236,7 +236,7 @@ const Planner2027Page: React.FC = () => {
                   <span className="pp-digits text-[color:var(--pp-pink-3)]">{PLANNER_YEAR}</span>
                 </h1>
                 <p className="mt-2 max-w-xl text-sm font-semibold text-[color:var(--pp-muted)] sm:text-base">
-                  Στόχοι, μελέτη, habits και Πανελλήνιες σε ένα σημείο. Κάθε βήμα σου ταΐζει το
+                  Στόχοι, μελέτη, habits και Πανελλήνιες σε ένα σημείο. Κάθε βήμα σου ταΐζει τη
                   μαθήτρια με XP.
                 </p>
               </div>
@@ -292,7 +292,10 @@ const Planner2027Page: React.FC = () => {
                   >
                     {name}
                     {m === focusMonth && realToday.startsWith(String(PLANNER_YEAR)) && (
-                      <span className="block h-1.5 w-1.5 rounded-full bg-current" aria-label="τρέχων μήνας" />
+                      <span
+                        className="block h-1.5 w-1.5 rounded-full bg-current"
+                        aria-label="τρέχων μήνας"
+                      />
                     )}
                   </button>
                 ))}

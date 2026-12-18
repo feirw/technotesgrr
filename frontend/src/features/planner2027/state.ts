@@ -56,7 +56,29 @@ export type ExamScore = {
 
 export type ScheduleEntry = { id: string; time: string; text: string };
 
+export type ClassTimetable = {
+  school: Record<string, ScheduleEntry[]>;
+  frontistirio: Record<string, ScheduleEntry[]>;
+};
+
 export type Reminder = { id: string; date: string; text: string; done: boolean };
+
+export type RevisionItem = {
+  id: string;
+  day: string;
+  subject: string;
+  chapters: string;
+  done: boolean;
+};
+
+export type RevisionsState = {
+  christmas: RevisionItem[];
+  easter: RevisionItem[];
+};
+
+export function defaultRevisions(): RevisionsState {
+  return { christmas: [], easter: [] };
+}
 
 export type PanState = {
   v: 1;
@@ -64,11 +86,13 @@ export type PanState = {
   subjects: ExamSubject[];
   goals: CheckItem[];
   weekly: Record<string, ScheduleEntry[]>;
+  timetable: ClassTimetable;
   /** subjectId → κεφάλαια (για μαθήματα εκτός Πληροφορικής). */
   syllabus: Record<string, CheckItem[]>;
   exams: ExamScore[];
   checklist: CheckItem[];
   reminders: Reminder[];
+  revisions: RevisionsState;
 };
 
 export type Habit = { id: string; name: string; color: string };
@@ -97,10 +121,12 @@ export function defaultPanState(): PanState {
     subjects: DEFAULT_PAN_SUBJECTS.map((name) => ({ id: newId(), name, date: '', time: '' })),
     goals: [],
     weekly: {},
+    timetable: { school: {}, frontistirio: {} },
     syllabus: {},
     exams: [],
     checklist: DEFAULT_PAN_CHECKLIST.map((text) => ({ id: newId(), text, done: false })),
     reminders: [],
+    revisions: defaultRevisions(),
   };
 }
 
@@ -144,6 +170,15 @@ export function normalizeMonths(raw: unknown): MonthsState {
   return { v: 1, months };
 }
 
+function normalizeRevisions(raw: unknown, agenda: unknown): RevisionsState {
+  const source = isObject(raw) ? raw : isObject(agenda) ? agenda : null;
+  if (!source) return defaultRevisions();
+  return {
+    christmas: arr(source.christmas),
+    easter: arr(source.easter),
+  };
+}
+
 export function normalizePan(raw: unknown): PanState {
   const base = defaultPanState();
   if (!isObject(raw)) return base;
@@ -153,10 +188,15 @@ export function normalizePan(raw: unknown): PanState {
     subjects: Array.isArray(raw.subjects) ? arr(raw.subjects) : base.subjects,
     goals: arr(raw.goals),
     weekly: rec(raw.weekly),
+    timetable: {
+      school: rec(rec<unknown>(raw.timetable).school),
+      frontistirio: rec(rec<unknown>(raw.timetable).frontistirio),
+    },
     syllabus: rec(raw.syllabus),
     exams: arr(raw.exams),
     checklist: Array.isArray(raw.checklist) ? arr(raw.checklist) : base.checklist,
     reminders: arr(raw.reminders),
+    revisions: normalizeRevisions(raw.revisions, raw.agenda),
   };
 }
 

@@ -117,8 +117,6 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
     0
   );
   const parts = [
-    { done: month.goals.filter((g) => g.done).length, total: month.goals.length },
-    { done: month.todos.filter((g) => g.done).length, total: month.todos.length },
     { done: month.study.filter((g) => g.done).length, total: month.study.length },
     { done: dailyItems.filter((g) => g.done).length, total: dailyItems.length },
   ];
@@ -321,10 +319,8 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
               </p>
             </div>
             <div className="space-y-3">
-              <ProgressBar label="Monthly goals" value={parts[0].done} max={parts[0].total} />
-              <ProgressBar label="To-do" value={parts[1].done} max={parts[1].total} />
-              <ProgressBar label="Study blocks" value={parts[2].done} max={parts[2].total} />
-              <ProgressBar label="Daily tasks" value={parts[3].done} max={parts[3].total} />
+              <ProgressBar label="Study blocks" value={parts[0].done} max={parts[0].total} />
+              <ProgressBar label="Daily tasks" value={parts[1].done} max={parts[1].total} />
               <ProgressBar label="Habits" value={habitChecks} max={habitSlots} />
             </div>
           </Card>
@@ -412,27 +408,6 @@ const MonthView: React.FC<Props> = ({ monthIndex, onChangeMonth }) => {
             </form>
           </Card>
         </div>
-      </div>
-
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-        <Card title="Monthly goals" emoji="🎯" id="pp-goals">
-          <CheckList
-            label="Στόχοι μήνα"
-            items={month.goals}
-            onChange={(goals) => updateMonth((m) => ({ ...m, goals }))}
-            placeholder="Νέος στόχος για τον μήνα"
-            emptyText="Τι θέλεις να έχεις πετύχει μέχρι το τέλος του μήνα;"
-          />
-        </Card>
-        <Card title="To-do list" emoji="✅" id="pp-todos">
-          <CheckList
-            label="To-do"
-            items={month.todos}
-            onChange={(todos) => updateMonth((m) => ({ ...m, todos }))}
-            placeholder="Κάτι που πρέπει να γίνει"
-            emptyText="Γράψε εδώ ό,τι δεν θέλεις να ξεχάσεις."
-          />
-        </Card>
       </div>
 
       <Card

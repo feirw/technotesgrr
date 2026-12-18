@@ -8,9 +8,7 @@ import {
   dateKey,
   daysInMonth,
   formatDateKey,
-  weekOf,
   weekdayMondayFirst,
-  yearWeeks,
 } from './calendar';
 import { HABIT_COLORS } from './data';
 import { newId } from './state';
@@ -281,55 +279,6 @@ const DailyTasks: React.FC = () => {
   );
 };
 
-const WeeklyGoals: React.FC = () => {
-  const { habits, setHabits, focusDate } = usePlanner();
-  const weeks = useMemo(() => yearWeeks(PLANNER_YEAR), []);
-  const [index, setIndex] = useState(() => weekOf(focusDate)?.index ?? 1);
-  const week = weeks[index - 1];
-
-  return (
-    <Card title="Weekly goals" emoji="⭐" id="pp-weekly-goals">
-      <div className="mb-3 flex items-center justify-between gap-1">
-        <button
-          type="button"
-          className="pp-ghost !min-h-10 !min-w-10 !p-1"
-          disabled={index <= 1}
-          onClick={() => setIndex((i) => i - 1)}
-          aria-label="Προηγούμενη εβδομάδα"
-        >
-          <ChevronLeft className="h-4 w-4" aria-hidden />
-        </button>
-        <div className="text-center">
-          <p className="text-xs font-black uppercase tracking-wide text-[color:var(--pp-muted)]">
-            Εβδομάδα <span className="pp-digits">{index}</span>
-          </p>
-          <p className="text-sm font-black">
-            {formatDateKey(week.start).replace(/ \d{4}$/, '')} έως {formatDateKey(week.end)}
-          </p>
-        </div>
-        <button
-          type="button"
-          className="pp-ghost !min-h-10 !min-w-10 !p-1"
-          disabled={index >= weeks.length}
-          onClick={() => setIndex((i) => i + 1)}
-          aria-label="Επόμενη εβδομάδα"
-        >
-          <ChevronRight className="h-4 w-4" aria-hidden />
-        </button>
-      </div>
-      <CheckList
-        label="Στόχοι εβδομάδας"
-        items={habits.weekly[index] ?? []}
-        onChange={(items) =>
-          setHabits((prev) => ({ ...prev, weekly: { ...prev.weekly, [index]: items } }))
-        }
-        placeholder="Στόχος για αυτή την εβδομάδα"
-        emptyText="Όταν ολοκληρώνεις όλους τους στόχους μιας εβδομάδας, κερδίζεις achievement."
-      />
-    </Card>
-  );
-};
-
 const HabitsView: React.FC<{ monthIndex: number; onChangeMonth: (m: number) => void }> = ({
   monthIndex,
   onChangeMonth,
@@ -338,10 +287,7 @@ const HabitsView: React.FC<{ monthIndex: number; onChangeMonth: (m: number) => v
   return (
     <div className="space-y-6">
       <HabitTracker monthIndex={monthIndex} onChangeMonth={onChangeMonth} />
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <DailyTasks />
-        <WeeklyGoals />
-      </div>
+      <DailyTasks />
       <p className="text-center text-sm font-semibold text-[color:var(--pp-muted)]">
         Καλύτερο σερί habit μέχρι τώρα:{' '}
         <span className="pp-digits font-black text-[color:var(--pp-pink-3)]">

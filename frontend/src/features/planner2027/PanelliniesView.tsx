@@ -1,11 +1,16 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AlertCircle, BellRing, GraduationCap, Plus, Trash2 } from 'lucide-react';
-import { LESSONS, withCurrentLessons } from '@/data/syllabusLessons';
 import { PLANNER_YEAR, WEEKDAY_NAMES, formatDateKey, parseDateKey } from './calendar';
-import { INFORMATICS_SUBJECT, prepPhase } from './data';
+import { prepPhase } from './data';
 import { PixelCat, PixelSprite } from './PixelArt';
 import { STAR } from './sprites';
-import { newId, type ExamScore, type PanState, type ScheduleEntry } from './state';
+import {
+  newId,
+  type ExamScore,
+  type PanState,
+  type RevisionItem,
+  type ScheduleEntry,
+} from './state';
 import { Card, CheckList, FieldLabel, ProgressBar, usePlanner } from './ui';
 
 const MIN_DATE = `${PLANNER_YEAR}-01-01`;
@@ -353,97 +358,128 @@ const WeeklySchedule: React.FC = () => {
   );
 };
 
-const SyllabusCard: React.FC = () => {
-  const { pan, setPan, syllabus, setSyllabus } = usePlanner();
-  const informatics = pan.subjects.find((s) => s.name.trim() === INFORMATICS_SUBJECT);
-  const [active, setActive] = useState<string>('informatics');
-  const others = pan.subjects.filter((s) => s.id !== informatics?.id);
-  const activeSubject = others.find((s) => s.id === active);
-  const progress = withCurrentLessons(syllabus);
-  const lessonsDone = LESSONS.filter((l) => progress[l.id]).length;
+const CLASS_KINDS = [
+  { id: 'school' as const, label: 'Σχολείο' },
+  { id: 'frontistirio' as const, label: 'Φροντιστήριο' },
+];
+
+const ClassTimetableCard: React.FC = () => {
+  const { pan, setPan } = usePlanner();
+  const [kind, setKind] = useState<(typeof CLASS_KINDS)[number]['id']>('school');
+  const [drafts, setDrafts] = useState<Record<number, { time: string; text: string }>>({});
+  const entries = pan.timetable?.[kind] ?? {};
+
+  const updateKind = (next: Record<string, ScheduleEntry[]>) =>
+    setPan((p) => ({
+      ...p,
+      timetable: { ...p.timetable, [kind]: next },
+    }));
+
+  const add = (day: number) => {
+    const d = drafts[day];
+    if (!d?.text.trim()) return;
+    const entry: ScheduleEntry = { id: newId(), time: d.time, text: d.text.trim() };
+    const list = [...(entries[day] ?? []), entry].sort((a, b) =>
+      (a.time || '99').localeCompare(b.time || '99')
+    );
+    updateKind({ ...entries, [day]: list });
+    setDrafts((prev) => ({ ...prev, [day]: { time: d.time, text: '' } }));
+  };
 
   return (
-    <Card title="Παρακολούθηση ύλης" emoji="🗺️" id="pp-syllabus">
-      <div
-        className="-mx-1 mb-4 flex gap-1 overflow-x-auto px-1 pb-1"
-        role="tablist"
-        aria-label="Μαθήματα"
-      >
-        <button
-          type="button"
-          role="tab"
-          className="pp-chip"
-          aria-selected={active === 'informatics'}
-          onClick={() => setActive('informatics')}
-        >
-          Πληροφορική
-        </button>
-        {others.map((s) => (
+    <Card title="Πρόγραμμα σχολείου και φροντιστηρίου" emoji="🏫" id="pp-class-timetable">
+      <div className="mb-4 flex gap-1.5" role="tablist" aria-label="Πού γίνεται το μάθημα">
+        {CLASS_KINDS.map((item) => (
           <button
-            key={s.id}
+            key={item.id}
             type="button"
             role="tab"
             className="pp-chip"
-            aria-selected={active === s.id}
-            onClick={() => setActive(s.id)}
+            aria-selected={kind === item.id}
+            onClick={() => setKind(item.id)}
           >
-            {s.name || 'Χωρίς όνομα'}
+            {item.label}
           </button>
         ))}
       </div>
-
-      {active === 'informatics' || !activeSubject ? (
-        <>
-          <ProgressBar label="Ύλη Πληροφορικής" value={lessonsDone} max={LESSONS.length} />
-          <p className="mt-2 text-xs text-[color:var(--pp-muted)]">
-            Συγχρονίζεται με τη σελίδα «Παρακολούθηση ύλης» του TechNotesGR.
-          </p>
-          <ul className="mt-3 grid max-h-[26rem] grid-cols-1 gap-1 overflow-y-auto pr-1 sm:grid-cols-2">
-            {LESSONS.map((lesson) => (
-              <li key={lesson.id}>
-                <label className="flex cursor-pointer items-center gap-2 py-1 text-sm">
-                  <input
-                    type="checkbox"
-                    className="pp-check"
-                    checked={!!progress[lesson.id]}
-                    onChange={() =>
-                      setSyllabus((prev) => {
-                        const base = withCurrentLessons(prev);
-                        return { ...base, [lesson.id]: !base[lesson.id] };
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-7">
+        {WEEKDAY_NAMES.map((dayName, day) => (
+          <div key={dayName} className="pp-card-soft flex flex-col p-3">
+            <p
+              className={`mb-2 text-sm font-black ${day >= 5 ? 'text-[color:var(--pp-pink-3)]' : ''}`}
+            >
+              {dayName}
+            </p>
+            <ul className="mb-2 flex-1 space-y-1">
+              {(entries[day] ?? []).map((e) => (
+                <li key={e.id} className="flex items-start gap-1.5 text-sm">
+                  {e.time && (
+                    <span className="pp-digits shrink-0 font-black text-[color:var(--pp-pink-3)]">
+                      {e.time}
+                    </span>
+                  )}
+                  <span className="flex-1 break-words">{e.text}</span>
+                  <button
+                    type="button"
+                    className="shrink-0 p-0.5 text-[color:var(--pp-muted)] hover:text-[color:var(--pp-pink-3)]"
+                    onClick={() =>
+                      updateKind({
+                        ...entries,
+                        [day]: (entries[day] ?? []).filter((x) => x.id !== e.id),
                       })
                     }
-                  />
-                  <span className="pp-digits w-6 shrink-0 text-right text-xs font-black text-[color:var(--pp-pink-3)]">
-                    {lesson.id}
-                  </span>
-                  <span className={progress[lesson.id] ? 'line-through opacity-60' : ''}>
-                    {lesson.title}
-                  </span>
-                </label>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : (
-        <>
-          <ProgressBar
-            label={`Ύλη: ${activeSubject.name}`}
-            value={(pan.syllabus[activeSubject.id] ?? []).filter((c) => c.done).length}
-            max={(pan.syllabus[activeSubject.id] ?? []).length}
-          />
-          <div className="mt-3">
-            <CheckList
-              label={`Κεφάλαια ${activeSubject.name}`}
-              items={pan.syllabus[activeSubject.id] ?? []}
-              onChange={(items) =>
-                setPan((p) => ({ ...p, syllabus: { ...p.syllabus, [activeSubject.id]: items } }))
-              }
-              placeholder="Νέο κεφάλαιο ή ενότητα"
-              emptyText="Πρόσθεσε τα κεφάλαια της ύλης σου για να βλέπεις πόσο απέχεις από τον τερματισμό."
-            />
+                    aria-label={`Διαγραφή: ${e.text}`}
+                  >
+                    <Trash2 className="h-3.5 w-3.5" aria-hidden />
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <form
+              className="flex flex-col gap-1.5"
+              onSubmit={(ev) => {
+                ev.preventDefault();
+                add(day);
+              }}
+            >
+              <input
+                type="time"
+                className="pp-input !min-h-9 !py-1"
+                value={drafts[day]?.time ?? ''}
+                onChange={(ev) =>
+                  setDrafts((prev) => ({
+                    ...prev,
+                    [day]: { text: prev[day]?.text ?? '', time: ev.target.value },
+                  }))
+                }
+                aria-label={`Ώρα για ${dayName}`}
+              />
+              <div className="flex gap-1.5">
+                <input
+                  className="pp-input !min-h-9 !py-1"
+                  value={drafts[day]?.text ?? ''}
+                  maxLength={80}
+                  onChange={(ev) =>
+                    setDrafts((prev) => ({
+                      ...prev,
+                      [day]: { time: prev[day]?.time ?? '', text: ev.target.value },
+                    }))
+                  }
+                  placeholder="Μάθημα"
+                  aria-label={`Μάθημα για ${dayName}`}
+                />
+                <button
+                  type="submit"
+                  className="pp-btn !min-h-9 shrink-0 !px-2"
+                  aria-label={`Προσθήκη για ${dayName}`}
+                >
+                  <Plus className="h-4 w-4" aria-hidden />
+                </button>
+              </div>
+            </form>
           </div>
-        </>
-      )}
+        ))}
+      </div>
     </Card>
   );
 };
@@ -660,6 +696,124 @@ const ExamsCard: React.FC = () => {
   );
 };
 
+function RevisionList({
+  title,
+  items,
+  onChange,
+}: {
+  title: string;
+  items: RevisionItem[];
+  onChange: (items: RevisionItem[]) => void;
+}) {
+  const [form, setForm] = useState({ day: '', subject: '', chapters: '' });
+
+  const add = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.subject.trim() && !form.chapters.trim()) return;
+    onChange([
+      ...items,
+      {
+        id: newId(),
+        day: form.day.trim(),
+        subject: form.subject.trim(),
+        chapters: form.chapters.trim(),
+        done: false,
+      },
+    ]);
+    setForm({ day: form.day, subject: '', chapters: '' });
+  };
+
+  return (
+    <div>
+      <p className="mb-2 text-sm font-black">{title}</p>
+      <form onSubmit={add} className="mb-3 grid grid-cols-1 gap-2 sm:grid-cols-4">
+        <input
+          className="pp-input"
+          value={form.day}
+          maxLength={40}
+          placeholder="Ημέρα"
+          aria-label={`Ημέρα ${title}`}
+          onChange={(e) => setForm({ ...form, day: e.target.value })}
+        />
+        <input
+          className="pp-input"
+          value={form.subject}
+          maxLength={60}
+          placeholder="Μάθημα"
+          aria-label={`Μάθημα ${title}`}
+          onChange={(e) => setForm({ ...form, subject: e.target.value })}
+        />
+        <input
+          className="pp-input"
+          value={form.chapters}
+          maxLength={120}
+          placeholder="Κεφάλαια"
+          aria-label={`Κεφάλαια ${title}`}
+          onChange={(e) => setForm({ ...form, chapters: e.target.value })}
+        />
+        <button
+          type="submit"
+          className="pp-btn"
+          disabled={!form.subject.trim() && !form.chapters.trim()}
+          aria-label={`Προσθήκη ${title}`}
+        >
+          <Plus className="h-4 w-4" aria-hidden />
+        </button>
+      </form>
+      <ul className="space-y-2">
+        {items.map((item) => (
+          <li key={item.id} className="flex items-start gap-2 text-sm">
+            <input
+              type="checkbox"
+              className="pp-check mt-0.5"
+              checked={item.done}
+              aria-label={`Ολοκληρώθηκε: ${item.subject} ${item.chapters}`}
+              onChange={() =>
+                onChange(items.map((x) => (x.id === item.id ? { ...x, done: !x.done } : x)))
+              }
+            />
+            <span
+              className={`flex-1 ${item.done ? 'text-[color:var(--pp-muted)] line-through' : ''}`}
+            >
+              {[item.day, item.subject, item.chapters].filter(Boolean).join(' · ')}
+            </span>
+            <button
+              type="button"
+              className="p-1 text-[color:var(--pp-muted)] hover:text-[color:var(--pp-pink-3)]"
+              aria-label="Διαγραφή επανάληψης"
+              onClick={() => onChange(items.filter((x) => x.id !== item.id))}
+            >
+              <Trash2 className="h-4 w-4" aria-hidden />
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const RevisionsCard: React.FC = () => {
+  const { pan, setPan } = usePlanner();
+  return (
+    <Card title="Επαναλήψεις" emoji="🔁" id="pp-revisions">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <RevisionList
+          title="Χριστούγεννα"
+          items={pan.revisions.christmas}
+          onChange={(christmas) =>
+            setPan((p) => ({ ...p, revisions: { ...p.revisions, christmas } }))
+          }
+        />
+        <RevisionList
+          title="Πάσχα"
+          items={pan.revisions.easter}
+          onChange={(easter) => setPan((p) => ({ ...p, revisions: { ...p.revisions, easter } }))}
+        />
+      </div>
+    </Card>
+  );
+};
+
 const RemindersCard: React.FC = () => {
   const { pan, setPan, realToday } = usePlanner();
   const [date, setDate] = useState('');
@@ -785,19 +939,18 @@ const PanelliniesView: React.FC = () => {
         </Card>
       </div>
       <WeeklySchedule />
+      <ClassTimetableCard />
+      <RevisionsCard />
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <SyllabusCard />
-        <div className="space-y-6">
-          <Card title="Checklist εξετάσεων" emoji="🎒" id="pp-checklist">
-            <CheckList
-              label="Checklist εξετάσεων"
-              items={pan.checklist}
-              onChange={(checklist) => setPan((p) => ({ ...p, checklist }))}
-              placeholder="Πρόσθεσε κάτι στη λίστα"
-            />
-          </Card>
-          <RemindersCard />
-        </div>
+        <Card title="Checklist εξετάσεων" emoji="🎒" id="pp-checklist">
+          <CheckList
+            label="Checklist εξετάσεων"
+            items={pan.checklist}
+            onChange={(checklist) => setPan((p) => ({ ...p, checklist }))}
+            placeholder="Πρόσθεσε κάτι στη λίστα"
+          />
+        </Card>
+        <RemindersCard />
       </div>
       <ExamsCard />
     </div>
