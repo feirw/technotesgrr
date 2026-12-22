@@ -131,7 +131,13 @@ export async function changePassword(input: { current: string; next: string }): 
   if (input.current === input.next) throw new AuthError('same_password');
 
   await verifyCurrentPassword(current.email, input.current);
-  const { error } = await supabase.auth.updateUser({ password: input.next });
+  // Το current_password το ελέγχει το Supabase Auth όταν είναι ενεργό το
+  // «Require current password». Χωρίς αυτό το πεδίο, ένα κλεμμένο session
+  // μπορεί να καλέσει updateUser απευθείας και να παρακάμψει τη φόρμα.
+  const { error } = await supabase.auth.updateUser({
+    password: input.next,
+    current_password: input.current,
+  });
   if (error) throw mapError(error);
 
   // Ο κωδικός άλλαξε: οι υπόλοιπες συσκευές χάνουν την πρόσβαση, αυτή μένει συνδεδεμένη.

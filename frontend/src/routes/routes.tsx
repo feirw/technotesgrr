@@ -19,6 +19,9 @@ const ResetPasswordPage = lazy(() => import('@/pages/public/auth/ResetPasswordPa
 const VerifyEmailPage = lazy(() => import('@/pages/public/auth/VerifyEmailPage'));
 const VerifyOtpPage = lazy(() => import('@/pages/public/auth/VerifyOtpPage'));
 const AccountPage = lazy(() => import('@/pages/public/auth/AccountPage'));
+const NewsletterConfirmPage = lazy(() => import('@/pages/public/NewsletterConfirmPage'));
+const NewsletterUnsubscribePage = lazy(() => import('@/pages/public/NewsletterUnsubscribePage'));
+const NewsletterAdminPage = lazy(() => import('@/pages/private/NewsletterAdminPage'));
 const PrepPage = lazy(() => import('@/pages/public/PrepPage'));
 const LearnGlossaPage = lazy(() => import('@/pages/public/LearnGlossaPage'));
 const AskiseisPage = lazy(() => import('@/pages/public/AskiseisPage'));
@@ -244,6 +247,9 @@ const routes: RouteConfig[] = [
   { path: '/verify-email', element: <VerifyEmailPage /> },
   { path: '/verify-otp', element: <VerifyOtpPage /> },
   { path: '/account', element: <AccountPage /> },
+  { path: '/newsletter/confirm', element: <NewsletterConfirmPage /> },
+  { path: '/newsletter/unsubscribe', element: <NewsletterUnsubscribePage /> },
+  { path: '/newsletter-admin', element: <NewsletterAdminPage /> },
   {
     path: '/test-auth',
     element: <Navigate to="/login" replace />,

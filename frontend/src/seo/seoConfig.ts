@@ -490,6 +490,13 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   ...authSeo('/verify-email', 'verify-email', AUTH_STRINGS.seo.verifyEmail),
   ...authSeo('/verify-otp', 'verify-otp', AUTH_STRINGS.seo.otp),
   ...authSeo('/account', 'account', AUTH_STRINGS.seo.account),
+  ...authSeo('/newsletter/confirm', 'newsletter-confirm', 'Επιβεβαίωση newsletter | Technotes'),
+  ...authSeo(
+    '/newsletter/unsubscribe',
+    'newsletter-unsubscribe',
+    'Διαγραφή από το newsletter | Technotes',
+  ),
+  ...authSeo('/newsletter-admin', 'newsletter-admin', 'Newsletter | Technotes'),
 };
 
 /** Εργαλεία προετοιμασίας και σχολών: δεν μπαίνουν στο sitemap. */

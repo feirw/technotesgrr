@@ -22,6 +22,11 @@ const ASKISEIS: AskisiCategory[] = [
     title: 'ΘΕΜΑ Γ',
     items: [
       {
+        id: 'oles-oi-methodologies',
+        title: 'Όλες οι μεθοδολογίες',
+        path: '/pdfs/askiseis/thema-g-oles-oi-methodologies.pdf',
+      },
+      {
         id: 'halloween',
         title: 'Ο Στοιχειωμένος Λαβύρινθος',
         path: '/pdfs/askiseis/halloween.pdf',

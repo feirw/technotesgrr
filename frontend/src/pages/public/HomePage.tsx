@@ -7,6 +7,7 @@ import { OptimizedImg } from '@/components/shared/OptimizedImg';
 import { getPreferredTheme } from '@/utils/theme';
 import { HOME_FAQ } from '@/data/homeFaq';
 import { useAuth } from '@/context/AuthContext';
+import NewsletterSignup from '@/components/newsletter/NewsletterSignup';
 
 // --- Types & Interfaces ---
 
@@ -460,6 +461,8 @@ const HomePage: React.FC = () => {
             </div>
           </motion.div>
         </Section>
+
+        <NewsletterSignup />
 
         {/* FAQ Section */}
         <Section id="faq" title="Συχνές Ερωτήσεις">

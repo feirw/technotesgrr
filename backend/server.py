@@ -21,6 +21,7 @@ from email.utils import formataddr
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from dotenv import load_dotenv
+from newsletter import register_newsletter_routes
 
 load_dotenv()
 
@@ -1024,6 +1025,9 @@ def ingest_web_vitals(request: Request, metric: WebVitalEvent):
     except Exception:
         logger.exception("ingest_web_vitals failed")
         raise HTTPException(status_code=500, detail=INTERNAL_ERROR_DETAIL)
+
+
+register_newsletter_routes(app, enforce_rate_limit)
 
 
 # ── Entry point ───────────────────────────────────────────────────────────────

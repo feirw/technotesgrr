@@ -99,7 +99,10 @@ export function mapError(
       return new AuthError(ctx.reauth ? 'wrong_current_password' : 'invalid_credentials');
     case 'reauthentication_needed':
     case 'reauthentication_not_valid':
+    case 'current_password_required':
       return new AuthError('reauth_required');
+    case 'current_password_invalid':
+      return new AuthError('wrong_current_password');
     case 'email_not_confirmed':
       return new AuthError('email_not_confirmed');
     case 'user_already_exists':
