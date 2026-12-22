@@ -7,7 +7,8 @@ import { OptimizedImg } from '@/components/shared/OptimizedImg';
 import { getPreferredTheme } from '@/utils/theme';
 import { HOME_FAQ } from '@/data/homeFaq';
 import { useAuth } from '@/context/AuthContext';
-import NewsletterSignup from '@/components/newsletter/NewsletterSignup';
+// Newsletter: κρυμμένο μέχρι να ολοκληρωθεί η ρύθμιση. Για να ξαναμπεί, βγάλε τα σχόλια εδώ και πιο κάτω.
+// import NewsletterSignup from '@/components/newsletter/NewsletterSignup';
 
 // --- Types & Interfaces ---
 
@@ -462,7 +463,7 @@ const HomePage: React.FC = () => {
           </motion.div>
         </Section>
 
-        <NewsletterSignup />
+        {/* <NewsletterSignup /> */}
 
         {/* FAQ Section */}
         <Section id="faq" title="Συχνές Ερωτήσεις">
