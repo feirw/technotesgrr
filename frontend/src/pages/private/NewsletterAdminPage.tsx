@@ -3,9 +3,8 @@ import { Navigate } from 'react-router-dom';
 import Button from '@/components/auth/Button';
 import FormAlert from '@/components/auth/FormAlert';
 import { useAuth } from '@/context/AuthContext';
-import { supabase } from '@/lib/supabase';
+import { newsletterApiUrl, supabase } from '@/lib/supabase';
 import { apiFetch } from '@/utils/apiClient';
-import { getBackendUrl } from '@/utils/backendUrl';
 
 type Campaign = {
   id: string;
@@ -43,7 +42,7 @@ async function adminFetch<T>(path: string, options: RequestInit = {}): Promise<T
   const { data } = await supabase.auth.getSession();
   const token = data.session?.access_token;
   if (!token) throw new Error('not_signed_in');
-  return apiFetch<T>(`${getBackendUrl()}${path}`, {
+  return apiFetch<T>(newsletterApiUrl(path), {
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -81,7 +80,10 @@ const NewsletterAdminPage: React.FC = () => {
   const [meta, setMeta] = useState<Meta | null>(null);
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [stats, setStats] = useState<
-    Record<string, { sent: number; delivered: number; bounced: number }>
+    Record<
+      string,
+      { sent: number; delivered: number; bounced: number; queued?: number; failed?: number }
+    >
   >({});
   const [unsubscribed, setUnsubscribed] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -103,12 +105,15 @@ const NewsletterAdminPage: React.FC = () => {
   const load = useCallback(async () => {
     setError(null);
     try {
-      const nextMeta = await adminFetch<Meta>('/api/newsletter/admin/meta');
+      const nextMeta = await adminFetch<Meta>('/admin/meta');
       const list = await adminFetch<{
         campaigns: Campaign[];
-        stats: Record<string, { sent: number; delivered: number; bounced: number }>;
+        stats: Record<
+          string,
+          { sent: number; delivered: number; bounced: number; queued?: number; failed?: number }
+        >;
         unsubscribed: number;
-      }>('/api/newsletter/admin/campaigns');
+      }>('/admin/campaigns');
       setMeta(nextMeta);
       setCampaigns(list.campaigns);
       setStats(list.stats);
@@ -137,12 +142,12 @@ const NewsletterAdminPage: React.FC = () => {
     try {
       const payload = { subject, preheader, content };
       if (selectedId) {
-        await adminFetch(`/api/newsletter/admin/campaigns/${selectedId}`, {
+        await adminFetch(`/admin/campaigns/${selectedId}`, {
           method: 'PUT',
           body: JSON.stringify(payload),
         });
       } else {
-        const created = await adminFetch<Campaign>('/api/newsletter/admin/campaigns', {
+        const created = await adminFetch<Campaign>('/admin/campaigns', {
           method: 'POST',
           body: JSON.stringify(payload),
         });
@@ -327,10 +332,9 @@ const NewsletterAdminPage: React.FC = () => {
                   variant="secondary"
                   className="sm:w-auto"
                   onClick={() =>
-                    void adminFetch<{ html: string }>(
-                      `/api/newsletter/admin/campaigns/${selectedId}/preview`,
-                      { method: 'POST' }
-                    )
+                    void adminFetch<{ html: string }>(`/admin/campaigns/${selectedId}/preview`, {
+                      method: 'POST',
+                    })
                       .then((res) => setPreview(res.html))
                       .catch(() => setError('Η προεπισκόπηση απέτυχε.'))
                   }
@@ -342,7 +346,7 @@ const NewsletterAdminPage: React.FC = () => {
                   variant="secondary"
                   className="sm:w-auto"
                   onClick={() =>
-                    void adminFetch(`/api/newsletter/admin/campaigns/${selectedId}/test`, {
+                    void adminFetch(`/admin/campaigns/${selectedId}/test`, {
                       method: 'POST',
                     })
                       .then(() => setNotice('Στάλθηκε δοκιμαστικό email στη διεύθυνση δοκιμής.'))
@@ -364,6 +368,8 @@ const NewsletterAdminPage: React.FC = () => {
                 <p>
                   Στάλθηκαν {stats[selected.id].sent} · παραδόθηκαν {stats[selected.id].delivered} ·
                   bounced {stats[selected.id].bounced}
+                  {stats[selected.id].queued ? ` · σε αναμονή ${stats[selected.id].queued}` : ''}
+                  {stats[selected.id].failed ? ` · απέτυχαν ${stats[selected.id].failed}` : ''}
                 </p>
               )}
               <Button
@@ -401,7 +407,7 @@ const NewsletterAdminPage: React.FC = () => {
                     setError('Διάλεξε ημερομηνία και ώρα.');
                     return;
                   }
-                  void adminFetch(`/api/newsletter/admin/campaigns/${selectedId}/schedule`, {
+                  void adminFetch(`/admin/campaigns/${selectedId}/schedule`, {
                     method: 'POST',
                     body: JSON.stringify({
                       subject,
@@ -427,7 +433,7 @@ const NewsletterAdminPage: React.FC = () => {
                   variant="secondary"
                   className="sm:w-auto"
                   onClick={() =>
-                    void adminFetch(`/api/newsletter/admin/campaigns/${selectedId}/unschedule`, {
+                    void adminFetch(`/admin/campaigns/${selectedId}/unschedule`, {
                       method: 'POST',
                     })
                       .then(() => {
@@ -447,7 +453,7 @@ const NewsletterAdminPage: React.FC = () => {
                   const count = meta?.recipient_count ?? 0;
                   const ok = window.confirm(`Θα σταλεί σε ${count} παραλήπτες. Συνέχεια;`);
                   if (!ok) return;
-                  void adminFetch(`/api/newsletter/admin/campaigns/${selectedId}/send`, {
+                  void adminFetch(`/admin/campaigns/${selectedId}/send`, {
                     method: 'POST',
                     body: JSON.stringify({ confirm: true, expected_recipients: count }),
                   })
@@ -464,6 +470,8 @@ const NewsletterAdminPage: React.FC = () => {
                 <p className="text-sm">
                   Στάλθηκαν {stats[selected.id].sent} · παραδόθηκαν {stats[selected.id].delivered} ·
                   bounced {stats[selected.id].bounced}
+                  {stats[selected.id].queued ? ` · σε αναμονή ${stats[selected.id].queued}` : ''}
+                  {stats[selected.id].failed ? ` · απέτυχαν ${stats[selected.id].failed}` : ''}
                 </p>
               )}
             </div>

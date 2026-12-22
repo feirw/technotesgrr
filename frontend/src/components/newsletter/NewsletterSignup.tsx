@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import Button from '@/components/auth/Button';
 import FormAlert from '@/components/auth/FormAlert';
 import { apiFetch } from '@/utils/apiClient';
-import { getBackendUrl } from '@/utils/backendUrl';
+import { newsletterApiUrl } from '@/lib/supabase';
 
 const CONSENT_TEXT =
   'Θέλω να λαμβάνω το μηνιαίο newsletter του Technotes με νέα, συμβουλές και υλικό προετοιμασίας για τις Πανελλήνιες Πληροφορικής. Μπορώ να διαγραφώ όποτε θέλω.';
@@ -31,20 +31,17 @@ const NewsletterSignup: React.FC = () => {
     }
     setLoading(true);
     try {
-      const result = await apiFetch<{ message?: string }>(
-        `${getBackendUrl()}/api/newsletter/subscribe`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            email: email.trim(),
-            first_name: firstName.trim() || null,
-            consent: true,
-            source: 'home',
-            website,
-          }),
-        }
-      );
+      const result = await apiFetch<{ message?: string }>(newsletterApiUrl('/subscribe'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          email: email.trim(),
+          first_name: firstName.trim() || null,
+          consent: true,
+          source: 'home',
+          website,
+        }),
+      });
       setSuccess(
         result.message ||
           'Αν το email μπορεί να εγγραφεί, θα λάβεις μήνυμα επιβεβαίωσης. Έλεγξε και τα ανεπιθύμητα.'
