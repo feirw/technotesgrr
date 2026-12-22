@@ -43,6 +43,8 @@ async function adminFetch<T>(path: string, options: RequestInit = {}): Promise<T
   const token = data.session?.access_token;
   if (!token) throw new Error('not_signed_in');
   return apiFetch<T>(newsletterApiUrl(path), {
+    // Χωρίς αυτόματες επαναλήψεις: μια αποστολή που απέτυχε δεν πρέπει να ξαναγίνει χωρίς να το ζητήσεις.
+    retries: 0,
     ...options,
     headers: {
       'Content-Type': 'application/json',
