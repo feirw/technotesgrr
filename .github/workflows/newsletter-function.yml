@@ -1,0 +1,27 @@
+name: Newsletter function
+
+on:
+  push:
+    branches: ['main']
+    paths: ['supabase/functions/newsletter/**']
+  pull_request:
+    paths: ['supabase/functions/newsletter/**']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./supabase/functions/newsletter
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+        with:
+          deno-version: v2.x
+      - name: Typecheck
+        run: deno check index.ts
+      - name: Test
+        run: deno test --allow-net=jsr.io

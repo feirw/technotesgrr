@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom';
 import Button from '@/components/auth/Button';
 import FormAlert from '@/components/auth/FormAlert';
 import { apiFetch } from '@/utils/apiClient';
-import { getBackendUrl } from '@/utils/backendUrl';
+import { newsletterApiUrl } from '@/lib/supabase';
 
 const NewsletterConfirmPage: React.FC = () => {
   const [params] = useSearchParams();
@@ -16,14 +16,11 @@ const NewsletterConfirmPage: React.FC = () => {
     setError(null);
     setLoading(true);
     try {
-      const result = await apiFetch<{ message?: string }>(
-        `${getBackendUrl()}/api/newsletter/confirm`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token }),
-        }
-      );
+      const result = await apiFetch<{ message?: string }>(newsletterApiUrl('/confirm'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      });
       setSuccess(result.message || 'Η εγγραφή επιβεβαιώθηκε.');
     } catch {
       setError('Ο σύνδεσμος δεν ισχύει, έχει λήξει ή έχει ήδη χρησιμοποιηθεί.');

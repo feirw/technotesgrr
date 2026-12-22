@@ -17,6 +17,10 @@ const supabaseKey = readEnv('VITE_SUPABASE_ANON_KEY');
 
 export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseKey);
 
+/** URL της Edge Function του newsletter, π.χ. newsletterApiUrl('/subscribe'). */
+export const newsletterApiUrl = (path: string): string =>
+  `${supabaseUrl}/functions/v1/newsletter${path}`;
+
 if (!isSupabaseConfigured) {
   // Δεν πετάμε σφάλμα: η υπόλοιπη εφαρμογή (quiz, flashcards κ.λπ.) πρέπει να δουλεύει και χωρίς auth.
   console.warn(
