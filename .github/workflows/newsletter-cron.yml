@@ -9,6 +9,9 @@ on:
     - cron: '*/15 * * * *'
   workflow_dispatch:
 
+# Το job δεν χρειάζεται καμία πρόσβαση στο repo.
+permissions: {}
+
 concurrency:
   group: newsletter-cron
   cancel-in-progress: false
