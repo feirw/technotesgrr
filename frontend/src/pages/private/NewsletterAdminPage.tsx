@@ -53,6 +53,17 @@ async function adminFetch<T>(path: string, options: RequestInit = {}): Promise<T
   });
 }
 
+const STATUS_LABELS: Record<string, string> = {
+  draft: 'Πρόχειρη',
+  scheduled: 'Προγραμματισμένη',
+  sending: 'Αποστέλλεται',
+  sent: 'Στάλθηκε',
+  cancelled: 'Ακυρώθηκε',
+};
+
+const formatDateTime = (value: string | null) =>
+  value ? new Date(value).toLocaleString('el-GR', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+
 const emptyContent = (): CampaignContent => ({
   headline: '',
   intro: '',
@@ -228,7 +239,12 @@ const NewsletterAdminPage: React.FC = () => {
                   onClick={() => openCampaign(campaign)}
                 >
                   {campaign.subject}
-                  <span className="block text-xs text-gray-500">{campaign.status}</span>
+                  <span className="block text-xs text-gray-500">
+                    {STATUS_LABELS[campaign.status] ?? campaign.status}
+                    {campaign.status === 'scheduled' && campaign.scheduled_at
+                      ? ` · ${formatDateTime(campaign.scheduled_at)}`
+                      : ''}
+                  </span>
                 </button>
               </li>
             ))}
@@ -338,8 +354,35 @@ const NewsletterAdminPage: React.FC = () => {
               </>
             )}
           </div>
-          {selectedId && (
+          {selectedId && selected && ['sending', 'sent'].includes(selected.status) && (
+            <div className="space-y-2 rounded-2xl border p-4 text-sm">
+              <p>
+                Κατάσταση: <strong>{STATUS_LABELS[selected.status]}</strong>
+                {selected.sent_at ? ` · ${formatDateTime(selected.sent_at)}` : ''}
+              </p>
+              {stats[selected.id] && (
+                <p>
+                  Στάλθηκαν {stats[selected.id].sent} · παραδόθηκαν {stats[selected.id].delivered} ·
+                  bounced {stats[selected.id].bounced}
+                </p>
+              )}
+              <Button
+                type="button"
+                variant="secondary"
+                className="sm:w-auto"
+                onClick={() => void load()}
+              >
+                Ανανέωση
+              </Button>
+            </div>
+          )}
+          {selectedId && (!selected || !['sending', 'sent'].includes(selected.status)) && (
             <div className="space-y-2 rounded-2xl border p-4">
+              {selected?.status === 'scheduled' && selected.scheduled_at && (
+                <p className="text-sm">
+                  Προγραμματισμένη για <strong>{formatDateTime(selected.scheduled_at)}</strong>
+                </p>
+              )}
               <label className="block text-sm font-bold">
                 Προγραμματισμός
                 <input
@@ -353,7 +396,11 @@ const NewsletterAdminPage: React.FC = () => {
                 type="button"
                 variant="secondary"
                 className="sm:w-auto"
-                onClick={() =>
+                onClick={() => {
+                  if (!scheduleAt) {
+                    setError('Διάλεξε ημερομηνία και ώρα.');
+                    return;
+                  }
                   void adminFetch(`/api/newsletter/admin/campaigns/${selectedId}/schedule`, {
                     method: 'POST',
                     body: JSON.stringify({
@@ -363,12 +410,36 @@ const NewsletterAdminPage: React.FC = () => {
                       scheduled_at: new Date(scheduleAt).toISOString(),
                     }),
                   })
-                    .then(() => setNotice('Η καμπάνια προγραμματίστηκε.'))
-                    .catch(() => setError('Ο προγραμματισμός απέτυχε.'))
-                }
+                    .then(() => {
+                      setNotice('Η καμπάνια προγραμματίστηκε.');
+                      void load();
+                    })
+                    .catch(() =>
+                      setError('Ο προγραμματισμός απέτυχε. Η ώρα πρέπει να είναι στο μέλλον.')
+                    );
+                }}
               >
                 Προγραμματισμός
               </Button>
+              {selected?.status === 'scheduled' && (
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="sm:w-auto"
+                  onClick={() =>
+                    void adminFetch(`/api/newsletter/admin/campaigns/${selectedId}/unschedule`, {
+                      method: 'POST',
+                    })
+                      .then(() => {
+                        setNotice('Ο προγραμματισμός ακυρώθηκε. Η καμπάνια είναι ξανά πρόχειρη.');
+                        void load();
+                      })
+                      .catch(() => setError('Η ακύρωση του προγραμματισμού απέτυχε.'))
+                  }
+                >
+                  Ακύρωση προγραμματισμού
+                </Button>
+              )}
               <Button
                 type="button"
                 className="sm:w-auto"
@@ -380,7 +451,10 @@ const NewsletterAdminPage: React.FC = () => {
                     method: 'POST',
                     body: JSON.stringify({ confirm: true, expected_recipients: count }),
                   })
-                    .then(() => setNotice('Η αποστολή ξεκίνησε.'))
+                    .then(() => {
+                      setNotice('Η αποστολή ξεκίνησε.');
+                      void load();
+                    })
                     .catch(() => setError('Η αποστολή δεν ξεκίνησε.'));
                 }}
               >

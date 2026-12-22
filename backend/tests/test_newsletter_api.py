@@ -8,6 +8,8 @@ from fastapi.testclient import TestClient
 
 import newsletter
 
+CAMPAIGN_ID = "5f0c2a8e-3b1d-4c7a-9e2f-1a2b3c4d5e6f"
+
 
 def _app() -> TestClient:
     app = FastAPI()
@@ -133,12 +135,94 @@ class NewsletterApiTest(unittest.TestCase):
 
         with patch.object(newsletter, "sb_select", side_effect=fake_select), patch.object(
             newsletter, "sb_insert"
-        ) as insert, patch.object(newsletter, "sb_patch", return_value=[]), patch.object(
+        ) as insert, patch.object(newsletter, "sb_patch", return_value=[campaign]), patch.object(
             newsletter, "send_resend_email"
         ) as send, patch.object(newsletter.time, "sleep", return_value=None):
             newsletter.queue_and_send("camp-1")
         insert.assert_not_called()
         send.assert_not_called()
+
+    def test_campaign_already_claimed_is_not_sent(self):
+        # Το PATCH με φίλτρο status δεν επιστρέφει γραμμή: άλλος worker την έχει ήδη πάρει.
+        with patch.object(newsletter, "sb_patch", return_value=[]) as patch_row, patch.object(
+            newsletter, "sb_select"
+        ) as select, patch.object(newsletter, "send_resend_email") as send:
+            newsletter.queue_and_send(CAMPAIGN_ID)
+        self.assertIn("status=in.(draft,scheduled)", patch_row.call_args_list[0].args[1])
+        select.assert_not_called()
+        send.assert_not_called()
+
+    def test_failed_send_returns_campaign_to_draft(self):
+        campaign = {"id": CAMPAIGN_ID, "subject": "Θέμα", "preheader": "", "content": {}, "status": "sending"}
+        with patch.object(newsletter, "sb_patch", return_value=[campaign]) as patch_row, patch.object(
+            newsletter, "sb_select", side_effect=RuntimeError("db down")
+        ):
+            newsletter.queue_and_send(CAMPAIGN_ID)
+        self.assertEqual(patch_row.call_args_list[-1].args[2], {"status": "draft"})
+
+    def _as_admin(self):
+        return patch.object(newsletter, "get_user_from_access_token", return_value={"email": "admin@example.test"})
+
+    def test_campaign_id_must_be_uuid(self):
+        with self._as_admin(), patch.object(newsletter, "sb_select") as select:
+            response = self.client.post(
+                "/api/newsletter/admin/campaigns/x%26status=eq.sent/preview",
+                headers={"Authorization": "Bearer admin-token"},
+            )
+        self.assertEqual(response.status_code, 404)
+        select.assert_not_called()
+
+    def test_schedule_rejects_past_date(self):
+        past = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+        with self._as_admin(), patch.object(newsletter, "sb_patch") as patch_row:
+            response = self.client.post(
+                f"/api/newsletter/admin/campaigns/{CAMPAIGN_ID}/schedule",
+                headers={"Authorization": "Bearer admin-token"},
+                json={"subject": "Θέμα", "scheduled_at": past},
+            )
+        self.assertEqual(response.status_code, 400)
+        patch_row.assert_not_called()
+
+    def test_schedule_only_touches_draft_or_scheduled(self):
+        future = (datetime.now(timezone.utc) + timedelta(days=1)).isoformat()
+        with self._as_admin(), patch.object(newsletter, "sb_patch", return_value=[{"id": CAMPAIGN_ID}]) as patch_row:
+            response = self.client.post(
+                f"/api/newsletter/admin/campaigns/{CAMPAIGN_ID}/schedule",
+                headers={"Authorization": "Bearer admin-token"},
+                json={"subject": "Θέμα", "scheduled_at": future},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("status=in.(draft,scheduled)", patch_row.call_args.args[1])
+        self.assertEqual(patch_row.call_args.args[2]["status"], "scheduled")
+
+    def test_unschedule_returns_to_draft(self):
+        with self._as_admin(), patch.object(newsletter, "sb_patch", return_value=[{"id": CAMPAIGN_ID}]) as patch_row:
+            response = self.client.post(
+                f"/api/newsletter/admin/campaigns/{CAMPAIGN_ID}/unschedule",
+                headers={"Authorization": "Bearer admin-token"},
+            )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(patch_row.call_args.args[2]["status"], "draft")
+
+    def test_unsubscribe_link_opened_in_browser_redirects_without_unsubscribing(self):
+        with patch.object(newsletter, "sb_patch") as patch_row:
+            response = self.client.get(
+                "/api/newsletter/unsubscribe?token=" + "c" * 24, follow_redirects=False
+            )
+        self.assertEqual(response.status_code, 303)
+        self.assertEqual(
+            response.headers["location"],
+            "https://www.technotes.gr/newsletter/unsubscribe?token=" + "c" * 24,
+        )
+        patch_row.assert_not_called()
+
+    def test_cron_requires_secret(self):
+        os.environ["NEWSLETTER_CRON_SECRET"] = "cron-secret"
+        try:
+            response = self.client.post("/api/newsletter/cron", headers={"X-Newsletter-Cron": "wrong"})
+        finally:
+            del os.environ["NEWSLETTER_CRON_SECRET"]
+        self.assertEqual(response.status_code, 401)
 
     def test_webhook_rejects_bad_signature(self):
         response = self.client.post("/api/newsletter/webhooks/resend", content=b"{}")

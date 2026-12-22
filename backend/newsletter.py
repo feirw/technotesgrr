@@ -15,10 +15,12 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import uuid
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable, Optional
 
 from fastapi import FastAPI, Header, HTTPException, Request
+from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, EmailStr, Field
 
 from newsletter_templates import (
@@ -56,6 +58,40 @@ def _now() -> datetime:
 
 def _iso(value: datetime) -> str:
     return value.astimezone(timezone.utc).isoformat()
+
+
+def campaign_uuid(value: str) -> str:
+    """Δέχεται μόνο UUID, ώστε το id να μη μπορεί να αλλάξει το φίλτρο του PostgREST."""
+    try:
+        return str(uuid.UUID(str(value)))
+    except (ValueError, TypeError, AttributeError) as exc:
+        raise HTTPException(status_code=404, detail="Η καμπάνια δεν βρέθηκε.") from exc
+
+
+def parse_schedule_time(value: str) -> datetime:
+    try:
+        parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
+    except (ValueError, AttributeError) as exc:
+        raise HTTPException(status_code=400, detail="Η ημερομηνία αποστολής δεν είναι έγκυρη.") from exc
+    if parsed.tzinfo is None:
+        raise HTTPException(status_code=400, detail="Η ημερομηνία αποστολής χρειάζεται ζώνη ώρας.")
+    if parsed <= _now() + timedelta(minutes=1):
+        raise HTTPException(status_code=400, detail="Η ημερομηνία αποστολής πρέπει να είναι στο μέλλον.")
+    return parsed
+
+
+def claim_campaign_for_sending(campaign_id: str) -> Optional[dict[str, Any]]:
+    """Περνά την καμπάνια σε sending μόνο αν είναι ακόμα draft ή scheduled.
+
+    Το φίλτρο στο PATCH κάνει την αλλαγή ατομική στη βάση, οπότε δύο workers
+    ή ένα cron μαζί με χειροκίνητη αποστολή δεν μπορούν να στείλουν δύο φορές.
+    """
+    rows = sb_patch(
+        "newsletter_campaigns",
+        f"?id=eq.{campaign_id}&status=in.(draft,scheduled)",
+        {"status": "sending"},
+    )
+    return rows[0] if rows else None
 
 
 def normalize_email(value: str) -> str:
@@ -315,81 +351,89 @@ def queue_and_send(campaign_id: str) -> None:
             return
         _sending_campaigns.add(campaign_id)
     try:
-        campaigns = sb_select("newsletter_campaigns", f"?id=eq.{campaign_id}&select=*")
-        if not campaigns:
+        campaign = claim_campaign_for_sending(campaign_id)
+        if not campaign:
             return
-        campaign = campaigns[0]
-        sb_patch("newsletter_campaigns", f"?id=eq.{campaign_id}", {"status": "sending"})
-        subscribers = sb_select("newsletter_subscribers", "?status=eq.active&select=*")
-        for subscriber in subscribers:
-            existing = sb_select(
-                "newsletter_deliveries",
-                f"?campaign_id=eq.{campaign_id}&subscriber_id=eq.{subscriber['id']}&select=*",
-            )
-            if existing and existing[0]["status"] in {"sent", "delivered", "bounced", "complained"}:
-                continue
-            if not existing:
-                try:
-                    sb_insert(
-                        "newsletter_deliveries",
-                        {
-                            "campaign_id": campaign_id,
-                            "subscriber_id": subscriber["id"],
-                            "status": "queued",
-                        },
-                    )
-                except HTTPException:
-                    continue
-            if not recipient_allowed(subscriber["email"]):
-                sb_patch(
-                    "newsletter_deliveries",
-                    f"?campaign_id=eq.{campaign_id}&subscriber_id=eq.{subscriber['id']}",
-                    {"status": "skipped", "error_detail": "recipient_restricted"},
-                )
-                continue
-            unsub_page, unsub_api = unsubscribe_links(subscriber["id"])
-            html, text = campaign_email(
-                subject=campaign["subject"],
-                preheader=campaign.get("preheader") or "",
-                content=campaign.get("content") or {},
-                unsubscribe_url=unsub_page,
-                first_name=subscriber.get("first_name"),
-                **brand_kwargs(),
-            )
-            last_error = None
-            message_id = ""
-            for _attempt in range(3):
-                try:
-                    message_id = send_resend_email(
-                        to_email=subscriber["email"],
-                        subject=campaign["subject"],
-                        html=html,
-                        text=text,
-                        unsubscribe_url=unsub_api,
-                    )
-                    last_error = None
-                    break
-                except Exception as exc:
-                    last_error = str(exc)
-                    time.sleep(1.5)
-            sb_patch(
-                "newsletter_deliveries",
-                f"?campaign_id=eq.{campaign_id}&subscriber_id=eq.{subscriber['id']}",
-                {
-                    "status": "sent" if not last_error else "failed",
-                    "provider_message_id": message_id or None,
-                    "error_detail": last_error,
-                },
-            )
-            time.sleep(SEND_PAUSE_SECONDS)
-        sb_patch(
-            "newsletter_campaigns",
-            f"?id=eq.{campaign_id}",
-            {"status": "sent", "sent_at": _iso(_now())},
-        )
+        try:
+            _deliver_campaign(campaign_id, campaign)
+        except Exception:
+            logger.exception("newsletter campaign send stopped early")
+            # Όσοι πήραν ήδη το email έχουν delivery με status sent, άρα μια νέα
+            # αποστολή συνεχίζει από εκεί που σταμάτησε χωρίς διπλά μηνύματα.
+            sb_patch("newsletter_campaigns", f"?id=eq.{campaign_id}", {"status": "draft"})
     finally:
         with _send_lock:
             _sending_campaigns.discard(campaign_id)
+
+
+def _deliver_campaign(campaign_id: str, campaign: dict[str, Any]) -> None:
+    subscribers = sb_select("newsletter_subscribers", "?status=eq.active&select=*")
+    for subscriber in subscribers:
+        existing = sb_select(
+            "newsletter_deliveries",
+            f"?campaign_id=eq.{campaign_id}&subscriber_id=eq.{subscriber['id']}&select=*",
+        )
+        if existing and existing[0]["status"] in {"sent", "delivered", "bounced", "complained"}:
+            continue
+        if not existing:
+            try:
+                sb_insert(
+                    "newsletter_deliveries",
+                    {
+                        "campaign_id": campaign_id,
+                        "subscriber_id": subscriber["id"],
+                        "status": "queued",
+                    },
+                )
+            except HTTPException:
+                continue
+        if not recipient_allowed(subscriber["email"]):
+            sb_patch(
+                "newsletter_deliveries",
+                f"?campaign_id=eq.{campaign_id}&subscriber_id=eq.{subscriber['id']}",
+                {"status": "skipped", "error_detail": "recipient_restricted"},
+            )
+            continue
+        unsub_page, unsub_api = unsubscribe_links(subscriber["id"])
+        html, text = campaign_email(
+            subject=campaign["subject"],
+            preheader=campaign.get("preheader") or "",
+            content=campaign.get("content") or {},
+            unsubscribe_url=unsub_page,
+            first_name=subscriber.get("first_name"),
+            **brand_kwargs(),
+        )
+        last_error = None
+        message_id = ""
+        for _attempt in range(3):
+            try:
+                message_id = send_resend_email(
+                    to_email=subscriber["email"],
+                    subject=campaign["subject"],
+                    html=html,
+                    text=text,
+                    unsubscribe_url=unsub_api,
+                )
+                last_error = None
+                break
+            except Exception as exc:
+                last_error = str(exc)
+                time.sleep(1.5)
+        sb_patch(
+            "newsletter_deliveries",
+            f"?campaign_id=eq.{campaign_id}&subscriber_id=eq.{subscriber['id']}",
+            {
+                "status": "sent" if not last_error else "failed",
+                "provider_message_id": message_id or None,
+                "error_detail": last_error,
+            },
+        )
+        time.sleep(SEND_PAUSE_SECONDS)
+    sb_patch(
+        "newsletter_campaigns",
+        f"?id=eq.{campaign_id}",
+        {"status": "sent", "sent_at": _iso(_now())},
+    )
 
 
 def register_newsletter_routes(app: FastAPI, enforce_rate_limit: Callable[..., None]) -> None:
@@ -495,6 +539,15 @@ def register_newsletter_routes(app: FastAPI, enforce_rate_limit: Callable[..., N
         sb_patch("newsletter_tokens", f"?id=eq.{row['id']}", {"used_at": _iso(_now())})
         return {"ok": True, "message": "Διαγράφηκες από το newsletter."}
 
+    @app.get("/api/newsletter/unsubscribe")
+    def unsubscribe_link(token: str = ""):
+        # Κάποιες εφαρμογές email ανοίγουν τον σύνδεσμο List-Unsubscribe στον browser.
+        # Δεν διαγράφουμε με GET (τα φίλτρα spam ανοίγουν συνδέσμους), στέλνουμε στη σελίδα επιβεβαίωσης.
+        target = f"{site_url()}/newsletter/unsubscribe"
+        if token:
+            target += f"?token={urllib.parse.quote(token)}"
+        return RedirectResponse(target, status_code=303)
+
     @app.post("/api/newsletter/unsubscribe")
     async def unsubscribe(request: Request, token: Optional[str] = None):
         body_token = token
@@ -558,6 +611,7 @@ def register_newsletter_routes(app: FastAPI, enforce_rate_limit: Callable[..., N
     @app.put("/api/newsletter/admin/campaigns/{campaign_id}")
     def update_campaign(campaign_id: str, payload: CampaignPayload, authorization: Optional[str] = Header(default=None)):
         require_admin(authorization)
+        campaign_id = campaign_uuid(campaign_id)
         rows = sb_select("newsletter_campaigns", f"?id=eq.{campaign_id}&select=*")
         if not rows:
             raise HTTPException(status_code=404, detail="Η καμπάνια δεν βρέθηκε.")
@@ -577,6 +631,7 @@ def register_newsletter_routes(app: FastAPI, enforce_rate_limit: Callable[..., N
     @app.post("/api/newsletter/admin/campaigns/{campaign_id}/preview")
     def preview_campaign(campaign_id: str, authorization: Optional[str] = Header(default=None)):
         require_admin(authorization)
+        campaign_id = campaign_uuid(campaign_id)
         rows = sb_select("newsletter_campaigns", f"?id=eq.{campaign_id}&select=*")
         if not rows:
             raise HTTPException(status_code=404, detail="Η καμπάνια δεν βρέθηκε.")
@@ -594,6 +649,7 @@ def register_newsletter_routes(app: FastAPI, enforce_rate_limit: Callable[..., N
     @app.post("/api/newsletter/admin/campaigns/{campaign_id}/test")
     def test_send(campaign_id: str, authorization: Optional[str] = Header(default=None)):
         require_admin(authorization)
+        campaign_id = campaign_uuid(campaign_id)
         target = test_email()
         if not target:
             raise HTTPException(status_code=400, detail="Δεν έχει οριστεί διεύθυνση δοκιμής.")
@@ -615,18 +671,42 @@ def register_newsletter_routes(app: FastAPI, enforce_rate_limit: Callable[..., N
     @app.post("/api/newsletter/admin/campaigns/{campaign_id}/schedule")
     def schedule_campaign(campaign_id: str, payload: CampaignPayload, authorization: Optional[str] = Header(default=None)):
         require_admin(authorization)
+        campaign_id = campaign_uuid(campaign_id)
         if not payload.scheduled_at:
             raise HTTPException(status_code=400, detail="Χρειάζεται ημερομηνία αποστολής.")
-        sb_patch(
+        when = parse_schedule_time(payload.scheduled_at)
+        updated = sb_patch(
             "newsletter_campaigns",
-            f"?id=eq.{campaign_id}",
-            {"status": "scheduled", "scheduled_at": payload.scheduled_at},
+            f"?id=eq.{campaign_id}&status=in.(draft,scheduled)",
+            {
+                "subject": payload.subject.strip(),
+                "preheader": payload.preheader.strip(),
+                "content": payload.content,
+                "status": "scheduled",
+                "scheduled_at": _iso(when),
+            },
         )
+        if not updated:
+            raise HTTPException(status_code=400, detail="Μπορείς να προγραμματίσεις μόνο πρόχειρη καμπάνια.")
+        return {"ok": True, "scheduled_at": _iso(when)}
+
+    @app.post("/api/newsletter/admin/campaigns/{campaign_id}/unschedule")
+    def unschedule_campaign(campaign_id: str, authorization: Optional[str] = Header(default=None)):
+        require_admin(authorization)
+        campaign_id = campaign_uuid(campaign_id)
+        updated = sb_patch(
+            "newsletter_campaigns",
+            f"?id=eq.{campaign_id}&status=eq.scheduled",
+            {"status": "draft", "scheduled_at": None},
+        )
+        if not updated:
+            raise HTTPException(status_code=400, detail="Η καμπάνια δεν είναι προγραμματισμένη.")
         return {"ok": True}
 
     @app.post("/api/newsletter/admin/campaigns/{campaign_id}/send")
     def send_campaign(campaign_id: str, payload: SendRequest, authorization: Optional[str] = Header(default=None)):
         require_admin(authorization)
+        campaign_id = campaign_uuid(campaign_id)
         if not payload.confirm:
             raise HTTPException(status_code=400, detail="Χρειάζεται ρητή επιβεβαίωση πριν την αποστολή.")
         active = sb_select("newsletter_subscribers", "?status=eq.active&select=id,email")
