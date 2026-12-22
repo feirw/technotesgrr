@@ -35,6 +35,7 @@ import MonthView from '@/features/planner2027/MonthView';
 import PanelliniesView from '@/features/planner2027/PanelliniesView';
 import HabitsView from '@/features/planner2027/HabitsView';
 import RewardsView from '@/features/planner2027/RewardsView';
+import ProgrammataDownloads from '@/features/planner2027/ProgrammataDownloads';
 import '@/features/planner2027/planner.css';
 
 type Tab = 'year' | 'month' | 'panellinies' | 'habits' | 'rewards';
@@ -194,6 +195,8 @@ const Planner2027Page: React.FC = () => {
     <PlannerContext.Provider value={ctx}>
       <div className="pp-root min-h-screen px-3 pb-16 pt-4 sm:px-6 sm:pt-6">
         <div className="mx-auto max-w-6xl">
+          <ProgrammataDownloads />
+
           {/* Hero */}
           <header className="pp-card relative mb-6 overflow-hidden p-5 sm:p-8">
             <div className="pointer-events-none absolute inset-0 opacity-70" aria-hidden>
