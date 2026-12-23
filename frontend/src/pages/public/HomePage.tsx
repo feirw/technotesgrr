@@ -382,7 +382,7 @@ const HomePage: React.FC = () => {
     <MotionConfig reducedMotion={isMobile ? 'always' : 'user'}>
       <div className="min-h-screen transition-colors duration-500 bg-[#fe89b4] dark:bg-[#41245c]">
         {/* 🚀 HERO SECTION 🚀 */}
-        <section className="relative flex min-h-[calc(100svh-5rem)] w-full items-center justify-center overflow-hidden md:min-h-[calc(100dvh-5rem)]">
+        <section className="relative flex min-h-[calc(100svh-5rem)] w-full items-center justify-center md:min-h-[calc(100dvh-5rem)]">
           <HeroBackground />
           <div className="container mx-auto px-4 sm:px-6 relative z-10 text-center py-16 sm:py-20 -translate-y-16 sm:-translate-y-24 md:-translate-y-28">
             <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-black mb-4 sm:mb-6 text-[#2d1c48] dark:text-[#f07f97] drop-shadow-lg leading-tight tracking-tight">

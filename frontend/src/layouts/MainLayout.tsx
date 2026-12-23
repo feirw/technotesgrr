@@ -439,7 +439,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
 
   return (
     <div
-      className={`min-h-screen overflow-x-hidden text-gray-900 dark:text-gray-100 flex flex-col ${
+      className={`relative isolate min-h-screen overflow-x-hidden text-gray-900 dark:text-gray-100 flex flex-col ${
         isHomePage
           ? 'bg-[#F1A3B5] dark:bg-[#2d1c48]'
           : isSchoolsPage || isAboutPage
@@ -723,8 +723,9 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       <main
         id="main-content"
         tabIndex={-1}
-        className="flex-grow relative z-10 pb-[env(safe-area-inset-bottom,0px)] pt-20 outline-none"
+        className="relative isolate flex-grow pb-[env(safe-area-inset-bottom,0px)] pt-20 outline-none"
       >
+        <Snowfall />
         {children}
       </main>
 
@@ -840,7 +841,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         </div>
       </footer>
 
-      <Snowfall />
       <CookieConsent />
     </div>
   );

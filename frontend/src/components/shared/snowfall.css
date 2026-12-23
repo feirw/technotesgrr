@@ -2,8 +2,38 @@
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 45;
+  z-index: 1;
   overflow: hidden;
+}
+
+#main-content
+  > :not(.snowfall)
+  :is(
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6,
+    p,
+    a,
+    button,
+    input,
+    select,
+    textarea,
+    label,
+    li,
+    img,
+    svg,
+    header,
+    nav,
+    form,
+    article
+  ),
+#main-content > :not(.snowfall) div[class*='rounded'],
+#main-content > :not(.snowfall) div[class*='shadow'] {
+  position: relative;
+  z-index: 2;
 }
 
 .snowfall-flake {
