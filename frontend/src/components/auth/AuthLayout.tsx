@@ -13,7 +13,13 @@ const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
           to="/"
           className="inline-flex items-center gap-3 self-start rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f07f97] focus-visible:ring-offset-2 focus-visible:ring-offset-[#ff97b2]"
         >
-          <img src="/images/brand/logo-80.webp" alt="" width={48} height={48} className="h-12 w-12" />
+          <img
+            src="/images/brand/logo-80.webp"
+            alt=""
+            width={48}
+            height={48}
+            className="h-12 w-12"
+          />
           <span className="text-xl font-black text-gray-900 dark:text-[#faf5ef]">{S.name}</span>
         </Link>
         <h2 className="mt-8 text-4xl xl:text-5xl font-black tracking-tight leading-tight text-gray-900 dark:text-[#faf5ef]">
@@ -39,7 +45,13 @@ const AuthLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 
       <div className="flex flex-col items-center justify-center">
         <Link to="/" className="lg:hidden mb-6 inline-flex items-center gap-2 rounded-xl">
-          <img src="/images/brand/logo-80.webp" alt="" width={40} height={40} className="h-10 w-10" />
+          <img
+            src="/images/brand/logo-80.webp"
+            alt=""
+            width={40}
+            height={40}
+            className="h-10 w-10"
+          />
           <span className="font-black text-gray-900 dark:text-[#faf5ef]">{S.name}</span>
         </Link>
         {children}

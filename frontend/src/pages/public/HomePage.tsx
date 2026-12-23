@@ -83,7 +83,11 @@ const featureCategoriesData: FeatureCategory[] = [
       { label: 'Σχολικά βιβλία', path: '/vivlia', iconSrc: MENU_ICONS.vivlia },
       { label: 'Χρονόμετρο μελέτης', path: '/study-timer', iconSrc: MENU_ICONS.studyTimer },
       { label: 'Planner 2027', path: '/planner-2027', iconSrc: MENU_ICONS.planner2027 },
-      { label: 'Παρακολούθηση ύλης', path: '/progress-tracker', iconSrc: MENU_ICONS.progressTracker },
+      {
+        label: 'Παρακολούθηση ύλης',
+        path: '/progress-tracker',
+        iconSrc: MENU_ICONS.progressTracker,
+      },
     ],
   },
   {
@@ -91,14 +95,30 @@ const featureCategoriesData: FeatureCategory[] = [
     desc: 'Οδηγός για σχολές, μόρια και τα επόμενα βήματα μετά τις εξετάσεις.',
     items: [
       { label: 'Σχολές', path: '/sxoles', iconSrc: MENU_ICONS.schools },
-      { label: 'Βάσεις Σχολών', path: '/ypologismos-morion', iconSrc: MENU_ICONS.ypologismosMorion },
+      {
+        label: 'Βάσεις Σχολών',
+        path: '/ypologismos-morion',
+        iconSrc: MENU_ICONS.ypologismosMorion,
+      },
       { label: 'Συντελεστές', path: '/syntelestes-sxolon', iconSrc: MENU_ICONS.syntelestesSxolon },
-      { label: 'Αντιστοιχίες Σχολών', path: '/antistoixies-sxolon', iconSrc: MENU_ICONS.antistixia },
+      {
+        label: 'Αντιστοιχίες Σχολών',
+        path: '/antistoixies-sxolon',
+        iconSrc: MENU_ICONS.antistixia,
+      },
       { label: 'Μετεγγραφές', path: '/meteggrafes', iconSrc: MENU_ICONS.meteggrafes },
-      { label: 'Μελλοντικές Καριέρες & Προσανατολισμός', path: '/prosanatolismos', iconSrc: MENU_ICONS.prosanatolismos },
-      { label: 'Προσανατολισμός Πληροφορικής', path: '/prosanatolismos-pliroforikis', iconSrc: MENU_ICONS.prosanatolismosPliroforikis },
+      {
+        label: 'Μελλοντικές Καριέρες & Προσανατολισμός',
+        path: '/prosanatolismos',
+        iconSrc: MENU_ICONS.prosanatolismos,
+      },
+      {
+        label: 'Προσανατολισμός Πληροφορικής',
+        path: '/prosanatolismos-pliroforikis',
+        iconSrc: MENU_ICONS.prosanatolismosPliroforikis,
+      },
       { label: 'ΣΑΕΚ', path: '/saek', iconSrc: MENU_ICONS.saek },
-      {label : 'Πρόβα Μηχανογραφικού', path: '/mixanografiko', iconSrc: MENU_ICONS.mixanografiko},
+      { label: 'Πρόβα Μηχανογραφικού', path: '/mixanografiko', iconSrc: MENU_ICONS.mixanografiko },
     ],
   },
 ];
@@ -136,13 +156,7 @@ interface SectionProps {
   children: React.ReactNode;
 }
 
-const Section: React.FC<SectionProps> = ({
-  id,
-  title,
-  subtitle,
-  className = '',
-  children,
-}) => (
+const Section: React.FC<SectionProps> = ({ id, title, subtitle, className = '', children }) => (
   <section
     id={id}
     className={`py-20 relative overflow-hidden ${className}`}
@@ -195,7 +209,12 @@ const CategoryCard: React.FC<FeatureCategory> = ({ title, desc, items }) => (
             rel="noopener noreferrer"
             className="flex flex-col items-center gap-2 rounded-2xl border border-[#f07f97]/25 dark:border-white/10 bg-coral-wash/60 dark:bg-white/5 hover:bg-[#f07f97]/15 dark:hover:bg-[#f07f97]/15 hover:border-[#f07f97] px-3 py-4 text-center transition-colors"
           >
-            <MenuIconImg src={item.iconSrc} className="w-10 h-10 sm:w-12 sm:h-12" loading="lazy" fetchPriority="low" />
+            <MenuIconImg
+              src={item.iconSrc}
+              className="w-10 h-10 sm:w-12 sm:h-12"
+              loading="lazy"
+              fetchPriority="low"
+            />
             <span className="text-base lg:text-sm font-bold text-gray-800 dark:text-gray-100 leading-tight">
               {item.label}
             </span>
@@ -370,11 +389,9 @@ const HomePage: React.FC = () => {
               Technotes
             </h1>
 
-            <p
-              className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-[#3a2658] dark:text-gray-200 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed"
-            >
-              Η <span className="font-bold text-[#2d1c48] dark:text-white">ιδανική πλατφόρμα</span> προετοιμασίας
-              για τις Πανελλήνιες Πληροφορικής, εντελώς{' '}
+            <p className="text-lg sm:text-xl md:text-2xl lg:text-3xl text-[#3a2658] dark:text-gray-200 mb-8 md:mb-12 max-w-3xl mx-auto leading-relaxed">
+              Η <span className="font-bold text-[#2d1c48] dark:text-white">ιδανική πλατφόρμα</span>{' '}
+              προετοιμασίας για τις Πανελλήνιες Πληροφορικής, εντελώς{' '}
               <span className="font-bold text-[#2d1c48] dark:text-white">ΔΩΡΕΑΝ!</span>
             </p>
 
@@ -442,7 +459,10 @@ const HomePage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex justify-center items-center gap-4 mt-10" aria-label="Πλοήγηση κριτικών">
+            <div
+              className="flex justify-center items-center gap-4 mt-10"
+              aria-label="Πλοήγηση κριτικών"
+            >
               <button
                 type="button"
                 onClick={goPrevReview}

@@ -22,9 +22,9 @@ const ASKISEIS: AskisiCategory[] = [
     title: 'ΘΕΜΑ Γ',
     items: [
       {
-        id: 'oles-oi-methodologies',
-        title: 'Όλες οι μεθοδολογίες',
-        path: '/pdfs/askiseis/thema-g-oles-oi-methodologies.pdf',
+        id: 'christougenniatiki',
+        title: 'Χριστουγεννιάτικη άσκηση',
+        path: '/pdfs/askiseis/thema-g-christougenniatiki.pdf',
       },
       {
         id: 'halloween',
@@ -119,7 +119,7 @@ const AskiseisPage: React.FC = () => {
 
   const category = useMemo(
     () => ASKISEIS.find((cat) => cat.id === categoryId) ?? ASKISEIS[0],
-    [categoryId],
+    [categoryId]
   );
   const selectedItem = category.items.find((item) => item.id === selectedId) ?? null;
 
@@ -151,7 +151,11 @@ const AskiseisPage: React.FC = () => {
     <div className="min-h-screen bg-gradient-to-br from-coral-wash via-white to-coral-wash dark:from-[#2d1c48] dark:via-[#2d1c48] dark:to-[#1a1028]">
       <header className="border-b border-[#f07f97]/35 dark:border-white/10 bg-white/90 dark:bg-[#3a2658]/90 backdrop-blur-md py-10 sm:py-12 px-4 sm:px-6">
         <div className="relative max-w-4xl mx-auto text-center">
-          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+          >
             <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-[#ff97b2]/15 dark:bg-white/10 mb-3">
               <MenuIconImg src={MENU_ICONS.askiseis} className="w-9 h-9" />
             </div>
@@ -199,7 +203,9 @@ const AskiseisPage: React.FC = () => {
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm mt-5 sm:mt-6">
             <div className="text-gray-600 dark:text-gray-400">
               {category.items.length === 1 ? 'Βρέθηκε' : 'Βρέθηκαν'}{' '}
-              <span className="font-bold text-coral-accent dark:text-coral-light">{category.items.length}</span>{' '}
+              <span className="font-bold text-coral-accent dark:text-coral-light">
+                {category.items.length}
+              </span>{' '}
               {categoryId === 'diagwnismata'
                 ? category.items.length === 1
                   ? 'διαγώνισμα'
@@ -210,7 +216,9 @@ const AskiseisPage: React.FC = () => {
               {selectedItem && (
                 <span className="ml-2">
                   • Επιλεγμένη:{' '}
-                  <span className="font-bold text-coral-accent dark:text-coral-light">{selectedItem.title}</span>
+                  <span className="font-bold text-coral-accent dark:text-coral-light">
+                    {selectedItem.title}
+                  </span>
                 </span>
               )}
             </div>

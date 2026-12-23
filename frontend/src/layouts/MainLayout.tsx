@@ -20,6 +20,7 @@ import { toggleTheme, getPreferredTheme, THEME_EVENT, type Theme } from '@/utils
 import { prefetchCriticalPrivateRoutes } from '@/routes/routes';
 import { getBackendUrlCandidates } from '@/utils/backendUrl';
 import CookieConsent from '@/components/shared/CookieConsent';
+import Snowfall from '@/components/shared/Snowfall';
 import { MENU_ICONS, MenuNavIcon, prefetchAllMenuIcons, prefetchMenuIcons } from '@/data/menuIcons';
 import { TERMS_LAST_UPDATED } from '@/data/legalDates';
 import { PREP_TOOLS } from '@/data/prepTools';
@@ -649,7 +650,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                           iconSrc={item.iconSrc}
                           onClick={closeMenu}
                           isActiveOverride={
-                            location.pathname === item.to || location.pathname.startsWith(`${item.to}/`)
+                            location.pathname === item.to ||
+                            location.pathname.startsWith(`${item.to}/`)
                           }
                         >
                           {item.label}
@@ -718,7 +720,11 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       </AnimatePresence>
 
       {/* Main Content */}
-      <main id="main-content" tabIndex={-1} className="flex-grow relative z-10 pb-[env(safe-area-inset-bottom,0px)] pt-20 outline-none">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-grow relative z-10 pb-[env(safe-area-inset-bottom,0px)] pt-20 outline-none"
+      >
         {children}
       </main>
 
@@ -834,6 +840,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         </div>
       </footer>
 
+      <Snowfall />
       <CookieConsent />
     </div>
   );
