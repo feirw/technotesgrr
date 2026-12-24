@@ -107,6 +107,11 @@ const MobileMenuSectionTitle: React.FC<{ children: React.ReactNode }> = ({ child
 const JUNIOR_MENU_ITEMS: MenuLinkItem[] = [
   { to: '/for-juniors/gymnasio', label: 'Γυμνάσιο', iconSrc: MENU_ICONS.gymnasio },
   { to: '/for-juniors/lykeio', label: 'Λύκειο', iconSrc: MENU_ICONS.lykeio },
+  {
+    to: '/alla-mathimata/algebra-gymnasiou',
+    label: 'Άλγεβρα Γυμνασίου',
+    iconSrc: MENU_ICONS.algebraGymnasiou,
+  },
 ];
 
 const PROJECT_MENU_ITEMS: MenuLinkItem[] = [
@@ -122,15 +127,6 @@ const PROJECT_MENU_ITEMS: MenuLinkItem[] = [
     iconSrc: MENU_ICONS.prosanatolismosPliroforikis,
   },
   { to: 'https://aeppmax.gr/', label: 'AEPP Max', iconSrc: MENU_ICONS.aeppMax },
-];
-
-const OTHER_LESSONS_MENU_ITEMS: MenuLinkItem[] = [
-<<<<<<< HEAD
-  { to: '/alla-mathimata/aoth', label: 'ΑΟΘ', iconSrc: MENU_ICONS.methodologies },
-=======
-  { to: '/alla-mathimata/aoth', label: 'ΑΟΘ' },
-  { to: '/alla-mathimata/algebra-gymnasiou', label: 'Άλγεβρα Γυμνασίου' },
->>>>>>> 2335e951fca031c439c4671ffe293d3426e81374
 ];
 
 const NavDropdown: React.FC<{
@@ -347,7 +343,9 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const isHomePage = location.pathname === '/';
   const isSchoolsPage = location.pathname === '/sxoles';
   const isAboutPage = location.pathname === '/about';
-  const isAothPage = location.pathname === '/alla-mathimata/aoth';
+  const isNotesPage =
+    location.pathname === '/alla-mathimata/aoth' ||
+    location.pathname === '/alla-mathimata/algebra-gymnasiou';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDark, setIsDark] = useState<boolean>(() => getPreferredTheme() === 'dark');
 
@@ -450,7 +448,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   return (
     <div
       className={`relative isolate overflow-x-hidden text-gray-900 dark:text-gray-100 flex flex-col ${
-        isAothPage ? 'h-[100dvh] overflow-hidden' : 'min-h-screen'
+        isNotesPage ? 'h-[100dvh] overflow-hidden' : 'min-h-screen'
       } ${
         isHomePage
           ? 'bg-[#F1A3B5] dark:bg-[#2d1c48]'
@@ -506,13 +504,13 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                 <>
                   <NavDropdown title="Προετοιμασία" items={PREP_MENU_ITEMS} to="/proetoimasia" />
                   <NavDropdown title="Σχολές" items={SCHOOLS_MENU_ITEMS} />
-                  <NavDropdown title="For Juniors" items={JUNIOR_MENU_ITEMS} to="/for-juniors" />
-                  <NavDropdown title="Projects" items={PROJECT_MENU_ITEMS} />
                   <NavDropdown
-                    title="Άλλα μαθήματα"
-                    items={OTHER_LESSONS_MENU_ITEMS}
+                    title="For Juniors"
+                    items={JUNIOR_MENU_ITEMS}
+                    to="/for-juniors"
                     activeFromItems
                   />
+                  <NavDropdown title="Projects" items={PROJECT_MENU_ITEMS} />
                 </>
               )}
               <NavButton to="/technotes-jump">technotes jump</NavButton>
@@ -702,13 +700,6 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                           </MobileNavButton>
                         )
                       )}
-
-                      <MobileMenuSectionTitle>Άλλα μαθήματα</MobileMenuSectionTitle>
-                      {OTHER_LESSONS_MENU_ITEMS.map((item) => (
-                        <MobileNavButton key={item.to} to={item.to} onClick={closeMenu}>
-                          {item.label}
-                        </MobileNavButton>
-                      ))}
                     </>
                   )}
 
@@ -748,7 +739,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         id="main-content"
         tabIndex={-1}
         className={
-          isAothPage
+          isNotesPage
             ? 'relative isolate flex min-h-0 flex-1 flex-col overflow-hidden pt-[4.5rem] outline-none sm:pt-[4.85rem]'
             : 'relative isolate flex-grow pb-[env(safe-area-inset-bottom,0px)] pt-20 outline-none'
         }
@@ -758,7 +749,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       </main>
 
       {/* Footer */}
-      {!isAothPage && (
+      {!isNotesPage && (
         <footer className="relative z-20 overflow-hidden border-0 bg-[#faf5ef] dark:bg-[#2d1c48]">
           <div className="relative container mx-auto px-4 sm:px-6 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 items-start w-full max-w-[100vw]">
             <motion.div {...fadeIn} className="text-center md:text-left md:pr-6">

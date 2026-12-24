@@ -111,7 +111,7 @@ const routes: RouteConfig[] = [
   },
   {
     path: '/alla-mathimata',
-    element: <Navigate to="/alla-mathimata/aoth" replace />,
+    element: <Navigate to="/alla-mathimata/algebra-gymnasiou" replace />,
   },
   {
     path: '/alla-mathimata/aoth',

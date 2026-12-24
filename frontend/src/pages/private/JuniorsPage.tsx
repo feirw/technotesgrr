@@ -95,6 +95,12 @@ const Landing: React.FC = () => (
             <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{level.description}</p>
           </Link>
         ))}
+        <Link to="/alla-mathimata/algebra-gymnasiou" className={card}>
+          <h2 className="text-2xl font-black">Άλγεβρα Γυμνασίου</h2>
+          <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
+            Άλγεβρα Α΄, Β΄ και Γ΄ Γυμνασίου σε ερωτήσεις και απαντήσεις.
+          </p>
+        </Link>
       </div>
     </div>
   </div>

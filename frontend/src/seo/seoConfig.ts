@@ -411,6 +411,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     ogImage: DEFAULT_OG_IMAGE_PATH,
     breadcrumbs: [
       { name: 'Αρχική', path: '/' },
+      { name: 'For Juniors', path: '/for-juniors' },
       { name: 'Άλγεβρα Γυμνασίου', path: '/alla-mathimata/algebra-gymnasiou' },
     ],
   },
@@ -545,6 +546,7 @@ const LOGIN_ONLY_PATHS = [
   '/online-mathimata',
   '/askiseis',
   '/alla-mathimata/aoth',
+  '/alla-mathimata/algebra-gymnasiou',
   '/methodologies',
   '/syntelestes-sxolon',
   '/saek',

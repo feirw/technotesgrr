@@ -169,7 +169,6 @@ svg text{font-family:Commissioner,sans-serif;fill:var(--ink)}
 .mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .mcard{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--card)}
 .mcard h4{margin:0 0 6px;color:var(--acct)}.mcard ul,.mcard ol{padding-left:20px;margin:6px 0}.mcard p{margin:6px 0}
-.ex .qn{background:var(--dk)}
 .foot{background:var(--tint);color:var(--mut);font-size:14px;padding-block:22px;margin-top:40px}
 @media print{.chnav,.tools,.known,.w .seg,.ctl{display:none}.qa{break-inside:avoid}.hero{background:#fff;color:#2d1c48}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
@@ -1639,7 +1638,12 @@ const route = () => {
   arts.forEach(a => a.hidden = a.id !== c);
   document.querySelectorAll('.chnav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + c));
   if (h.includes('-')) { const t = document.getElementById(h); if (t) t.scrollIntoView(); }
-  else { window.scrollTo(0, 0); }
+  else {
+    const top = () => window.scrollTo(0, 0);
+    top();
+    requestAnimationFrame(top);
+    setTimeout(top, 0);
+  }
 };
 addEventListener('hashchange', route);
 route();
