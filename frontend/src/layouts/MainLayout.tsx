@@ -124,7 +124,10 @@ const PROJECT_MENU_ITEMS: MenuLinkItem[] = [
   { to: 'https://aeppmax.gr/', label: 'AEPP Max', iconSrc: MENU_ICONS.aeppMax },
 ];
 
-const OTHER_LESSONS_MENU_ITEMS: MenuLinkItem[] = [{ to: '/alla-mathimata/aoth', label: 'ΑΟΘ' }];
+const OTHER_LESSONS_MENU_ITEMS: MenuLinkItem[] = [
+  { to: '/alla-mathimata/aoth', label: 'ΑΟΘ' },
+  { to: '/alla-mathimata/algebra-gymnasiou', label: 'Άλγεβρα Γυμνασίου' },
+];
 
 const NavDropdown: React.FC<{
   title: string;
