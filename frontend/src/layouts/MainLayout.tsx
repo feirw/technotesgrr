@@ -134,8 +134,10 @@ const NavDropdown: React.FC<{
   items: MenuLinkItem[];
   to?: string;
   activeFromItems?: boolean;
-}> = ({ title, items, to, activeFromItems = false }) => {
-  const [open, setOpen] = useState(false);
+  open: boolean;
+  onOpen: () => void;
+  onClose: () => void;
+}> = ({ title, items, to, activeFromItems = false, open, onOpen, onClose }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const sectionActive =
@@ -164,7 +166,13 @@ const NavDropdown: React.FC<{
     );
     if (itemTo.startsWith('http')) {
       return (
-        <a href={itemTo} target="_blank" rel="noopener noreferrer" className={className}>
+        <a
+          href={itemTo}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={className}
+          onClick={onClose}
+        >
           {content}
         </a>
       );
@@ -172,7 +180,10 @@ const NavDropdown: React.FC<{
     return (
       <button
         type="button"
-        onClick={() => navigate(itemTo)}
+        onClick={() => {
+          onClose();
+          navigate(itemTo);
+        }}
         onMouseEnter={() => onPrefetch?.()}
         className={className}
       >
@@ -182,13 +193,9 @@ const NavDropdown: React.FC<{
   };
 
   return (
-    <div
-      className="relative"
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
-    >
+    <div className="relative" onMouseEnter={onOpen} onMouseLeave={onClose}>
       {to ? (
-        <NavLink to={to} className={triggerClass}>
+        <NavLink to={to} className={triggerClass} onClick={onClose}>
           {title}
           <ChevronDown className="w-4 h-4" />
         </NavLink>
@@ -198,22 +205,19 @@ const NavDropdown: React.FC<{
           <ChevronDown className="w-4 h-4" />
         </button>
       )}
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] bg-white dark:bg-[#3a2658] rounded-2xl shadow-2xl border border-coral-accent/15 dark:border-white/10 p-3 z-50"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-          >
-            <div className="flex flex-col gap-1">
-              {items.map((item) => (
-                <LinkItem key={item.to} {...item} />
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {open && (
+        <motion.div
+          className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] bg-white dark:bg-[#3a2658] rounded-2xl shadow-2xl border border-coral-accent/15 dark:border-white/10 p-3 z-50"
+          initial={{ opacity: 0, y: -10 }}
+          animate={{ opacity: 1, y: 0 }}
+        >
+          <div className="flex flex-col gap-1">
+            {items.map((item) => (
+              <LinkItem key={item.to} {...item} />
+            ))}
+          </div>
+        </motion.div>
+      )}
     </div>
   );
 };
@@ -347,6 +351,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
     location.pathname === '/alla-mathimata/aoth' ||
     location.pathname === '/alla-mathimata/algebra-gymnasiou';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [openDesktopMenu, setOpenDesktopMenu] = useState<string | null>(null);
   const [isDark, setIsDark] = useState<boolean>(() => getPreferredTheme() === 'dark');
 
   // Το θέμα αλλάζει και από τη σελίδα λογαριασμού: το κουμπί εδώ μένει συγχρονισμένο.
@@ -360,6 +365,10 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const currentYear = useMemo(() => new Date().getFullYear(), []);
 
   const closeMenu = () => setIsMenuOpen(false);
+
+  useEffect(() => {
+    setOpenDesktopMenu(null);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (isMenuOpen) prefetchAllMenuIcons();
@@ -502,15 +511,43 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
               <NavButton to="/">Αρχική</NavButton>
               {user && (
                 <>
-                  <NavDropdown title="Προετοιμασία" items={PREP_MENU_ITEMS} to="/proetoimasia" />
-                  <NavDropdown title="Σχολές" items={SCHOOLS_MENU_ITEMS} />
+                  <NavDropdown
+                    title="Προετοιμασία"
+                    items={PREP_MENU_ITEMS}
+                    to="/proetoimasia"
+                    open={openDesktopMenu === 'prep'}
+                    onOpen={() => setOpenDesktopMenu('prep')}
+                    onClose={() => setOpenDesktopMenu((current) => (current === 'prep' ? null : current))}
+                  />
+                  <NavDropdown
+                    title="Σχολές"
+                    items={SCHOOLS_MENU_ITEMS}
+                    open={openDesktopMenu === 'schools'}
+                    onOpen={() => setOpenDesktopMenu('schools')}
+                    onClose={() =>
+                      setOpenDesktopMenu((current) => (current === 'schools' ? null : current))
+                    }
+                  />
                   <NavDropdown
                     title="For Juniors"
                     items={JUNIOR_MENU_ITEMS}
                     to="/for-juniors"
                     activeFromItems
+                    open={openDesktopMenu === 'juniors'}
+                    onOpen={() => setOpenDesktopMenu('juniors')}
+                    onClose={() =>
+                      setOpenDesktopMenu((current) => (current === 'juniors' ? null : current))
+                    }
                   />
-                  <NavDropdown title="Projects" items={PROJECT_MENU_ITEMS} />
+                  <NavDropdown
+                    title="Projects"
+                    items={PROJECT_MENU_ITEMS}
+                    open={openDesktopMenu === 'projects'}
+                    onOpen={() => setOpenDesktopMenu('projects')}
+                    onClose={() =>
+                      setOpenDesktopMenu((current) => (current === 'projects' ? null : current))
+                    }
+                  />
                 </>
               )}
               <NavButton to="/technotes-jump">technotes jump</NavButton>
