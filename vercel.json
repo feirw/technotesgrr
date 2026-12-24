@@ -132,7 +132,7 @@
           "destination": "https://technotesgrr.onrender.com/api/:path*"
         },
         {
-          "source": "/((?!api/|pdfs/|assets/).*)",
+          "source": "/((?!api/|pdfs/|assets/|alla-mathimata/.+\\.html).*)",
           "destination": "/index.html"
         }
       ]

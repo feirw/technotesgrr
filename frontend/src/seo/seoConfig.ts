@@ -47,7 +47,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     title: 'Πληροφορική Πανελλήνιες | Δωρεάν Quiz, Flashcards, Παλιά Θέματα',
     ogTitle: 'technotesgr',
     description:
-      'Δωρεάν προετοιμασία Πανελληνίων Πληροφορικής: quiz, flashcards, δομές δεδομένων, αλγόριθμοι, παλιά θέματα, ασκήσεις και οπτικοποιήσεις για Γ\' Λυκείου.',
+      "Δωρεάν προετοιμασία Πανελληνίων Πληροφορικής: quiz, flashcards, δομές δεδομένων, αλγόριθμοι, παλιά θέματα, ασκήσεις και οπτικοποιήσεις για Γ' Λυκείου.",
     ogImage: '/og/default.png',
     includeCourseSchema: true,
     faq: 'home',
@@ -222,7 +222,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     slug: 'paliathemata',
     title: 'Παλιά Θέματα Πληροφορικής | Πανελλήνιες',
     description:
-      'Παλιά θέματα Πανελληνίων Πληροφορικής με λύσεις: θεωρία, αλγόριθμοι, δομές δεδομένων και ασκήσεις για Γ\' Λυκείου.',
+      "Παλιά θέματα Πανελληνίων Πληροφορικής με λύσεις: θεωρία, αλγόριθμοι, δομές δεδομένων και ασκήσεις για Γ' Λυκείου.",
     ogImage: og('paliathemata'),
     includeCourseSchema: true,
     breadcrumbs: [
@@ -344,7 +344,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     slug: 'askiseis',
     title: 'Ασκήσεις Πληροφορικής | Πανελλήνιες',
     description:
-      'Ασκήσεις Πληροφορικής Γ\' Λυκείου για Πανελλήνιες: θέματα Γ σε ΓΛΩΣΣΑ, με εκφώνηση σε PDF.',
+      "Ασκήσεις Πληροφορικής Γ' Λυκείου για Πανελλήνιες: θέματα Γ σε ΓΛΩΣΣΑ, με εκφώνηση σε PDF.",
     ogImage: '/og/default.png',
     includeCourseSchema: true,
     breadcrumbs: [
@@ -395,7 +395,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     slug: 'aoth',
     title: 'ΑΟΘ σε ερωτήσεις και απαντήσεις | Technotes',
     description:
-      'Αρχές Οικονομικής Θεωρίας Γ\' Λυκείου: η εξεταστέα ύλη σε ερωτήσεις και απαντήσεις, με διαδραστικά γραφήματα, Σ/Λ και θέματα εξετάσεων.',
+      "Αρχές Οικονομικής Θεωρίας Γ' Λυκείου: η εξεταστέα ύλη σε ερωτήσεις και απαντήσεις, με διαδραστικά γραφήματα, Σ/Λ και θέματα εξετάσεων.",
     ogImage: DEFAULT_OG_IMAGE_PATH,
     breadcrumbs: [
       { name: 'Αρχική', path: '/' },
@@ -407,7 +407,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     slug: 'vivlia',
     title: 'Σχολικά Βιβλία Πληροφορικής | Technotes',
     description:
-      'Σχολικά βιβλία ΑΕΠΠ και Πληροφορικής Γ\' Λυκείου σε online προβολή: βιβλίο μαθητή, συμπληρωματικό υλικό και εξεταστέα ύλη 2027.',
+      "Σχολικά βιβλία ΑΕΠΠ και Πληροφορικής Γ' Λυκείου σε online προβολή: βιβλίο μαθητή, συμπληρωματικό υλικό και εξεταστέα ύλη 2027.",
     ogImage: og('vivlia'),
     breadcrumbs: [
       { name: 'Αρχική', path: '/' },
@@ -466,7 +466,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     path: '/sygkrisi-mathimaton',
     slug: 'sygkrisi-mathimaton',
     title: 'Σύγκριση Μαθημάτων Σχολών | Technotes',
-    description: 'Σύγκριση εξεταζόμενων μαθημάτων και προγραμμάτων σπουδών σχολών 4ου επιστημονικού πεδίου.',
+    description:
+      'Σύγκριση εξεταζόμενων μαθημάτων και προγραμμάτων σπουδών σχολών 4ου επιστημονικού πεδίου.',
     ogImage: og('sygkrisi-mathimaton'),
     noindex: true,
   },
@@ -506,7 +507,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
   ...authSeo(
     '/newsletter/unsubscribe',
     'newsletter-unsubscribe',
-    'Διαγραφή από το newsletter | Technotes',
+    'Διαγραφή από το newsletter | Technotes'
   ),
   ...authSeo('/newsletter-admin', 'newsletter-admin', 'Newsletter | Technotes'),
 };
@@ -531,6 +532,7 @@ const LOGIN_ONLY_PATHS = [
   '/progress-tracker',
   '/online-mathimata',
   '/askiseis',
+  '/alla-mathimata/aoth',
   '/methodologies',
   '/syntelestes-sxolon',
   '/saek',
@@ -606,7 +608,4 @@ export const SITEMAP_PATHS = Object.values(PAGE_SEO)
   .filter((page) => !page.noindex)
   .map((page) => page.path);
 
-export const ALL_OG_PAGES = [
-  ...Object.values(PAGE_SEO),
-  NOT_FOUND_SEO,
-];
+export const ALL_OG_PAGES = [...Object.values(PAGE_SEO), NOT_FOUND_SEO];

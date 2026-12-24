@@ -109,6 +109,10 @@ const routes: RouteConfig[] = [
     element: protect(<GloglossaEmbedPage />),
   },
   {
+    path: '/alla-mathimata',
+    element: <Navigate to="/alla-mathimata/aoth" replace />,
+  },
+  {
     path: '/alla-mathimata/aoth',
     element: protect(<AothPage />),
   },

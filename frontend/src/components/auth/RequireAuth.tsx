@@ -16,7 +16,7 @@ const RequireAuth: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   }
 
   if (!user) {
-    const target = `${location.pathname}${location.search}`;
+    const target = `${location.pathname}${location.search}${location.hash}`;
     return <Navigate to={`/login?redirect=${encodeURIComponent(target)}`} replace />;
   }
 
