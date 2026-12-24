@@ -402,6 +402,18 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       { name: 'ΑΟΘ', path: '/alla-mathimata/aoth' },
     ],
   },
+  '/alla-mathimata/algebra-gymnasiou': {
+    path: '/alla-mathimata/algebra-gymnasiou',
+    slug: 'algebra-gymnasiou',
+    title: 'Άλγεβρα Γυμνασίου σε ερωτήσεις και απαντήσεις | Technotes',
+    description:
+      'Άλγεβρα Α\', Β\' και Γ\' Γυμνασίου σε ερωτήσεις και απαντήσεις, με διαδραστικά, Σ/Λ και λυμένες ασκήσεις.',
+    ogImage: DEFAULT_OG_IMAGE_PATH,
+    breadcrumbs: [
+      { name: 'Αρχική', path: '/' },
+      { name: 'Άλγεβρα Γυμνασίου', path: '/alla-mathimata/algebra-gymnasiou' },
+    ],
+  },
   '/vivlia': {
     path: '/vivlia',
     slug: 'vivlia',
