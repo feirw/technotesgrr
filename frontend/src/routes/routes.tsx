@@ -27,6 +27,7 @@ const LearnGlossaPage = lazy(() => import('@/pages/public/LearnGlossaPage'));
 const AskiseisPage = lazy(() => import('@/pages/public/AskiseisPage'));
 const CommunityPage = lazy(() => import('@/pages/public/CommunityPage'));
 const TechnotesJumpPage = lazy(() => import('@/pages/public/TechnotesJumpPage'));
+const AothPage = lazy(() => import('@/pages/public/AothPage'));
 
 // User Pages (Protected)
 const loadQuizPage = () => import('@/pages/private/QuizPage');
@@ -106,6 +107,10 @@ const routes: RouteConfig[] = [
   {
     path: '/gloglossa',
     element: protect(<GloglossaEmbedPage />),
+  },
+  {
+    path: '/alla-mathimata/aoth',
+    element: protect(<AothPage />),
   },
   {
     path: '/learn-glossa',

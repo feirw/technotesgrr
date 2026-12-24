@@ -124,6 +124,8 @@ const PROJECT_MENU_ITEMS: MenuLinkItem[] = [
   { to: 'https://aeppmax.gr/', label: 'AEPP Max', iconSrc: MENU_ICONS.aeppMax },
 ];
 
+const OTHER_LESSONS_MENU_ITEMS: MenuLinkItem[] = [{ to: '/alla-mathimata/aoth', label: 'ΑΟΘ' }];
+
 const NavDropdown: React.FC<{
   title: string;
   items: MenuLinkItem[];
@@ -496,6 +498,11 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                   <NavDropdown title="Σχολές" items={SCHOOLS_MENU_ITEMS} />
                   <NavDropdown title="For Juniors" items={JUNIOR_MENU_ITEMS} to="/for-juniors" />
                   <NavDropdown title="Projects" items={PROJECT_MENU_ITEMS} />
+                  <NavDropdown
+                    title="Άλλα μαθήματα"
+                    items={OTHER_LESSONS_MENU_ITEMS}
+                    activeFromItems
+                  />
                 </>
               )}
               <NavButton to="/technotes-jump">technotes jump</NavButton>
@@ -685,6 +692,13 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                           </MobileNavButton>
                         )
                       )}
+
+                      <MobileMenuSectionTitle>Άλλα μαθήματα</MobileMenuSectionTitle>
+                      {OTHER_LESSONS_MENU_ITEMS.map((item) => (
+                        <MobileNavButton key={item.to} to={item.to} onClick={closeMenu}>
+                          {item.label}
+                        </MobileNavButton>
+                      ))}
                     </>
                   )}
 

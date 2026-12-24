@@ -390,6 +390,18 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       { name: 'ΣΑΕΚ', path: '/saek' },
     ],
   },
+  '/alla-mathimata/aoth': {
+    path: '/alla-mathimata/aoth',
+    slug: 'aoth',
+    title: 'ΑΟΘ σε ερωτήσεις και απαντήσεις | Technotes',
+    description:
+      'Αρχές Οικονομικής Θεωρίας Γ\' Λυκείου: η εξεταστέα ύλη σε ερωτήσεις και απαντήσεις, με διαδραστικά γραφήματα, Σ/Λ και θέματα εξετάσεων.',
+    ogImage: DEFAULT_OG_IMAGE_PATH,
+    breadcrumbs: [
+      { name: 'Αρχική', path: '/' },
+      { name: 'ΑΟΘ', path: '/alla-mathimata/aoth' },
+    ],
+  },
   '/vivlia': {
     path: '/vivlia',
     slug: 'vivlia',
