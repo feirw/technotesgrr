@@ -5,7 +5,7 @@ import {
   hasPendingRecoveryRequest,
   readEmailLink,
   readLinkNotice,
-} from '@/lib/auth/authService';
+} from '@/lib/auth/authSession';
 
 /**
  * Το Supabase, αν το redirect δεν είναι στη λίστα, αφήνει τον χρήστη στην αρχική

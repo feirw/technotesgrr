@@ -3,8 +3,9 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, LogIn, LogOut, UserPlus, UserRound } from 'lucide-react';
 import { AUTH_STRINGS } from '@/data/authStrings';
-import { logout } from '@/lib/auth/authService';
 import { useAuth } from '@/context/AuthContext';
+
+const logout = () => import('@/lib/auth/authService').then((mod) => mod.logout());
 
 const N = AUTH_STRINGS.nav;
 

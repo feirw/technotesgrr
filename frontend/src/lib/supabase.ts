@@ -1,4 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
+import { AUTH_STORAGE_KEY } from '@/lib/auth/authSession';
 
 type SupabaseEnvKey = 'VITE_SUPABASE_URL' | 'VITE_SUPABASE_ANON_KEY';
 
@@ -29,7 +30,7 @@ if (!isSupabaseConfigured) {
 }
 
 /** Κλειδί στο storage όπου το Supabase αποθηκεύει το session (το διαβάζουμε και συγχρονισμένα). */
-export const AUTH_STORAGE_KEY = 'technotes-auth';
+export { AUTH_STORAGE_KEY };
 
 const REMEMBER_FLAG = 'technotes_auth_remember';
 

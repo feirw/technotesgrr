@@ -22,7 +22,22 @@
   animation-name: snowfall-fall;
   animation-timing-function: linear;
   animation-iteration-count: infinite;
-  will-change: transform;
+}
+
+@media (max-width: 767px) {
+  .snowfall-flake {
+    text-shadow: 0 0 1px rgba(70, 40, 95, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall {
+    display: none;
+  }
+}
+
+body.snow-paused .snowfall-flake {
+  animation-play-state: paused;
 }
 
 .dark .snowfall-flake {
@@ -36,11 +51,5 @@
   }
   100% {
     transform: translate3d(var(--snowfall-drift, 12px), 115vh, 0) rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .snowfall {
-    display: none;
   }
 }

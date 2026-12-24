@@ -146,6 +146,9 @@ export default defineConfig({
             if (normalized.includes('/node_modules/lucide-react/')) {
               return 'lucide_vendor';
             }
+            if (normalized.includes('/node_modules/@supabase/')) {
+              return 'supabase_vendor';
+            }
             if (
               normalized.includes('/node_modules/react-pdf/') ||
               normalized.includes('/node_modules/pdfjs-dist/')

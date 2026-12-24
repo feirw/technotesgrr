@@ -4,6 +4,32 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Πληροφορική Πανελλήνιες | Δωρεάν Quiz, Flashcards, Παλιά Θέματα</title>
+    <script>
+      (function () {
+        var dark = false;
+        try {
+          dark = localStorage.getItem('theme') === 'dark';
+        } catch (e) {}
+        if (dark) document.documentElement.classList.add('dark');
+        var tone = dark ? 'dark' : 'light';
+        var link = document.createElement('link');
+        link.rel = 'preload';
+        link.as = 'image';
+        link.type = 'image/avif';
+        link.href = '/images/home%20page/pixel-bg-' + tone + '-828.avif';
+        link.setAttribute(
+          'imagesrcset',
+          '/images/home%20page/pixel-bg-' +
+            tone +
+            '-828.avif 828w, /images/home%20page/pixel-bg-' +
+            tone +
+            '-1600.avif 1600w'
+        );
+        link.setAttribute('imagesizes', '100vw');
+        link.fetchPriority = 'high';
+        document.head.appendChild(link);
+      })();
+    </script>
 
     <link rel="icon" href="/favicon.ico?v=5" type="image/x-icon" sizes="any" />
     <link rel="icon" href="/favicon.png?v=5" type="image/png" sizes="32x32" />
@@ -60,14 +86,7 @@
     <meta name="twitter:image:alt" content="technotesgr" />
     <!-- seo:end -->
 
-    <!-- LCP: preload mobile hero before JS boots (light theme = PageSpeed default) -->
-    <link
-      rel="preload"
-      as="image"
-      type="image/png"
-      href="/images/home%20page/pixel-bg-light-4k.png"
-      fetchpriority="high"
-    />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/Manrope.woff2" crossorigin />
     <!-- Nav pixel icons (WebP 96×96, ~3 KB each) -->
     <link rel="preload" as="image" type="image/webp" href="/images/brand/logo-80.webp" fetchpriority="high" />
   </head>

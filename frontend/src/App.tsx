@@ -6,7 +6,7 @@ import NativeAppBridge from '@/components/shared/NativeAppBridge';
 import SeoHead from '@/seo/SeoHead';
 import AnalyticsTracker from '@/components/shared/AnalyticsTracker';
 import AuthEmailLinkHandler from '@/components/auth/AuthEmailLinkHandler';
-import { isPasswordRecoveryPending } from '@/lib/auth/authService';
+import { isPasswordRecoveryPending } from '@/lib/auth/authSession';
 import routes, { RouteConfig } from './routes/routes';
 
 const RecoveryGate: React.FC = () => {

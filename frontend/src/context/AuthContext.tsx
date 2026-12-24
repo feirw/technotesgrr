@@ -1,15 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { AUTH_STRINGS } from '@/data/authStrings';
-import {
-  AuthError,
-  login as loginRequest,
-  logout as logoutRequest,
-  readStoredUser,
-  signup as signupRequest,
-  toAuthUser,
-  type AuthUser,
-} from '@/lib/auth/authService';
-import { supabase } from '@/lib/supabase';
+import { readStoredUser, toAuthUser, type AuthUser } from '@/lib/auth/authSession';
 
 export type { AuthUser };
 
@@ -39,10 +30,11 @@ const sameUser = (a: AuthUser | null, b: AuthUser | null) =>
     a.providers.join(',') === b.providers.join(','));
 
 /** Μετατρέπει τα AuthError σε Error με το ελληνικό μήνυμα (για οθόνες που δείχνουν `error.message`). */
-async function withMessage<T>(run: () => Promise<T>): Promise<T> {
+async function withMessage<T>(run: () => Promise<T>): Promise<void> {
   try {
-    return await run();
+    await run();
   } catch (err) {
+    const { AuthError } = await import('@/lib/auth/authService');
     const code = err instanceof AuthError ? err.code : 'unknown';
     throw new Error(AUTH_STRINGS.errors[code]);
   }
@@ -54,19 +46,37 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Μην καλείς άλλες μεθόδους του supabase.auth μέσα στο callback (κίνδυνος deadlock) — μόνο setState.
-    const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-      const next = session?.user ? toAuthUser(session.user) : null;
-      // Σταθερή ταυτότητα αντικειμένου: τα refresh/focus events δεν πρέπει να ξανατρέχουν effects.
-      setUser((prev) => (sameUser(prev, next) ? prev : next));
-      setIsLoading(false);
-    });
-    return () => data.subscription.unsubscribe();
+    let cancelled = false;
+    let unsubscribe: (() => void) | undefined;
+
+    const start = () => {
+      void import('@/lib/supabase').then(({ supabase }) => {
+        if (cancelled) return;
+        // Μην καλείς άλλες μεθόδους του supabase.auth μέσα στο callback (κίνδυνος deadlock) — μόνο setState.
+        const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+          const next = session?.user ? toAuthUser(session.user) : null;
+          // Σταθερή ταυτότητα αντικειμένου: τα refresh/focus events δεν πρέπει να ξανατρέχουν effects.
+          setUser((prev) => (sameUser(prev, next) ? prev : next));
+          setIsLoading(false);
+        });
+        unsubscribe = () => data.subscription.unsubscribe();
+      });
+    };
+
+    // Μετά το πρώτο paint: η αρχική δεν περιμένει το Supabase για να δείξει το hero.
+    const frame = window.requestAnimationFrame(start);
+
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(frame);
+      unsubscribe?.();
+    };
   }, []);
 
   const login = useCallback(
     (email: string, password: string, rememberMe: boolean) =>
       withMessage(async () => {
+        const { login: loginRequest } = await import('@/lib/auth/authService');
         await loginRequest({ email, password, remember: rememberMe });
       }),
     []
@@ -75,12 +85,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const register = useCallback(
     (name: string, email: string, password: string) =>
       withMessage(async () => {
+        const { signup: signupRequest } = await import('@/lib/auth/authService');
         await signupRequest({ name, email, password });
       }),
     []
   );
 
-  const logout = useCallback(() => withMessage(logoutRequest), []);
+  const logout = useCallback(
+    () =>
+      withMessage(async () => {
+        const { logout: logoutRequest } = await import('@/lib/auth/authService');
+        await logoutRequest();
+      }),
+    []
+  );
 
   const value = useMemo(
     () => ({ user, isLoading, login, register, logout }),

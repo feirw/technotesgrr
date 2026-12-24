@@ -647,6 +647,26 @@ def _public_quiz_question(question: dict) -> dict:
 
 # ── Quiz ──────────────────────────────────────────────────────────────────────
 
+_STUDY_CACHE_TTL_SECONDS = 60
+_study_cache: dict[str, tuple[float, Any]] = {}
+
+
+def _study_cache_get(key: str) -> Any | None:
+    cached = _study_cache.get(key)
+    if not cached:
+        return None
+    expires_at, value = cached
+    if expires_at < time.time():
+        _study_cache.pop(key, None)
+        return None
+    return value
+
+
+def _study_cache_set(key: str, value: Any) -> Any:
+    _study_cache[key] = (time.time() + _STUDY_CACHE_TTL_SECONDS, value)
+    return value
+
+
 @app.get("/api/quiz/questions")
 def get_quiz_questions(
     response: Response,
@@ -655,15 +675,22 @@ def get_quiz_questions(
     offset: int = Query(default=0, ge=0),
 ):
     try:
-        paginated, has_more = get_quizzes_page(limit=limit, offset=offset, chapter=chapter)
+        cache_key = f"quiz:{chapter}:{limit}:{offset}"
+        cached = _study_cache_get(cache_key)
+        if cached is None:
+            paginated, has_more = get_quizzes_page(limit=limit, offset=offset, chapter=chapter)
+            cached = _study_cache_set(
+                cache_key,
+                {
+                    "questions": [_public_quiz_question(row) for row in paginated],
+                    "total": None,
+                    "limit": limit,
+                    "offset": offset,
+                    "has_more": has_more,
+                },
+            )
         response.headers["Cache-Control"] = "public, max-age=30, stale-while-revalidate=120"
-        return {
-            "questions": [_public_quiz_question(row) for row in paginated],
-            "total": None,
-            "limit": limit,
-            "offset": offset,
-            "has_more": has_more,
-        }
+        return cached
     except Exception:
         logger.exception("get_quiz_questions failed")
         raise HTTPException(status_code=500, detail=INTERNAL_ERROR_DETAIL)
@@ -672,9 +699,16 @@ def get_quiz_questions(
 @app.get("/api/quiz/questions/{chapter}")
 def get_quiz_questions_by_chapter(chapter: str, response: Response):
     try:
-        questions, _ = get_quizzes_page(limit=5000, offset=0, chapter=chapter)
+        cache_key = f"quiz-chapter:{chapter}"
+        cached = _study_cache_get(cache_key)
+        if cached is None:
+            questions, _ = get_quizzes_page(limit=5000, offset=0, chapter=chapter)
+            cached = _study_cache_set(
+                cache_key,
+                {"questions": [_public_quiz_question(row) for row in questions], "chapter": chapter},
+            )
         response.headers["Cache-Control"] = "public, max-age=30, stale-while-revalidate=120"
-        return {"questions": [_public_quiz_question(row) for row in questions], "chapter": chapter}
+        return cached
     except Exception:
         logger.exception("get_quiz_questions_by_chapter failed")
         raise HTTPException(status_code=500, detail=INTERNAL_ERROR_DETAIL)
@@ -739,15 +773,22 @@ def get_flashcards(
     offset: int = Query(default=0, ge=0),
 ):
     try:
-        flashcards, has_more = get_flashcards_page(limit=limit, offset=offset, chapter=chapter)
+        cache_key = f"flashcards:{chapter}:{limit}:{offset}"
+        cached = _study_cache_get(cache_key)
+        if cached is None:
+            flashcards, has_more = get_flashcards_page(limit=limit, offset=offset, chapter=chapter)
+            cached = _study_cache_set(
+                cache_key,
+                {
+                    "flashcards": flashcards,
+                    "total": None,
+                    "limit": limit,
+                    "offset": offset,
+                    "has_more": has_more,
+                },
+            )
         response.headers["Cache-Control"] = "public, max-age=30, stale-while-revalidate=120"
-        return {
-            "flashcards": flashcards,
-            "total": None,
-            "limit": limit,
-            "offset": offset,
-            "has_more": has_more,
-        }
+        return cached
     except Exception:
         logger.exception("get_flashcards failed")
         raise HTTPException(status_code=500, detail=INTERNAL_ERROR_DETAIL)
@@ -756,9 +797,13 @@ def get_flashcards(
 @app.get("/api/flashcards/{chapter}")
 def get_flashcards_by_chapter(chapter: str, response: Response):
     try:
-        flashcards, _ = get_flashcards_page(limit=5000, offset=0, chapter=chapter)
+        cache_key = f"flashcards-chapter:{chapter}"
+        cached = _study_cache_get(cache_key)
+        if cached is None:
+            flashcards, _ = get_flashcards_page(limit=5000, offset=0, chapter=chapter)
+            cached = _study_cache_set(cache_key, {"flashcards": flashcards, "chapter": chapter})
         response.headers["Cache-Control"] = "public, max-age=30, stale-while-revalidate=120"
-        return {"flashcards": flashcards, "chapter": chapter}
+        return cached
     except Exception:
         logger.exception("get_flashcards_by_chapter failed")
         raise HTTPException(status_code=500, detail=INTERNAL_ERROR_DETAIL)

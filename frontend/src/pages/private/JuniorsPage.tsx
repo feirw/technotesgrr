@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import { Download, ExternalLink } from 'lucide-react';
 import {
   findJuniorChapter,
@@ -246,6 +246,9 @@ const JuniorsPage: React.FC = () => {
       );
     }
     return <GradeView level={level} grade={grade} />;
+  }
+  if (params.level === 'algebra-gymnasiou-simeioseis.html') {
+    return <Navigate to="/for-juniors/algebra-gymnasiou" replace />;
   }
   if (params.level) {
     if (!level) {

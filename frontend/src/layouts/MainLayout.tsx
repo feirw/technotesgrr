@@ -15,12 +15,10 @@ import {
   // LogIn,
   // LogOut,
 } from 'lucide-react';
-import { FaDiscord } from 'react-icons/fa';
 import { toggleTheme, getPreferredTheme, THEME_EVENT, type Theme } from '@/utils/theme';
 import { prefetchCriticalPrivateRoutes } from '@/routes/routes';
 import { getBackendUrlCandidates } from '@/utils/backendUrl';
 import CookieConsent from '@/components/shared/CookieConsent';
-import Snowfall from '@/components/shared/Snowfall';
 import { MENU_ICONS, MenuNavIcon, prefetchAllMenuIcons, prefetchMenuIcons } from '@/data/menuIcons';
 import { TERMS_LAST_UPDATED } from '@/data/legalDates';
 import { PREP_TOOLS } from '@/data/prepTools';
@@ -28,6 +26,14 @@ import { DISCORD_INVITE_URL } from '@/seo/siteMeta';
 import { OptimizedImg } from '@/components/shared/OptimizedImg';
 import { AuthNavDesktop, AuthNavMobile } from '@/components/auth/AuthNavMenu';
 import { useAuth } from '@/context/AuthContext';
+
+const Snowfall = React.lazy(() => import('@/components/shared/Snowfall'));
+
+const DiscordIcon: React.FC<{ className?: string }> = ({ className }) => (
+  <svg className={className} viewBox="0 0 640 512" aria-hidden="true" fill="currentColor">
+    <path d="M524.5 69.8a1.5 1.5 0 0 0-.8-.7A485.1 485.1 0 0 0 404.1 32a1.8 1.8 0 0 0-1.9.9 337.5 337.5 0 0 0-14.9 30.6 447.8 447.8 0 0 0-134.4 0 309.5 309.5 0 0 0-15.1-30.6 1.9 1.9 0 0 0-1.9-.9A483.7 483.7 0 0 0 116.1 69.1a1.7 1.7 0 0 0-.8.7C39.1 183.7 18.2 294.7 28.4 404.4a2 2 0 0 0 .8 1.4A487.7 487.7 0 0 0 176 479.9a1.9 1.9 0 0 0 2.1-.7 348.2 348.2 0 0 0 30-48.8 1.9 1.9 0 0 0-1-2.6 321.2 321.2 0 0 1-45.9-21.9 1.9 1.9 0 0 1-.2-3.1c3.1-2.3 6.2-4.7 9.1-7.1a1.8 1.8 0 0 1 1.9-.3c96.2 43.9 200.4 43.9 295.5 0a1.8 1.8 0 0 1 1.9.2c2.9 2.4 6 4.9 9.1 7.2a1.9 1.9 0 0 1-.2 3.1 301.4 301.4 0 0 1-45.9 21.8 1.9 1.9 0 0 0-1 2.6 391.1 391.1 0 0 0 30 48.8 1.9 1.9 0 0 0 2.1.7A486 486 0 0 0 610.7 405.7a1.9 1.9 0 0 0 .8-1.4c12.2-126.7-20.6-236.8-87-334.5zM222.5 337.6c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.4 59.2-52.8 59.2zm195.4 0c-29 0-52.8-26.6-52.8-59.2s23.4-59.2 52.8-59.2c29.7 0 53.3 26.8 52.8 59.2 0 32.7-23.2 59.2-52.8 59.2z" />
+  </svg>
+);
 
 const DARK_THEME_ICON = '/images/home%20page/starr.png';
 const LIGHT_THEME_ICON = '/images/home%20page/sun.png';
@@ -353,6 +359,22 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDesktopMenu, setOpenDesktopMenu] = useState<string | null>(null);
   const [isDark, setIsDark] = useState<boolean>(() => getPreferredTheme() === 'dark');
+  const [showSnow, setShowSnow] = useState(false);
+
+  useEffect(() => {
+    let idleId: number | undefined;
+    let timeoutId: number | undefined;
+    const enable = () => setShowSnow(true);
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(enable, { timeout: 2500 });
+    } else {
+      timeoutId = window.setTimeout(enable, 1200);
+    }
+    return () => {
+      if (idleId !== undefined) window.cancelIdleCallback(idleId);
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
+    };
+  }, []);
 
   // Το θέμα αλλάζει και από τη σελίδα λογαριασμού: το κουμπί εδώ μένει συγχρονισμένο.
   useEffect(() => {
@@ -401,7 +423,8 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       for (const base of getBackendUrlCandidates()) {
         fetch(`${base}/api/health`).catch(() => {});
       }
-      prefetchCriticalPrivateRoutes();
+      // Τα quiz/flashcards είναι προστατευμένα: μην προφορτώνεις σελίδες και δεδομένα για επισκέπτη.
+      if (user) prefetchCriticalPrivateRoutes();
     };
 
     const schedule = () => {
@@ -430,7 +453,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       if (timeoutId !== undefined) window.clearTimeout(timeoutId);
       if (postLoadTimeoutId !== undefined) window.clearTimeout(postLoadTimeoutId);
     };
-  }, []);
+  }, [user]);
 
   // Chatbot — προσωρινά απενεργοποιημένο
   // useEffect(() => {
@@ -798,7 +821,11 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
         }
         style={isNotesPage && navbarHeight ? { paddingTop: navbarHeight } : undefined}
       >
-        <Snowfall />
+        {showSnow && (
+          <React.Suspense fallback={null}>
+            <Snowfall />
+          </React.Suspense>
+        )}
         {children}
       </main>
 
@@ -874,7 +901,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                   rel="noopener noreferrer"
                   className="inline-flex min-h-11 items-center gap-2 hover:opacity-80 transition-opacity justify-center lg:min-h-6"
                 >
-                  <FaDiscord className="w-4 h-4" /> <span>Discord</span>
+                  <DiscordIcon className="w-4 h-4" /> <span>Discord</span>
                 </a>
               </div>
             </motion.div>

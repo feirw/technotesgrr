@@ -34,6 +34,14 @@ interface FeatureCategory {
 
 const HERO_LIGHT_SRC = '/images/home%20page/pixel-bg-light-4k.png';
 const HERO_DARK_SRC = '/images/home%20page/pixel-bg-dark-4k.png';
+const HERO_LIGHT_WEBP =
+  '/images/home%20page/pixel-bg-light-828.webp 828w, /images/home%20page/pixel-bg-light-1600.webp 1600w';
+const HERO_DARK_WEBP =
+  '/images/home%20page/pixel-bg-dark-828.webp 828w, /images/home%20page/pixel-bg-dark-1600.webp 1600w';
+const HERO_LIGHT_AVIF =
+  '/images/home%20page/pixel-bg-light-828.avif 828w, /images/home%20page/pixel-bg-light-1600.avif 1600w';
+const HERO_DARK_AVIF =
+  '/images/home%20page/pixel-bg-dark-828.avif 828w, /images/home%20page/pixel-bg-dark-1600.avif 1600w';
 
 const reviewsData: Review[] = [
   {
@@ -238,17 +246,20 @@ const HeroBackground: React.FC = () => {
 
   return (
     <div className="absolute inset-0 z-0 pointer-events-none" aria-hidden>
-      <img
-        key={isDark ? 'dark' : 'light'}
-        src={isDark ? HERO_DARK_SRC : HERO_LIGHT_SRC}
-        width={3840}
-        height={2160}
-        alt=""
-        className="h-full w-full object-cover object-bottom"
-        decoding="async"
-        loading="eager"
-        fetchPriority="high"
-      />
+      <picture key={isDark ? 'dark' : 'light'}>
+        <source type="image/avif" srcSet={isDark ? HERO_DARK_AVIF : HERO_LIGHT_AVIF} sizes="100vw" />
+        <source type="image/webp" srcSet={isDark ? HERO_DARK_WEBP : HERO_LIGHT_WEBP} sizes="100vw" />
+        <img
+          src={isDark ? HERO_DARK_SRC : HERO_LIGHT_SRC}
+          width={3840}
+          height={2160}
+          alt=""
+          className="h-full w-full object-cover object-bottom"
+          decoding="async"
+          loading="eager"
+          fetchPriority="high"
+        />
+      </picture>
     </div>
   );
 };

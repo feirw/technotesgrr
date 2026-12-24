@@ -68,12 +68,26 @@ function syncPageFill() {
   page.classList.add(PAGE_FILL_CLASS);
 }
 
-const Snowfall: React.FC<{ count?: number }> = ({ count = 42 }) => {
-  const flakes = useMemo(() => buildFlakes(count), [count]);
+const Snowfall: React.FC<{ count?: number }> = ({ count }) => {
+  const flakeCount =
+    count ??
+    (typeof window !== 'undefined' && window.matchMedia('(max-width: 767px)').matches ? 18 : 42);
+  const flakes = useMemo(() => buildFlakes(flakeCount), [flakeCount]);
 
   useLayoutEffect(() => {
+    const syncPaused = () => {
+      document.body.classList.toggle('snow-paused', document.hidden);
+    };
+    syncPaused();
+    document.addEventListener('visibilitychange', syncPaused);
+
     const main = document.getElementById('main-content');
-    if (!main) return;
+    if (!main) {
+      return () => {
+        document.removeEventListener('visibilitychange', syncPaused);
+        document.body.classList.remove('snow-paused');
+      };
+    }
 
     syncPageFill();
     const pageObserver = new MutationObserver(syncPageFill);
@@ -88,6 +102,8 @@ const Snowfall: React.FC<{ count?: number }> = ({ count = 42 }) => {
     });
 
     return () => {
+      document.removeEventListener('visibilitychange', syncPaused);
+      document.body.classList.remove('snow-paused');
       pageObserver.disconnect();
       themeObserver.disconnect();
       pageRoot(main)?.classList.remove(PAGE_FILL_CLASS);

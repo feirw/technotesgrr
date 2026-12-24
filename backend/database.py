@@ -295,7 +295,13 @@ def get_quizzes_from_db():
     """Get all quizzes from database"""
     with get_db_connection() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cursor:
-            cursor.execute("SELECT * FROM quizzes ORDER BY chapter, id")
+            cursor.execute(
+                """
+                SELECT id, question, answers, category, chapter, source_file, points
+                FROM quizzes
+                ORDER BY chapter, id
+                """
+            )
             rows = cursor.fetchall()
             return [dict(row) for row in rows]
 
@@ -307,7 +313,7 @@ def get_quizzes_page(limit: int = 200, offset: int = 0, chapter: str = None):
             if chapter is not None:
                 cursor.execute(
                     """
-                    SELECT *
+                    SELECT id, question, answers, category, chapter, source_file, points
                     FROM quizzes
                     WHERE CAST(chapter AS TEXT) = %s
                     ORDER BY chapter, id
@@ -318,7 +324,7 @@ def get_quizzes_page(limit: int = 200, offset: int = 0, chapter: str = None):
             else:
                 cursor.execute(
                     """
-                    SELECT *
+                    SELECT id, question, answers, category, chapter, source_file, points
                     FROM quizzes
                     ORDER BY chapter, id
                     LIMIT %s OFFSET %s
@@ -336,7 +342,13 @@ def get_flashcards_from_db():
     """Get all flashcards from database"""
     with get_db_connection() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cursor:
-            cursor.execute("SELECT * FROM flashcards ORDER BY chapter, id")
+            cursor.execute(
+                """
+                SELECT id, question, answer, category, chapter, source_file
+                FROM flashcards
+                ORDER BY chapter, id
+                """
+            )
             rows = cursor.fetchall()
             return [dict(row) for row in rows]
 
@@ -348,7 +360,7 @@ def get_flashcards_page(limit: int = 1000, offset: int = 0, chapter: str = None)
             if chapter is not None:
                 cursor.execute(
                     """
-                    SELECT *
+                    SELECT id, question, answer, category, chapter, source_file
                     FROM flashcards
                     WHERE CAST(chapter AS TEXT) = %s
                     ORDER BY chapter, id
@@ -359,7 +371,7 @@ def get_flashcards_page(limit: int = 1000, offset: int = 0, chapter: str = None)
             else:
                 cursor.execute(
                     """
-                    SELECT *
+                    SELECT id, question, answer, category, chapter, source_file
                     FROM flashcards
                     ORDER BY chapter, id
                     LIMIT %s OFFSET %s
@@ -377,7 +389,14 @@ def get_quiz_by_id(question_id: str):
     """Get a specific quiz question by ID"""
     with get_db_connection() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cursor:
-            cursor.execute("SELECT * FROM quizzes WHERE id = %s", (question_id,))
+            cursor.execute(
+                """
+                SELECT id, question, answers, category, chapter, source_file, points
+                FROM quizzes
+                WHERE id = %s
+                """,
+                (question_id,),
+            )
             row = cursor.fetchone()
             return dict(row) if row else None
 

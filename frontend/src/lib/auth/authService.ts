@@ -8,11 +8,37 @@
 import {
   isAuthPKCECodeVerifierMissingError,
   type EmailOtpType,
-  type User,
 } from '@supabase/supabase-js';
 import { AUTH_STRINGS } from '@/data/authStrings';
-import { AUTH_STORAGE_KEY, setRememberMe, supabase } from '@/lib/supabase';
+import { setRememberMe, supabase } from '@/lib/supabase';
 import { authRedirectUrl } from '@/utils/siteUrl';
+import {
+  clearPasswordRecoveryReady,
+  clearRecoveryRequest,
+  isPasswordRecoveryPending,
+  markPasswordRecoveryReady,
+  markRecoveryRequested,
+  toAuthUser,
+  type AuthUser,
+  type EmailLink,
+} from '@/lib/auth/authSession';
+
+export type {
+  AuthUser,
+  EmailLink,
+} from '@/lib/auth/authSession';
+export {
+  decideAuthLinkPath,
+  hasEmailLink,
+  hasPassword,
+  hasPendingRecoveryRequest,
+  isPasswordRecoveryPending,
+  markRecoveryRequested,
+  readEmailLink,
+  readLinkNotice,
+  readStoredUser,
+  toAuthUser,
+} from '@/lib/auth/authSession';
 
 export type AuthErrorCode = keyof typeof AUTH_STRINGS.errors;
 
@@ -26,63 +52,9 @@ export class AuthError extends Error {
   }
 }
 
-export type AuthUser = {
-  id: string;
-  name: string;
-  email: string;
-  emailVerified: boolean;
-  /** ISO date της δημιουργίας του λογαριασμού. */
-  createdAt: string | null;
-  /** ISO date της τελευταίας σύνδεσης (κωδικός ή πάροχος). */
-  lastSignInAt: string | null;
-  /** Νέο email που περιμένει επιβεβαίωση (αλλαγή email σε εξέλιξη). */
-  pendingEmail: string | null;
-  /** Τρόποι σύνδεσης: 'email', 'google', 'apple'. */
-  providers: string[];
-};
-
 export type SignupResult = { status: 'confirmation_sent' } | { status: 'signed_in' };
 
 const norm = (email: string) => email.trim().toLowerCase();
-
-export function toAuthUser(user: User): AuthUser {
-  // `name` από τη φόρμα εγγραφής, `full_name` από Google/Apple.
-  const metaName = user.user_metadata?.name ?? user.user_metadata?.full_name;
-  const name =
-    typeof metaName === 'string' && metaName.trim()
-      ? metaName.trim()
-      : (user.email?.split('@')[0] ?? '');
-  const fromMeta = user.app_metadata?.providers;
-  const providers = Array.isArray(fromMeta)
-    ? fromMeta.filter((p): p is string => typeof p === 'string')
-    : (user.identities?.map((i) => i.provider) ?? []);
-  return {
-    id: user.id,
-    name,
-    email: user.email ?? '',
-    emailVerified: Boolean(user.email_confirmed_at),
-    createdAt: user.created_at ?? null,
-    lastSignInAt: user.last_sign_in_at ?? null,
-    pendingEmail: user.new_email ?? null,
-    providers,
-  };
-}
-
-/** Έχει ο λογαριασμός δικό του κωδικό (σε αντίθεση με σύνδεση μόνο με Google/Apple); */
-export const hasPassword = (user: Pick<AuthUser, 'providers'>): boolean =>
-  user.providers.includes('email');
-
-/** Συγχρονισμένη ανάγνωση του αποθηκευμένου session ώστε να μην «αναβοσβήνει» το UI στο refresh. */
-export function readStoredUser(): AuthUser | null {
-  try {
-    const raw = localStorage.getItem(AUTH_STORAGE_KEY) ?? sessionStorage.getItem(AUTH_STORAGE_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw) as { user?: User } | null;
-    return parsed?.user?.id ? toAuthUser(parsed.user) : null;
-  } catch {
-    return null;
-  }
-}
 
 type SupabaseErrorLike = { code?: string; status?: number; name?: string };
 
@@ -205,99 +177,6 @@ export async function logout(): Promise<void> {
 /* ------------------------------------------------------------------------------------------ */
 /* Links από email (επιβεβαίωση, επαναφορά κωδικού)                                            */
 /* ------------------------------------------------------------------------------------------ */
-
-export type EmailLink = {
-  /** PKCE authorization code (?code=…) — το προεπιλεγμένο email template του Supabase. */
-  code: string | null;
-  /** token_hash + type — για custom email templates, δουλεύει και από άλλη συσκευή. */
-  tokenHash: string | null;
-  type: string | null;
-  /** error_code όταν το Supabase γύρισε τον χρήστη με σφάλμα (π.χ. otp_expired). */
-  errorCode: string | null;
-  /** Implicit flow: tokens στο hash, μαζί με type=recovery ή type=signup. */
-  accessToken: string | null;
-  refreshToken: string | null;
-};
-
-/** Διαβάζει τις παραμέτρους του link από το query string ΚΑΙ από το hash. */
-export function readEmailLink(href?: string): EmailLink {
-  const url = new URL(href ?? window.location.href);
-  const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
-  const pick = (key: string) => url.searchParams.get(key) ?? hash.get(key);
-  return {
-    code: pick('code'),
-    tokenHash: pick('token_hash'),
-    type: pick('type'),
-    errorCode: pick('error_code') ?? (pick('error') ? 'access_denied' : null),
-    accessToken: pick('access_token'),
-    refreshToken: pick('refresh_token'),
-  };
-}
-
-export const hasEmailLink = (link: EmailLink) =>
-  Boolean(link.code || link.tokenHash || link.errorCode || (link.accessToken && link.refreshToken));
-
-/**
- * Η αλλαγή email θέλει επιβεβαίωση και από τις δύο διευθύνσεις. Όταν πατηθεί ο ΠΡΩΤΟΣ σύνδεσμος,
- * το Supabase δεν στέλνει code: γυρνά τον χρήστη στην αρχική με ?message=Confirmation link accepted…
- * Το αναγνωρίζουμε ώστε να του πούμε ότι λείπει ο δεύτερος σύνδεσμος.
- */
-export function readLinkNotice(href?: string): 'email_change_step' | null {
-  const url = new URL(href ?? window.location.href);
-  const hash = new URLSearchParams(url.hash.replace(/^#/, ''));
-  const message = url.searchParams.get('message') ?? hash.get('message') ?? '';
-  return /confirmation link accepted/i.test(message) ? 'email_change_step' : null;
-}
-
-const RECOVERY_REQUEST_KEY = 'technotes_recovery_requested_at';
-const RECOVERY_REQUEST_MS = 2 * 60 * 60 * 1000;
-
-/** Σημειώνει ότι αυτός ο browser μόλις ζήτησε επαναφορά, για να ξεχωρίσουμε το link αν λείπει το type. */
-export function markRecoveryRequested(): void {
-  try {
-    localStorage.setItem(RECOVERY_REQUEST_KEY, String(Date.now()));
-  } catch {
-    /* storage unavailable */
-  }
-}
-
-export function hasPendingRecoveryRequest(): boolean {
-  try {
-    const raw = localStorage.getItem(RECOVERY_REQUEST_KEY);
-    if (!raw) return false;
-    const at = Number(raw);
-    if (!Number.isFinite(at) || Date.now() - at > RECOVERY_REQUEST_MS) {
-      localStorage.removeItem(RECOVERY_REQUEST_KEY);
-      return false;
-    }
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function clearRecoveryRequest(): void {
-  try {
-    localStorage.removeItem(RECOVERY_REQUEST_KEY);
-  } catch {
-    /* storage unavailable */
-  }
-}
-
-/**
- * Αν το Supabase αγνοήσει το redirect και αφήσει τον χρήστη στην αρχική με το token,
- * τον γυρνάμε στη σελίδα που ξέρει να το ολοκληρώσει.
- */
-export function decideAuthLinkPath(
-  pathname: string,
-  link: EmailLink,
-  pendingRecovery: boolean
-): '/reset-password' | '/verify-email' | null {
-  if (!hasEmailLink(link)) return null;
-  const recovery = link.type === 'recovery' || (link.type == null && pendingRecovery);
-  const target = recovery ? '/reset-password' : '/verify-email';
-  return pathname === target ? null : target;
-}
 
 const AUTH_URL_PARAMS = [
   'code',
@@ -450,8 +329,6 @@ export async function resendCode(input: {
 /* Επαναφορά κωδικού                                                                           */
 /* ------------------------------------------------------------------------------------------ */
 
-const RECOVERY_FLAG = 'technotes_recovery_ready';
-
 export async function requestPasswordReset(email: string): Promise<void> {
   // Το Supabase απαντά με επιτυχία και για email που δεν υπάρχει (χωρίς διαρροή λογαριασμών).
   markRecoveryRequested();
@@ -476,7 +353,7 @@ export async function startPasswordRecovery(link: EmailLink): Promise<void> {
     try {
       const { error } = await consumeLink(link, 'recovery');
       if (error) throw mapError(error);
-      sessionStorage.setItem(RECOVERY_FLAG, '1');
+      markPasswordRecoveryReady();
       clearRecoveryRequest();
     } finally {
       clearAuthParamsFromUrl();
@@ -484,21 +361,7 @@ export async function startPasswordRecovery(link: EmailLink): Promise<void> {
     return;
   }
   const { data } = await supabase.auth.getSession();
-  let ready = false;
-  try {
-    ready = sessionStorage.getItem(RECOVERY_FLAG) === '1';
-  } catch {
-    /* storage unavailable */
-  }
-  if (!data.session || !ready) throw new AuthError('invalid_token');
-}
-
-export function isPasswordRecoveryPending(): boolean {
-  try {
-    return sessionStorage.getItem(RECOVERY_FLAG) === '1';
-  } catch {
-    return false;
-  }
+  if (!data.session || !isPasswordRecoveryPending()) throw new AuthError('invalid_token');
 }
 
 export async function resetPassword(input: { password: string }): Promise<void> {
@@ -506,11 +369,7 @@ export async function resetPassword(input: { password: string }): Promise<void> 
   if (!data.session) throw new AuthError('invalid_token');
   const { error } = await supabase.auth.updateUser({ password: input.password });
   if (error) throw mapError(error);
-  try {
-    sessionStorage.removeItem(RECOVERY_FLAG);
-  } catch {
-    /* storage unavailable */
-  }
+  clearPasswordRecoveryReady();
   clearRecoveryRequest();
   // Ο χρήστης συνδέεται ξανά με τον νέο κωδικό· κλείνουν και τα υπόλοιπα sessions του λογαριασμού.
   await supabase.auth.signOut();
