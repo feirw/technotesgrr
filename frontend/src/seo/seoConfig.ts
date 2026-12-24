@@ -402,8 +402,8 @@ export const PAGE_SEO: Record<string, PageSeo> = {
       { name: 'ΑΟΘ', path: '/alla-mathimata/aoth' },
     ],
   },
-  '/alla-mathimata/algebra-gymnasiou': {
-    path: '/alla-mathimata/algebra-gymnasiou',
+  '/for-juniors/algebra-gymnasiou': {
+    path: '/for-juniors/algebra-gymnasiou',
     slug: 'algebra-gymnasiou',
     title: 'Άλγεβρα Γυμνασίου σε ερωτήσεις και απαντήσεις | Technotes',
     description:
@@ -412,7 +412,7 @@ export const PAGE_SEO: Record<string, PageSeo> = {
     breadcrumbs: [
       { name: 'Αρχική', path: '/' },
       { name: 'For Juniors', path: '/for-juniors' },
-      { name: 'Άλγεβρα Γυμνασίου', path: '/alla-mathimata/algebra-gymnasiou' },
+      { name: 'Άλγεβρα Γυμνασίου', path: '/for-juniors/algebra-gymnasiou' },
     ],
   },
   '/vivlia': {
@@ -546,7 +546,7 @@ const LOGIN_ONLY_PATHS = [
   '/online-mathimata',
   '/askiseis',
   '/alla-mathimata/aoth',
-  '/alla-mathimata/algebra-gymnasiou',
+  '/for-juniors/algebra-gymnasiou',
   '/methodologies',
   '/syntelestes-sxolon',
   '/saek',

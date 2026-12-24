@@ -111,7 +111,7 @@ const routes: RouteConfig[] = [
   },
   {
     path: '/alla-mathimata',
-    element: <Navigate to="/alla-mathimata/algebra-gymnasiou" replace />,
+    element: <Navigate to="/for-juniors/algebra-gymnasiou" replace />,
   },
   {
     path: '/alla-mathimata/aoth',
@@ -119,6 +119,10 @@ const routes: RouteConfig[] = [
   },
   {
     path: '/alla-mathimata/algebra-gymnasiou',
+    element: <Navigate to="/for-juniors/algebra-gymnasiou" replace />,
+  },
+  {
+    path: '/for-juniors/algebra-gymnasiou',
     element: protect(<AlgebraGymnasiouPage />),
   },
   {

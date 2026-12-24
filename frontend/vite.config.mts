@@ -65,8 +65,13 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         globPatterns: ["**/*.js", "**/*.css", "**/*.html", "**/*.woff2"],
         // Οι σημειώσεις άλλων μαθημάτων είναι αυτόνομες σελίδες: φορτώνονται από το δίκτυο.
-        globIgnores: ["alla-mathimata/**"],
-        navigateFallbackDenylist: [/^\/api\//, /^\/pdfs\//, /^\/alla-mathimata\/.+\.html$/],
+        globIgnores: ["alla-mathimata/**", "for-juniors/**"],
+        navigateFallbackDenylist: [
+          /^\/api\//,
+          /^\/pdfs\//,
+          /^\/alla-mathimata\/.+\.html/,
+          /^\/for-juniors\/.+\.html/,
+        ],
         runtimeCaching: [
           {
             // Quiz/flashcard/category GET data — show cached content instantly if offline,

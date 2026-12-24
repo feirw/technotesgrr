@@ -95,7 +95,7 @@ const Landing: React.FC = () => (
             <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">{level.description}</p>
           </Link>
         ))}
-        <Link to="/alla-mathimata/algebra-gymnasiou" className={card}>
+        <Link to="/for-juniors/algebra-gymnasiou" className={card}>
           <span className="inline-flex rounded-full bg-[#f07f97] px-3 py-0.5 text-xs font-bold text-white">
             Μαθηματικά
           </span>

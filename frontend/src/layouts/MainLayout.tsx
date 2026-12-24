@@ -108,7 +108,7 @@ const JUNIOR_MENU_ITEMS: MenuLinkItem[] = [
   { to: '/for-juniors/gymnasio', label: 'Γυμνάσιο', iconSrc: MENU_ICONS.gymnasio },
   { to: '/for-juniors/lykeio', label: 'Λύκειο', iconSrc: MENU_ICONS.lykeio },
   {
-    to: '/alla-mathimata/algebra-gymnasiou',
+    to: '/for-juniors/algebra-gymnasiou',
     label: 'Άλγεβρα Γυμνασίου',
     iconSrc: MENU_ICONS.algebraGymnasiou,
   },
@@ -349,7 +349,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   const isAboutPage = location.pathname === '/about';
   const isNotesPage =
     location.pathname === '/alla-mathimata/aoth' ||
-    location.pathname === '/alla-mathimata/algebra-gymnasiou';
+    location.pathname === '/for-juniors/algebra-gymnasiou';
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [openDesktopMenu, setOpenDesktopMenu] = useState<string | null>(null);
   const [isDark, setIsDark] = useState<boolean>(() => getPreferredTheme() === 'dark');
