@@ -8,8 +8,9 @@ export const ALGEBRA_PAGE_PATH = '/alla-mathimata/algebra-gymnasiou';
 const AlgebraGymnasiouPage: React.FC = () => (
   <NotesFrame
     src={ALGEBRA_NOTES_SRC}
-    title="Άλγεβρα Γυμνασίου σε ερωτήσεις"
+    title="Άλγεβρα Γυμνασίου"
     pagePath={ALGEBRA_PAGE_PATH}
+    back={{ to: '/for-juniors', label: 'For Juniors' }}
   />
 );
 
