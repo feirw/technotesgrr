@@ -1,6 +1,11 @@
+<<<<<<< HEAD
 import React, { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { THEME_EVENT } from '@/utils/theme';
+=======
+import React from 'react';
+import NotesFrame from './NotesFrame';
+>>>>>>> 2335e951fca031c439c4671ffe293d3426e81374
 
 /** Οι σημειώσεις ΑΟΘ είναι αυτόνομη σελίδα HTML στο public/ και εμφανίζονται μέσα σε iframe. */
 export const AOTH_NOTES_SRC = '/alla-mathimata/aoth-simeioseis.html';
@@ -10,6 +15,7 @@ function currentTheme(): 'dark' | 'light' {
   return document.documentElement.classList.contains('dark') ? 'dark' : 'light';
 }
 
+<<<<<<< HEAD
 /** Περνά το θέμα του site (φωτεινό/σκοτεινό) στη σελίδα του iframe. */
 function syncTheme(frame: HTMLIFrameElement | null) {
   const root = frame?.contentDocument?.documentElement;
@@ -83,5 +89,10 @@ const AothPage: React.FC = () => {
     </div>
   );
 };
+=======
+const AothPage: React.FC = () => (
+  <NotesFrame src={AOTH_NOTES_SRC} title="Αρχές Οικονομικής Θεωρίας σε ερωτήσεις" />
+);
+>>>>>>> 2335e951fca031c439c4671ffe293d3426e81374
 
 export default AothPage;

@@ -28,6 +28,7 @@ const AskiseisPage = lazy(() => import('@/pages/public/AskiseisPage'));
 const CommunityPage = lazy(() => import('@/pages/public/CommunityPage'));
 const TechnotesJumpPage = lazy(() => import('@/pages/public/TechnotesJumpPage'));
 const AothPage = lazy(() => import('@/pages/public/AothPage'));
+const AlgebraGymnasiouPage = lazy(() => import('@/pages/public/AlgebraGymnasiouPage'));
 
 // User Pages (Protected)
 const loadQuizPage = () => import('@/pages/private/QuizPage');
@@ -115,6 +116,10 @@ const routes: RouteConfig[] = [
   {
     path: '/alla-mathimata/aoth',
     element: protect(<AothPage />),
+  },
+  {
+    path: '/alla-mathimata/algebra-gymnasiou',
+    element: protect(<AlgebraGymnasiouPage />),
   },
   {
     path: '/learn-glossa',

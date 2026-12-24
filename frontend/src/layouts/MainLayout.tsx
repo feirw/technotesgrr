@@ -125,7 +125,12 @@ const PROJECT_MENU_ITEMS: MenuLinkItem[] = [
 ];
 
 const OTHER_LESSONS_MENU_ITEMS: MenuLinkItem[] = [
+<<<<<<< HEAD
   { to: '/alla-mathimata/aoth', label: 'ΑΟΘ', iconSrc: MENU_ICONS.methodologies },
+=======
+  { to: '/alla-mathimata/aoth', label: 'ΑΟΘ' },
+  { to: '/alla-mathimata/algebra-gymnasiou', label: 'Άλγεβρα Γυμνασίου' },
+>>>>>>> 2335e951fca031c439c4671ffe293d3426e81374
 ];
 
 const NavDropdown: React.FC<{
