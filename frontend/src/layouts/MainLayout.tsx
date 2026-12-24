@@ -362,6 +362,19 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
   }, []);
   const [showNavbar, setShowNavbar] = useState(false);
   const lastScrollYRef = React.useRef(0);
+  const navbarRef = React.useRef<HTMLDivElement>(null);
+  // Στις σημειώσεις (iframe) το περιεχόμενο ξεκινά ακριβώς κάτω από τη μπάρα, που σε μεσαίες οθόνες πιάνει δύο γραμμές.
+  const [navbarHeight, setNavbarHeight] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = navbarRef.current;
+    if (!el || !isNotesPage) return;
+    const update = () => setNavbarHeight(Math.ceil(el.getBoundingClientRect().height));
+    update();
+    const observer = new ResizeObserver(update);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isNotesPage]);
   const currentYear = useMemo(() => new Date().getFullYear(), []);
 
   const closeMenu = () => setIsMenuOpen(false);
@@ -474,6 +487,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
       </a>
       {/* Navbar Container */}
       <motion.div
+        ref={navbarRef}
         initial={false}
         animate={{
           y: showNavbar ? 0 : -96,
@@ -517,7 +531,9 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
                     to="/proetoimasia"
                     open={openDesktopMenu === 'prep'}
                     onOpen={() => setOpenDesktopMenu('prep')}
-                    onClose={() => setOpenDesktopMenu((current) => (current === 'prep' ? null : current))}
+                    onClose={() =>
+                      setOpenDesktopMenu((current) => (current === 'prep' ? null : current))
+                    }
                   />
                   <NavDropdown
                     title="Σχολές"
@@ -780,6 +796,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
             ? 'relative isolate flex min-h-0 flex-1 flex-col overflow-hidden pt-[4.5rem] outline-none sm:pt-[4.85rem]'
             : 'relative isolate flex-grow pb-[env(safe-area-inset-bottom,0px)] pt-20 outline-none'
         }
+        style={isNotesPage && navbarHeight ? { paddingTop: navbarHeight } : undefined}
       >
         <Snowfall />
         {children}

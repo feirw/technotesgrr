@@ -85,7 +85,7 @@ const Landing: React.FC = () => (
       <header className="mb-8 text-center">
         <h1 className="text-3xl font-black tracking-tight sm:text-4xl">For Juniors</h1>
         <p className="mt-2 text-sm text-gray-700 dark:text-gray-300 sm:text-base">
-          Πληροφορική για γυμνάσιο και λύκειο.
+          Πληροφορική και Μαθηματικά για γυμνάσιο και λύκειο.
         </p>
       </header>
       <div className="grid gap-4 sm:grid-cols-2">
@@ -96,9 +96,12 @@ const Landing: React.FC = () => (
           </Link>
         ))}
         <Link to="/alla-mathimata/algebra-gymnasiou" className={card}>
-          <h2 className="text-2xl font-black">Άλγεβρα Γυμνασίου</h2>
+          <span className="inline-flex rounded-full bg-[#f07f97] px-3 py-0.5 text-xs font-bold text-white">
+            Μαθηματικά
+          </span>
+          <h2 className="mt-2 text-2xl font-black">Άλγεβρα Γυμνασίου</h2>
           <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
-            Άλγεβρα Α΄, Β΄ και Γ΄ Γυμνασίου σε ερωτήσεις και απαντήσεις.
+            Α΄, Β΄ και Γ΄ Γυμνασίου: θεωρία σε ερωτήσεις, διαδραστικά, κουίζ και λυμένες ασκήσεις.
           </p>
         </Link>
       </div>
@@ -149,7 +152,9 @@ const GradeView: React.FC<{ level: JuniorLevel; grade: JuniorGrade }> = ({ level
         ]}
       />
       <h1 className="mb-6 text-3xl font-black tracking-tight">{grade.title}</h1>
-      {grade.notesPdf ? <NotesPdf title={`Σημειώσεις ${grade.title}`} path={grade.notesPdf} /> : null}
+      {grade.notesPdf ? (
+        <NotesPdf title={`Σημειώσεις ${grade.title}`} path={grade.notesPdf} />
+      ) : null}
       {grade.chapters.length > 0 ? (
         <ul className={`grid gap-3 ${grade.notesPdf ? 'mt-6' : ''}`}>
           {grade.chapters.map((chapter) => (
@@ -185,7 +190,10 @@ const ChapterView: React.FC<{ level: JuniorLevel; grade: JuniorGrade; chapter: J
       />
       <h1 className="mb-6 text-3xl font-black tracking-tight">{chapter.title}</h1>
       {chapter.blocks.length === 0 ? (
-        <Soon title={chapter.title} body="Οι σημειώσεις αυτού του κεφαλαίου δεν έχουν γραφτεί ακόμα." />
+        <Soon
+          title={chapter.title}
+          body="Οι σημειώσεις αυτού του κεφαλαίου δεν έχουν γραφτεί ακόμα."
+        />
       ) : (
         <article className="space-y-4 rounded-2xl border-2 border-[#f07f97]/30 bg-white/90 p-5 shadow-md dark:border-white/15 dark:bg-[#3a2658]/90">
           {chapter.blocks.map((block, index) =>
