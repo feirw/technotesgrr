@@ -44,7 +44,8 @@ const DataStructuresPage = lazy(() => import('@/pages/private/DataStructuresPage
 const PaliathemataPage = lazy(() => import('@/pages/private/PaliathemataPage'));
 const ProsanatolismosPage = lazy(loadProsanatolismosPage);
 const StudyTimerPage = lazy(() => import('@/pages/private/StudyTimerPage'));
-const Planner2027Page = lazy(() => import('@/pages/private/Planner2027Page'));
+export const loadPlanner2027Page = () => import('@/pages/private/Planner2027Page');
+const Planner2027Page = lazy(loadPlanner2027Page);
 const NotFound = lazy(() => import('@/pages/public/NotFound'));
 
 const SchoolsPage = lazy(() => import('@/pages/private/SchoolsPage'));
@@ -78,6 +79,7 @@ export type RouteConfig = {
 export const prefetchCriticalPrivateRoutes = () => {
   void loadQuizPage();
   void loadFlashcardsPage();
+  void loadPlanner2027Page();
   void import('@/utils/quizUtils').then((m) => {
     void m.fetchAllQuizzes().catch(() => {});
   });

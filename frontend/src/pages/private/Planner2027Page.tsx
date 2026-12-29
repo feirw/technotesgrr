@@ -88,7 +88,7 @@ const Planner2027Page: React.FC = () => {
             p.set('m', String(Math.min(11, Math.max(0, next.month)) + 1));
           return p;
         },
-        { replace: false }
+        { replace: false, state: { keepScroll: true }, preventScrollReset: true }
       );
     },
     [setParams]

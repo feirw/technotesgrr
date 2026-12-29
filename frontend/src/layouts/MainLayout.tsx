@@ -16,7 +16,7 @@ import {
   // LogOut,
 } from 'lucide-react';
 import { toggleTheme, getPreferredTheme, THEME_EVENT, type Theme } from '@/utils/theme';
-import { prefetchCriticalPrivateRoutes } from '@/routes/routes';
+import { loadPlanner2027Page, prefetchCriticalPrivateRoutes } from '@/routes/routes';
 import { getBackendUrlCandidates } from '@/utils/backendUrl';
 import CookieConsent from '@/components/shared/CookieConsent';
 import { MENU_ICONS, MenuNavIcon, prefetchAllMenuIcons, prefetchMenuIcons } from '@/data/menuIcons';
@@ -82,6 +82,9 @@ type MenuLinkItem = {
 };
 
 const PREP_MENU_ITEMS: MenuLinkItem[] = PREP_TOOLS.map((item) => {
+  if (item.to === '/planner-2027') {
+    return { ...item, onPrefetch: () => void loadPlanner2027Page() };
+  }
   if (item.to === '/vivlia') {
     return {
       ...item,
@@ -146,6 +149,27 @@ const NavDropdown: React.FC<{
 }> = ({ title, items, to, activeFromItems = false, open, onOpen, onClose }) => {
   const navigate = useNavigate();
   const location = useLocation();
+  // Μικρή καθυστέρηση στο κλείσιμο, ώστε το μενού να μην εξαφανίζεται όταν ο δείκτης
+  // περνά για λίγο έξω από την περιοχή του (π.χ. γρήγορη κίνηση προς τις επιλογές).
+  const closeTimerRef = React.useRef<number | null>(null);
+  const cancelClose = () => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+  };
+  const handleEnter = () => {
+    cancelClose();
+    onOpen();
+  };
+  const handleLeave = () => {
+    cancelClose();
+    closeTimerRef.current = window.setTimeout(() => {
+      closeTimerRef.current = null;
+      onClose();
+    }, 250);
+  };
+  React.useEffect(() => cancelClose, []);
   const sectionActive =
     Boolean(to && (location.pathname === to || location.pathname.startsWith(`${to}/`))) ||
     (activeFromItems &&
@@ -199,7 +223,7 @@ const NavDropdown: React.FC<{
   };
 
   return (
-    <div className="relative" onMouseEnter={onOpen} onMouseLeave={onClose}>
+    <div className="relative" onMouseEnter={handleEnter} onMouseLeave={handleLeave}>
       {to ? (
         <NavLink to={to} className={triggerClass} onClick={onClose}>
           {title}
@@ -212,17 +236,21 @@ const NavDropdown: React.FC<{
         </button>
       )}
       {open && (
-        <motion.div
-          className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] bg-white dark:bg-[#3a2658] rounded-2xl shadow-2xl border border-coral-accent/15 dark:border-white/10 p-3 z-50"
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-        >
-          <div className="flex flex-col gap-1">
-            {items.map((item) => (
-              <LinkItem key={item.to} {...item} />
-            ))}
-          </div>
-        </motion.div>
+        // Το pt-2 είναι διάφανη «γέφυρα» ανάμεσα στο κουμπί και στο μενού, ώστε ο δείκτης
+        // να μη βγαίνει από την περιοχή hover όταν κατεβαίνει στις επιλογές.
+        <div className="absolute right-0 top-full pt-2 w-[min(20rem,calc(100vw-1.5rem))] z-50">
+          <motion.div
+            className="bg-white dark:bg-[#3a2658] rounded-2xl shadow-2xl border border-coral-accent/15 dark:border-white/10 p-3"
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+          >
+            <div className="flex flex-col gap-1">
+              {items.map((item) => (
+                <LinkItem key={item.to} {...item} />
+              ))}
+            </div>
+          </motion.div>
+        </div>
       )}
     </div>
   );
@@ -518,7 +546,7 @@ const MainLayout: React.FC<MainLayoutProps> = ({ children }) => {
           pointerEvents: showNavbar ? 'auto' : 'none',
         }}
         transition={{ duration: 0.22, ease: 'easeOut' }}
-        className="bg-white/55 dark:bg-[#3a2658]/85 backdrop-blur-md fixed top-0 left-0 right-0 z-30 pt-[env(safe-area-inset-top,0px)]"
+        className="bg-white/55 dark:bg-[#3a2658]/85 backdrop-blur-md fixed top-0 left-0 right-0 z-[60] pt-[env(safe-area-inset-top,0px)]"
       >
         <div className="container mx-auto px-3 sm:px-6 max-w-[100vw]">
           <div className="flex justify-between items-center gap-2 py-3 sm:py-4 min-h-[3.25rem]">
