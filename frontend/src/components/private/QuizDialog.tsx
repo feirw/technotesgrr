@@ -29,6 +29,8 @@ interface Question {
   question: string;
   answers: Answer[];
   explanation?: string;
+  /** Κεφάλαιο από το όνομα του αρχείου (π.χ. '3', 'debug'), όπως το βάζει το quizUtils. */
+  chapter?: string | number;
 }
 
 interface QuizData {
@@ -207,7 +209,9 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
           retries: 1,
           body: JSON.stringify({
             nickname,
-            question_id: question.id,
+            // Ο server αποθηκεύει τις ερωτήσεις ως ch<κεφάλαιο>_q<id> (backend/data_loader.py).
+            question_id:
+              question.chapter != null ? `ch${question.chapter}_q${question.id}` : question.id,
             selected_answer: idx,
           }),
         });
