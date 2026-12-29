@@ -5,6 +5,7 @@ import AuthLayout from '@/components/auth/AuthLayout';
 import AuthCard from '@/components/auth/AuthCard';
 import { ButtonLink } from '@/components/auth/Button';
 import FormAlert from '@/components/auth/FormAlert';
+import EmailDelayNotice from '@/components/auth/EmailDelayNotice';
 import ResendButton from '@/components/auth/ResendButton';
 import AuthFooterLink, { authLinkClass } from '@/components/auth/AuthFooterLink';
 import { AUTH_STRINGS } from '@/data/authStrings';
@@ -139,6 +140,7 @@ const VerifyEmailPage: React.FC = () => {
   } else {
     content = (
       <AuthCard icon={Mail} title={S.title} subtitle={S.body(email)}>
+        <EmailDelayNotice />
         <FormAlert tone="error" message={serverError} />
         <FormAlert tone="success" message={notice} />
         <div className="flex flex-col items-center gap-1 text-sm text-gray-600 dark:text-gray-300">

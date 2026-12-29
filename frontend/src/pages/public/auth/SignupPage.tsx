@@ -7,6 +7,7 @@ import PasswordField from '@/components/auth/PasswordField';
 import Checkbox from '@/components/auth/Checkbox';
 import Button from '@/components/auth/Button';
 import FormAlert from '@/components/auth/FormAlert';
+import EmailDelayNotice from '@/components/auth/EmailDelayNotice';
 import AuthFooterLink, { authLinkClass } from '@/components/auth/AuthFooterLink';
 import { AUTH_STRINGS } from '@/data/authStrings';
 import { signup, toAuthError } from '@/lib/auth/authService';
@@ -86,7 +87,7 @@ const SignupPage: React.FC = () => {
 
   return (
     <AuthLayout>
-      <AuthCard title={S.title} subtitle={S.subtitle}>
+      <AuthCard title={S.title} subtitle={S.subtitle} notice={<EmailDelayNotice />}>
         <FormAlert tone="error" message={serverError} />
 
         <form noValidate onSubmit={onSubmit} className="space-y-5">

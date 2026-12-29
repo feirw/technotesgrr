@@ -8,6 +8,8 @@ type AuthCardProps = {
   icon?: LucideIcon;
   iconTone?: 'brand' | 'success' | 'error';
   children?: React.ReactNode;
+  /** Προαιρετικό μήνυμα που εμφανίζεται στην κορυφή της κάρτας, πριν από τον τίτλο. */
+  notice?: React.ReactNode;
 };
 
 const TONES = {
@@ -22,6 +24,7 @@ const AuthCard: React.FC<AuthCardProps> = ({
   icon: Icon,
   iconTone = 'brand',
   children,
+  notice,
 }) => {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -34,6 +37,7 @@ const AuthCard: React.FC<AuthCardProps> = ({
       transition={{ duration: 0.35 }}
       className="w-full max-w-md rounded-3xl border border-[#f07f97]/35 dark:border-[#f07f97]/25 bg-white dark:bg-[#3a2658] p-6 sm:p-8 shadow-xl"
     >
+      {notice}
       {Icon && (
         <span
           className={`mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl ${TONES[iconTone]}`}
