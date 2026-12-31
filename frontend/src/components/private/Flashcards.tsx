@@ -72,7 +72,7 @@ const STATIC_FLASHCARD_SETS = buildStaticFlashcardSets();
 
 const Flashcards: React.FC = () => {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [flashcardSets] = useState<FlashcardSet[]>(STATIC_FLASHCARD_SETS);
   const [selectedSetIndex, setSelectedSetIndex] = useState<number | null>(null);
   const [studyMode, setStudyMode] = useState<StudyMode>('all');
@@ -429,8 +429,11 @@ const Flashcards: React.FC = () => {
                   <motion.a
                     key={set.id}
                     href={`/flashcards?id=${encodeURIComponent(set.id)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    onClick={(e) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                      e.preventDefault();
+                      setSearchParams({ id: set.id });
+                    }}
                     className="group relative p-4 sm:p-6 rounded-2xl bg-white dark:bg-[#3a2658] border-2 border-coral-accent/25 dark:border-[#f07f97]/30 hover:border-coral-accent dark:hover:border-[#f07f97] hover:shadow-2xl transition-all text-left overflow-hidden block"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}

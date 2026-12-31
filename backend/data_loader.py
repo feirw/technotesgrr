@@ -53,6 +53,7 @@ def generate_category_from_filename(filename, data_type):
             "trees": "Δένδρα",
             "oop": "Αντικειμενοστραφής προγραμματισμός",
             "debug": "Εκσφαλμάτωση",
+            "efolis": "Εφ' όλης",
         },
         "flashcard": {
             "chap1": "Ανάλυση προβλήματος",

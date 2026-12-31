@@ -719,9 +719,14 @@ const QuizPage: React.FC = () => {
                   <motion.a
                     key={quiz.id}
                     href={`/quiz?id=${encodeURIComponent(quiz.id)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative p-6 rounded-2xl bg-white dark:bg-[#3a2658] border-2 border-coral-accent/25 dark:border-[#f07f97]/30 hover:border-coral-accent dark:hover:border-[#f07f97] hover:shadow-2xl transition-all overflow-hidden cursor-pointer block"
+                    onClick={(e) => {
+                      // Ανοίγει το κουίζ στην ίδια σελίδα (όχι σε νέα καρτέλα).
+                      // Με Ctrl/Cmd ή μεσαίο κλικ μένει η συνήθης συμπεριφορά του browser.
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                      e.preventDefault();
+                      continueQuiz(quiz);
+                    }}
+                    className="group relative p-6 rounded-2xl bg-white dark:bg-[#3a2658] border-2 border-coral-accent/25 dark:border-[#f07f97]/30 hover:border-coral-accent dark:hover:border-[#f07f97] hover:shadow-2xl transition-all overflow-hidden cursor-pointer flex flex-col h-full"
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: Math.min(i * 0.05, 0.5) }}
@@ -805,14 +810,14 @@ const QuizPage: React.FC = () => {
                     </div>
 
                     {/* Action Buttons */}
-                    <div className="flex gap-2 justify-between items-center pt-4 border-t border-gray-100 dark:border-gray-600">
+                    <div className="mt-auto flex gap-2 justify-between items-center pt-4 border-t border-gray-100 dark:border-gray-600">
                       <motion.button
                         className="flex-1 py-2 px-4 rounded-xl bg-coral-accent hover:bg-coral-strong text-white font-semibold flex items-center justify-center gap-2 hover:shadow-lg transition-shadow"
                         whileHover={{ scale: 1.05 }}
                         whileTap={{ scale: 0.95 }}
                       >
                         <Play className="w-4 h-4" />
-                        {quiz.percent > 0 ? 'Συνέχεια' : 'Έναρξη'}
+                        {quiz.percent > 0 ? 'Συνέχεια' : 'Ξεκίνα'}
                       </motion.button>
 
                       {quiz.answered > 0 && (
