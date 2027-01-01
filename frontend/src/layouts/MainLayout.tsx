@@ -83,7 +83,7 @@ type MenuLinkItem = {
 
 const PREP_MENU_ITEMS: MenuLinkItem[] = PREP_TOOLS.map((item) => {
   if (item.to === '/planner-2027') {
-    return { ...item, onPrefetch: () => void loadPlanner2027Page() };
+    return { ...item, onPrefetch: () => void loadPlanner2027Page().catch(() => {}) };
   }
   if (item.to === '/vivlia') {
     return {

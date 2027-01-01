@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { AUTH_STRINGS } from '@/data/authStrings';
 import { readStoredUser, toAuthUser, type AuthUser } from '@/lib/auth/authSession';
+import { isChunkLoadError, reloadForNewVersion } from '@/utils/chunkReload';
 
 export type { AuthUser };
 
@@ -50,17 +51,24 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     let unsubscribe: (() => void) | undefined;
 
     const start = () => {
-      void import('@/lib/supabase').then(({ supabase }) => {
-        if (cancelled) return;
-        // Μην καλείς άλλες μεθόδους του supabase.auth μέσα στο callback (κίνδυνος deadlock) — μόνο setState.
-        const { data } = supabase.auth.onAuthStateChange((_event, session) => {
-          const next = session?.user ? toAuthUser(session.user) : null;
-          // Σταθερή ταυτότητα αντικειμένου: τα refresh/focus events δεν πρέπει να ξανατρέχουν effects.
-          setUser((prev) => (sameUser(prev, next) ? prev : next));
+      import('@/lib/supabase')
+        .then(({ supabase }) => {
+          if (cancelled) return;
+          // Μην καλείς άλλες μεθόδους του supabase.auth μέσα στο callback (κίνδυνος deadlock) — μόνο setState.
+          const { data } = supabase.auth.onAuthStateChange((_event, session) => {
+            const next = session?.user ? toAuthUser(session.user) : null;
+            // Σταθερή ταυτότητα αντικειμένου: τα refresh/focus events δεν πρέπει να ξανατρέχουν effects.
+            setUser((prev) => (sameUser(prev, next) ? prev : next));
+            setIsLoading(false);
+          });
+          unsubscribe = () => data.subscription.unsubscribe();
+        })
+        .catch((error: unknown) => {
+          // Παλιά έκδοση του site μετά από deploy: ανανέωση. Αλλιώς δεν μένει για πάντα το spinner.
+          if (cancelled) return;
+          if (isChunkLoadError(error) && reloadForNewVersion()) return;
           setIsLoading(false);
         });
-        unsubscribe = () => data.subscription.unsubscribe();
-      });
     };
 
     // Μετά το πρώτο paint: η αρχική δεν περιμένει το Supabase για να δείξει το hero.

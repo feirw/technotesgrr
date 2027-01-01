@@ -1,34 +1,35 @@
-import React, { lazy } from 'react';
+import React from 'react';
 import { Navigate, useLocation } from 'react-router-dom';
 import RequireAuth from '@/components/auth/RequireAuth';
+import { lazyWithReload } from '@/utils/chunkReload';
 
 // Home is eager so refresh on "/" paints immediately (no extra chunk wait).
 import HomePage from '@/pages/public/HomePage';
-const AboutPage = lazy(() => import('@/pages/public/AboutMe'));
-const PrivacyPolicyPage = lazy(() => import('@/pages/public/PrivacyPolicyPage'));
-const DataProtectionPage = lazy(() => import('@/pages/public/DataProtectionPage'));
+const AboutPage = lazyWithReload(() => import('@/pages/public/AboutMe'));
+const PrivacyPolicyPage = lazyWithReload(() => import('@/pages/public/PrivacyPolicyPage'));
+const DataProtectionPage = lazyWithReload(() => import('@/pages/public/DataProtectionPage'));
 export const loadGloglossaPage = () => import('@/pages/public/GloglossaEmbedPage');
-const GloglossaEmbedPage = lazy(loadGloglossaPage);
-const VivliaPage = lazy(() => import('@/pages/public/VivliaPage'));
-const AnnouncementsPage = lazy(() => import('@/pages/public/AnnouncementsTablePage'));
-const FaqPage = lazy(() => import('@/pages/public/FaqPage'));
-const LoginPage = lazy(() => import('@/pages/public/auth/LoginPage'));
-const SignupPage = lazy(() => import('@/pages/public/auth/SignupPage'));
-const ForgotPasswordPage = lazy(() => import('@/pages/public/auth/ForgotPasswordPage'));
-const ResetPasswordPage = lazy(() => import('@/pages/public/auth/ResetPasswordPage'));
-const VerifyEmailPage = lazy(() => import('@/pages/public/auth/VerifyEmailPage'));
-const VerifyOtpPage = lazy(() => import('@/pages/public/auth/VerifyOtpPage'));
-const AccountPage = lazy(() => import('@/pages/public/auth/AccountPage'));
-const NewsletterConfirmPage = lazy(() => import('@/pages/public/NewsletterConfirmPage'));
-const NewsletterUnsubscribePage = lazy(() => import('@/pages/public/NewsletterUnsubscribePage'));
-const NewsletterAdminPage = lazy(() => import('@/pages/private/NewsletterAdminPage'));
-const PrepPage = lazy(() => import('@/pages/public/PrepPage'));
-const LearnGlossaPage = lazy(() => import('@/pages/public/LearnGlossaPage'));
-const AskiseisPage = lazy(() => import('@/pages/public/AskiseisPage'));
-const CommunityPage = lazy(() => import('@/pages/public/CommunityPage'));
-const TechnotesJumpPage = lazy(() => import('@/pages/public/TechnotesJumpPage'));
-const AothPage = lazy(() => import('@/pages/public/AothPage'));
-const AlgebraGymnasiouPage = lazy(() => import('@/pages/public/AlgebraGymnasiouPage'));
+const GloglossaEmbedPage = lazyWithReload(loadGloglossaPage);
+const VivliaPage = lazyWithReload(() => import('@/pages/public/VivliaPage'));
+const AnnouncementsPage = lazyWithReload(() => import('@/pages/public/AnnouncementsTablePage'));
+const FaqPage = lazyWithReload(() => import('@/pages/public/FaqPage'));
+const LoginPage = lazyWithReload(() => import('@/pages/public/auth/LoginPage'));
+const SignupPage = lazyWithReload(() => import('@/pages/public/auth/SignupPage'));
+const ForgotPasswordPage = lazyWithReload(() => import('@/pages/public/auth/ForgotPasswordPage'));
+const ResetPasswordPage = lazyWithReload(() => import('@/pages/public/auth/ResetPasswordPage'));
+const VerifyEmailPage = lazyWithReload(() => import('@/pages/public/auth/VerifyEmailPage'));
+const VerifyOtpPage = lazyWithReload(() => import('@/pages/public/auth/VerifyOtpPage'));
+const AccountPage = lazyWithReload(() => import('@/pages/public/auth/AccountPage'));
+const NewsletterConfirmPage = lazyWithReload(() => import('@/pages/public/NewsletterConfirmPage'));
+const NewsletterUnsubscribePage = lazyWithReload(() => import('@/pages/public/NewsletterUnsubscribePage'));
+const NewsletterAdminPage = lazyWithReload(() => import('@/pages/private/NewsletterAdminPage'));
+const PrepPage = lazyWithReload(() => import('@/pages/public/PrepPage'));
+const LearnGlossaPage = lazyWithReload(() => import('@/pages/public/LearnGlossaPage'));
+const AskiseisPage = lazyWithReload(() => import('@/pages/public/AskiseisPage'));
+const CommunityPage = lazyWithReload(() => import('@/pages/public/CommunityPage'));
+const TechnotesJumpPage = lazyWithReload(() => import('@/pages/public/TechnotesJumpPage'));
+const AothPage = lazyWithReload(() => import('@/pages/public/AothPage'));
+const AlgebraGymnasiouPage = lazyWithReload(() => import('@/pages/public/AlgebraGymnasiouPage'));
 
 // User Pages (Protected)
 const loadQuizPage = () => import('@/pages/private/QuizPage');
@@ -36,19 +37,19 @@ const loadFlashcardsPage = () => import('@/pages/private/FlashcardsPage');
 const loadProgressTrackerPage = () => import('@/pages/private/ProgressTrackerPage');
 const loadProsanatolismosPage = () => import('@/pages/private/ProsanatolismosPage');
 
-const QuizPage = lazy(loadQuizPage);
-const FlashcardsPage = lazy(loadFlashcardsPage);
-const LeaderboardPage = lazy(() => import('@/pages/public/LeaderboardPage'));
-const AlgorithmsPage = lazy(() => import('@/pages/private/AlgorithmsPage'));
-const DataStructuresPage = lazy(() => import('@/pages/private/DataStructuresPage'));
-const PaliathemataPage = lazy(() => import('@/pages/private/PaliathemataPage'));
-const ProsanatolismosPage = lazy(loadProsanatolismosPage);
-const StudyTimerPage = lazy(() => import('@/pages/private/StudyTimerPage'));
+const QuizPage = lazyWithReload(loadQuizPage);
+const FlashcardsPage = lazyWithReload(loadFlashcardsPage);
+const LeaderboardPage = lazyWithReload(() => import('@/pages/public/LeaderboardPage'));
+const AlgorithmsPage = lazyWithReload(() => import('@/pages/private/AlgorithmsPage'));
+const DataStructuresPage = lazyWithReload(() => import('@/pages/private/DataStructuresPage'));
+const PaliathemataPage = lazyWithReload(() => import('@/pages/private/PaliathemataPage'));
+const ProsanatolismosPage = lazyWithReload(loadProsanatolismosPage);
+const StudyTimerPage = lazyWithReload(() => import('@/pages/private/StudyTimerPage'));
 export const loadPlanner2027Page = () => import('@/pages/private/Planner2027Page');
-const Planner2027Page = lazy(loadPlanner2027Page);
-const NotFound = lazy(() => import('@/pages/public/NotFound'));
+const Planner2027Page = lazyWithReload(loadPlanner2027Page);
+const NotFound = lazyWithReload(() => import('@/pages/public/NotFound'));
 
-const SchoolsPage = lazy(() => import('@/pages/private/SchoolsPage'));
+const SchoolsPage = lazyWithReload(() => import('@/pages/private/SchoolsPage'));
 
 function SchoolCompareRedirect() {
   const location = useLocation();
@@ -56,17 +57,17 @@ function SchoolCompareRedirect() {
   params.set('view', 'compare');
   return <Navigate to={`/sxoles?${params.toString()}`} replace />;
 }
-const ProgressTrackerPage = lazy(loadProgressTrackerPage);
-const MethodologiesPage = lazy(() => import('@/pages/private/MethodologiesPage'));
-const SchoolCoefficientsPage = lazy(() => import('@/pages/private/SchoolCoefficientsPage'));
-const MoriaCalculatorPage = lazy(() => import('@/pages/private/MoriaCalculatorPage'));
-const SaekPage = lazy(() => import('@/pages/private/SaekPage'));
-const CsCareerPathPage = lazy(() => import('@/pages/private/CsCareerPathPage'));
-const MixanografikoPage = lazy(() => import('@/pages/private/MixanografikoPage'));
-const AntistoixiesSxolonPage = lazy(() => import('@/pages/private/AntistoixiesSxolonPage'));
-const MeteggrafesPage = lazy(() => import('@/pages/private/MeteggrafesPage'));
-const OnlineLessonsPage = lazy(() => import('@/pages/private/OnlineLessonsPage'));
-const JuniorsPage = lazy(() => import('@/pages/private/JuniorsPage'));
+const ProgressTrackerPage = lazyWithReload(loadProgressTrackerPage);
+const MethodologiesPage = lazyWithReload(() => import('@/pages/private/MethodologiesPage'));
+const SchoolCoefficientsPage = lazyWithReload(() => import('@/pages/private/SchoolCoefficientsPage'));
+const MoriaCalculatorPage = lazyWithReload(() => import('@/pages/private/MoriaCalculatorPage'));
+const SaekPage = lazyWithReload(() => import('@/pages/private/SaekPage'));
+const CsCareerPathPage = lazyWithReload(() => import('@/pages/private/CsCareerPathPage'));
+const MixanografikoPage = lazyWithReload(() => import('@/pages/private/MixanografikoPage'));
+const AntistoixiesSxolonPage = lazyWithReload(() => import('@/pages/private/AntistoixiesSxolonPage'));
+const MeteggrafesPage = lazyWithReload(() => import('@/pages/private/MeteggrafesPage'));
+const OnlineLessonsPage = lazyWithReload(() => import('@/pages/private/OnlineLessonsPage'));
+const JuniorsPage = lazyWithReload(() => import('@/pages/private/JuniorsPage'));
 
 // Type Definition
 export type RouteConfig = {
@@ -77,9 +78,10 @@ export type RouteConfig = {
 
 /** Μόνο τα πιο συχνά routes — λιγότερο parse/main thread μετά το login (κοινότητα/progress κ.λπ. από hover). */
 export const prefetchCriticalPrivateRoutes = () => {
-  void loadQuizPage();
-  void loadFlashcardsPage();
-  void loadPlanner2027Page();
+  // Προφόρτωση στο παρασκήνιο: αν αποτύχει, η σελίδα θα ξαναδοκιμάσει όταν ανοίξει.
+  void loadQuizPage().catch(() => {});
+  void loadFlashcardsPage().catch(() => {});
+  void loadPlanner2027Page().catch(() => {});
   void import('@/utils/quizUtils').then((m) => {
     void m.fetchAllQuizzes().catch(() => {});
   });

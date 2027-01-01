@@ -333,7 +333,7 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
             </div>
           </div>
 
-          <div className="overflow-y-auto p-4 sm:p-6 md:p-8" style={{ maxHeight: 'calc(82dvh - 12px)' }}>
+          <div className="flex flex-col overflow-y-auto p-4 sm:p-6 md:p-8" style={{ height: 'calc(82dvh - 12px)' }}>
             {/* Header */}
             <div className="flex items-center justify-between mb-3 sm:mb-6">
               <div className="flex-1">
@@ -579,7 +579,7 @@ const QuizDialog: React.FC<QuizDialogProps> = ({
             </AnimatePresence>
 
             {/* Navigation */}
-            <div className="flex justify-between items-center pt-3 sm:pt-6 border-t-2 border-pink-100 dark:border-white/10">
+            <div className="mt-auto flex justify-between items-center pt-3 sm:pt-6 border-t-2 border-pink-100 dark:border-white/10">
               <motion.button
                 onClick={handlePrevious}
                 disabled={current === 0}

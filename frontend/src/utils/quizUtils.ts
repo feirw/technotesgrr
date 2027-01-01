@@ -42,6 +42,7 @@ const chapterNameMap: Record<string | number, string> = {
   trees: 'Δένδρα',
   oop: 'Αντικειμενοστραφής προγραμματισμός',
   debug: 'Εκσφαλμάτωση',
+  efolis: "Εφ' όλης",
 };
 
 /** Σειρά κεφαλαίων όπως στο σχολικό βιβλίο / ύλη Πανελληνίων. */
@@ -61,6 +62,7 @@ const QUIZ_CHAPTER_ORDER = [
   'trees',
   'oop',
   'debug',
+  'efolis',
 ] as const;
 
 export const getQuizChapterSortIndex = (quiz: Pick<QuizData, 'number' | 'id'>): number => {
